@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 40,
+      "y": 35,
+      "next": {
+        "ok": "observe"
+      }
+    },
+    {
+      "id": "observe",
+      "type": "observe",
+      "x": 245,
+      "y": 35,
+      "next": {
+        "ok": "select"
+      }
+    },
+    {
+      "id": "select",
+      "type": "select",
+      "x": 450,
+      "y": 35,
+      "next": {
+        "ok": "grasp",
+        "done": "verify"
+      }
+    },
+    {
+      "id": "grasp",
+      "type": "grasp",
+      "x": 450,
+      "y": 175,
+      "next": {
+        "ok": "place",
+        "fail": "reflection"
+      }
+    },
+    {
+      "id": "place",
+      "type": "place",
+      "x": 245,
+      "y": 175,
+      "next": {
+        "ok": "observe",
+        "fail": "reflection"
+      }
+    },
+    {
+      "id": "reflection",
+      "type": "reflection",
+      "x": 40,
+      "y": 175,
+      "next": {
+        "ok": "observe",
+        "fail": "stop"
+      }
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "x": 40,
+      "y": 325,
+      "next": {}
+    },
+    {
+      "id": "verify",
+      "type": "verify",
+      "x": 450,
+      "y": 325,
+      "next": {
+        "ok": "finish",
+        "fail": "reflection"
+      }
+    },
+    {
+      "id": "finish",
+      "type": "finish",
+      "x": 245,
+      "y": 325,
+      "next": {}
+    }
+  ]
+}

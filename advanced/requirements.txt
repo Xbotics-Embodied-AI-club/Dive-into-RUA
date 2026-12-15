@@ -1,0 +1,7 @@
+# optional; install only for chosen experiment, consult upstream version docs
+mcp
+trl
+peft
+datasets
+transformers
+torch

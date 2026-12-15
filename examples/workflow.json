@@ -1,0 +1,1 @@
+{"name":"Fetch water","steps":[{"skill":"navigate","arguments":{"room":"kitchen"}},{"skill":"open_fridge","arguments":{}},{"skill":"observe","arguments":{}},{"skill":"pick","arguments":{"object_id":"bottle"}},{"skill":"navigate","arguments":{"room":"living"}},{"skill":"place","arguments":{"target_id":"table"}},{"skill":"verify","arguments":{}},{"skill":"finish","arguments":{}}]}

@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "x": 40,
+      "y": 35,
+      "next": {
+        "ok": "observe"
+      }
+    },
+    {
+      "id": "observe",
+      "type": "observe",
+      "x": 245,
+      "y": 35,
+      "next": {
+        "ok": "agent"
+      }
+    },
+    {
+      "id": "agent",
+      "type": "agent",
+      "x": 450,
+      "y": 35,
+      "next": {
+        "ok": "verify",
+        "fail": "reflection"
+      }
+    },
+    {
+      "id": "verify",
+      "type": "verify",
+      "x": 450,
+      "y": 175,
+      "next": {
+        "ok": "finish",
+        "fail": "agent"
+      }
+    },
+    {
+      "id": "reflection",
+      "type": "reflection",
+      "x": 245,
+      "y": 175,
+      "next": {
+        "ok": "observe",
+        "fail": "stop"
+      }
+    },
+    {
+      "id": "finish",
+      "type": "finish",
+      "x": 450,
+      "y": 325,
+      "next": {}
+    },
+    {
+      "id": "stop",
+      "type": "stop",
+      "x": 40,
+      "y": 325,
+      "next": {}
+    }
+  ]
+}

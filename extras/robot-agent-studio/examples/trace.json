@@ -1,0 +1,351 @@
+{
+  "current": "finish",
+  "finished": true,
+  "success": true,
+  "state": {
+    "held": null,
+    "objects": {
+      "red_1": {
+        "color": "red",
+        "xy": [
+          0.425,
+          -0.4
+        ],
+        "in_bin": true
+      },
+      "blue_1": {
+        "color": "blue",
+        "xy": [
+          0.425,
+          0.4
+        ],
+        "in_bin": true
+      },
+      "red_2": {
+        "color": "red",
+        "xy": [
+          0.495,
+          -0.4
+        ],
+        "in_bin": true
+      },
+      "blue_2": {
+        "color": "blue",
+        "xy": [
+          0.495,
+          0.4
+        ],
+        "in_bin": true
+      }
+    },
+    "bins": {
+      "red": [
+        0.46,
+        -0.4
+      ],
+      "blue": [
+        0.46,
+        0.4
+      ]
+    }
+  },
+  "trace": [
+    {
+      "step": 1,
+      "id": "start",
+      "type": "start",
+      "status": "ok",
+      "detail": "Sort four objects into matching bins",
+      "action": null
+    },
+    {
+      "step": 2,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 3,
+      "id": "select",
+      "type": "select",
+      "status": "ok",
+      "detail": "red_1",
+      "action": null
+    },
+    {
+      "step": 4,
+      "id": "grasp",
+      "type": "grasp",
+      "status": "fail",
+      "detail": "grasp {'object_id': 'red_1', 'slow': False} \u2192 OBJECT_SLIPPED",
+      "action": {
+        "tool": "grasp",
+        "args": {
+          "object_id": "red_1",
+          "slow": false
+        }
+      }
+    },
+    {
+      "step": 5,
+      "id": "reflection",
+      "type": "reflection",
+      "status": "ok",
+      "detail": "OBJECT_SLIPPED: refresh scene and retry (budget 1/3)",
+      "action": null
+    },
+    {
+      "step": 6,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 7,
+      "id": "select",
+      "type": "select",
+      "status": "ok",
+      "detail": "red_1",
+      "action": null
+    },
+    {
+      "step": 8,
+      "id": "grasp",
+      "type": "grasp",
+      "status": "ok",
+      "detail": "grasp {'object_id': 'red_1', 'slow': True}",
+      "action": {
+        "tool": "grasp",
+        "args": {
+          "object_id": "red_1",
+          "slow": true
+        }
+      }
+    },
+    {
+      "step": 9,
+      "id": "place",
+      "type": "place",
+      "status": "ok",
+      "detail": "place {'object_id': 'red_1', 'bin_id': 'red'}",
+      "action": {
+        "tool": "place",
+        "args": {
+          "object_id": "red_1",
+          "bin_id": "red"
+        }
+      }
+    },
+    {
+      "step": 10,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 11,
+      "id": "select",
+      "type": "select",
+      "status": "ok",
+      "detail": "blue_1",
+      "action": null
+    },
+    {
+      "step": 12,
+      "id": "grasp",
+      "type": "grasp",
+      "status": "ok",
+      "detail": "grasp {'object_id': 'blue_1', 'slow': False}",
+      "action": {
+        "tool": "grasp",
+        "args": {
+          "object_id": "blue_1",
+          "slow": false
+        }
+      }
+    },
+    {
+      "step": 13,
+      "id": "place",
+      "type": "place",
+      "status": "ok",
+      "detail": "place {'object_id': 'blue_1', 'bin_id': 'blue'}",
+      "action": {
+        "tool": "place",
+        "args": {
+          "object_id": "blue_1",
+          "bin_id": "blue"
+        }
+      }
+    },
+    {
+      "step": 14,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 15,
+      "id": "select",
+      "type": "select",
+      "status": "ok",
+      "detail": "red_2",
+      "action": null
+    },
+    {
+      "step": 16,
+      "id": "grasp",
+      "type": "grasp",
+      "status": "ok",
+      "detail": "grasp {'object_id': 'red_2', 'slow': False}",
+      "action": {
+        "tool": "grasp",
+        "args": {
+          "object_id": "red_2",
+          "slow": false
+        }
+      }
+    },
+    {
+      "step": 17,
+      "id": "place",
+      "type": "place",
+      "status": "ok",
+      "detail": "place {'object_id': 'red_2', 'bin_id': 'red'}",
+      "action": {
+        "tool": "place",
+        "args": {
+          "object_id": "red_2",
+          "bin_id": "red"
+        }
+      }
+    },
+    {
+      "step": 18,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 19,
+      "id": "select",
+      "type": "select",
+      "status": "ok",
+      "detail": "blue_2",
+      "action": null
+    },
+    {
+      "step": 20,
+      "id": "grasp",
+      "type": "grasp",
+      "status": "ok",
+      "detail": "grasp {'object_id': 'blue_2', 'slow': False}",
+      "action": {
+        "tool": "grasp",
+        "args": {
+          "object_id": "blue_2",
+          "slow": false
+        }
+      }
+    },
+    {
+      "step": 21,
+      "id": "place",
+      "type": "place",
+      "status": "ok",
+      "detail": "place {'object_id': 'blue_2', 'bin_id': 'blue'}",
+      "action": {
+        "tool": "place",
+        "args": {
+          "object_id": "blue_2",
+          "bin_id": "blue"
+        }
+      }
+    },
+    {
+      "step": 22,
+      "id": "observe",
+      "type": "observe",
+      "status": "ok",
+      "detail": "World state refreshed",
+      "action": null
+    },
+    {
+      "step": 23,
+      "id": "select",
+      "type": "select",
+      "status": "done",
+      "detail": "All objects sorted",
+      "action": null
+    },
+    {
+      "step": 24,
+      "id": "verify",
+      "type": "verify",
+      "status": "ok",
+      "detail": "Goal verified",
+      "action": null
+    },
+    {
+      "step": 25,
+      "id": "finish",
+      "type": "finish",
+      "status": "ok",
+      "detail": "Goal achieved",
+      "action": null
+    }
+  ],
+  "frame": {
+    "event": "place blue_2",
+    "elbow": [
+      0.4190882350911215,
+      0.02765955907473717
+    ],
+    "tip": [
+      0.49500000000000005,
+      0.4
+    ],
+    "objects": {
+      "red_1": {
+        "color": "red",
+        "xy": [
+          0.42499999999999993,
+          -0.4000000000000001
+        ]
+      },
+      "blue_1": {
+        "color": "blue",
+        "xy": [
+          0.4250000000000001,
+          0.4
+        ]
+      },
+      "red_2": {
+        "color": "red",
+        "xy": [
+          0.49499999999999994,
+          -0.40000000000000013
+        ]
+      },
+      "blue_2": {
+        "color": "blue",
+        "xy": [
+          0.49500000000000005,
+          0.4
+        ]
+      }
+    },
+    "held": null
+  },
+  "retries": 1
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "template": "skill-workflow",
+    "slip": false,
+    "episodes": 20,
+    "successes": 20,
+    "mean_nodes": 21.0,
+    "mean_retries": 0.0
+  },
+  {
+    "template": "skill-workflow",
+    "slip": true,
+    "episodes": 20,
+    "successes": 20,
+    "mean_nodes": 25.0,
+    "mean_retries": 1.0
+  },
+  {
+    "template": "agent-loop",
+    "slip": false,
+    "episodes": 20,
+    "successes": 20,
+    "mean_nodes": 19.0,
+    "mean_retries": 0.0
+  },
+  {
+    "template": "agent-loop",
+    "slip": true,
+    "episodes": 20,
+    "successes": 20,
+    "mean_nodes": 22.0,
+    "mean_retries": 1.0
+  }
+]

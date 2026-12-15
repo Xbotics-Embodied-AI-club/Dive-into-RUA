@@ -1,0 +1,2 @@
+PASS: all 20 traces, next/play/pause/seek, mobile width, no JS errors
+Chromium via Playwright; standalone HTML.

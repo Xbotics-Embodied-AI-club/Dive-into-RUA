@@ -1,0 +1,81 @@
+{
+  "algorithm": "tabular group-normalized REINFORCE (not full GRPO)",
+  "seed": 7,
+  "groups": 400,
+  "base": {
+    "success_rate": 0.0,
+    "mean_return": -0.5178,
+    "episodes": 100
+  },
+  "bc": {
+    "success_rate": 0.63,
+    "mean_return": 0.2607999999999999,
+    "episodes": 100
+  },
+  "rl": {
+    "success_rate": 0.92,
+    "mean_return": 0.6617999999999999,
+    "episodes": 100
+  },
+  "greedy": {
+    "success_rate": 1.0,
+    "mean_return": 0.796,
+    "episodes": 100
+  },
+  "history": [
+    {
+      "group": 0,
+      "success_rate": 0.63,
+      "mean_return": 0.2607999999999999,
+      "episodes": 100
+    },
+    {
+      "group": 50,
+      "success_rate": 0.71,
+      "mean_return": 0.39239999999999997,
+      "episodes": 100
+    },
+    {
+      "group": 100,
+      "success_rate": 0.8,
+      "mean_return": 0.5064,
+      "episodes": 100
+    },
+    {
+      "group": 150,
+      "success_rate": 0.84,
+      "mean_return": 0.5458,
+      "episodes": 100
+    },
+    {
+      "group": 200,
+      "success_rate": 0.86,
+      "mean_return": 0.5776,
+      "episodes": 100
+    },
+    {
+      "group": 250,
+      "success_rate": 0.84,
+      "mean_return": 0.5664,
+      "episodes": 100
+    },
+    {
+      "group": 300,
+      "success_rate": 0.9,
+      "mean_return": 0.6346,
+      "episodes": 100
+    },
+    {
+      "group": 350,
+      "success_rate": 0.95,
+      "mean_return": 0.7026,
+      "episodes": 100
+    },
+    {
+      "group": 400,
+      "success_rate": 0.92,
+      "mean_return": 0.6617999999999999,
+      "episodes": 100
+    }
+  ]
+}

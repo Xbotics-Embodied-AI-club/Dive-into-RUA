@@ -1,0 +1,16 @@
+test_advantage (test_course.CourseTests.test_advantage) ... ok
+test_budget (test_course.CourseTests.test_budget) ... ok
+test_finish_not_verified (test_course.CourseTests.test_finish_not_verified) ... ok
+test_memory (test_course.CourseTests.test_memory) ... ok
+test_plan_vs_react (test_course.CourseTests.test_plan_vs_react) ... ok
+test_recovery (test_course.CourseTests.test_recovery) ... ok
+test_safe_stops (test_course.CourseTests.test_safe_stops) ... ok
+test_schema (test_course.CourseTests.test_schema) ... ok
+test_stale (test_course.CourseTests.test_stale) ... ok
+test_team (test_course.CourseTests.test_team) ... ok
+test_training (test_course.CourseTests.test_training) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.096s
+
+OK

@@ -1,0 +1,41 @@
+test_mock_hybrid (test_agent.TestAgent.test_mock_hybrid) ... ok
+test_modes (test_agent.TestAgent.test_modes) ... ok
+test_validation (test_agent.TestAgent.test_validation) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+01 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': False}} -> OBJECT_SLIPPED
+02 {'tool': 'observe', 'args': {}} -> OK
+03 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': True}} -> OK
+04 {'tool': 'place', 'args': {'object_id': 'red_1', 'bin_id': 'red'}} -> OK
+05 {'tool': 'grasp', 'args': {'object_id': 'blue_1', 'slow': False}} -> OK
+06 {'tool': 'place', 'args': {'object_id': 'blue_1', 'bin_id': 'blue'}} -> OK
+07 {'tool': 'grasp', 'args': {'object_id': 'red_2', 'slow': False}} -> OK
+08 {'tool': 'place', 'args': {'object_id': 'red_2', 'bin_id': 'red'}} -> OK
+09 {'tool': 'grasp', 'args': {'object_id': 'blue_2', 'slow': False}} -> OK
+10 {'tool': 'place', 'args': {'object_id': 'blue_2', 'bin_id': 'blue'}} -> OK
+11 {'tool': 'finish', 'args': {}} -> OK
+01 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': False}} -> OBJECT_SLIPPED
+01 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': False}} -> OBJECT_SLIPPED
+02 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': False}} -> OK
+03 {'tool': 'place', 'args': {'object_id': 'red_1', 'bin_id': 'red'}} -> OK
+04 {'tool': 'grasp', 'args': {'object_id': 'blue_1', 'slow': False}} -> OK
+05 {'tool': 'place', 'args': {'object_id': 'blue_1', 'bin_id': 'blue'}} -> OK
+06 {'tool': 'grasp', 'args': {'object_id': 'red_2', 'slow': False}} -> OK
+07 {'tool': 'place', 'args': {'object_id': 'red_2', 'bin_id': 'red'}} -> OK
+08 {'tool': 'grasp', 'args': {'object_id': 'blue_2', 'slow': False}} -> OK
+09 {'tool': 'place', 'args': {'object_id': 'blue_2', 'bin_id': 'blue'}} -> OK
+10 {'tool': 'finish', 'args': {}} -> OK
+01 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': False}} -> OBJECT_SLIPPED
+02 {'tool': 'observe', 'args': {}} -> OK
+03 {'tool': 'grasp', 'args': {'object_id': 'red_1', 'slow': True}} -> OK
+04 {'tool': 'place', 'args': {'object_id': 'red_1', 'bin_id': 'red'}} -> OK
+05 {'tool': 'grasp', 'args': {'object_id': 'blue_1', 'slow': False}} -> OK
+06 {'tool': 'place', 'args': {'object_id': 'blue_1', 'bin_id': 'blue'}} -> OK
+07 {'tool': 'grasp', 'args': {'object_id': 'red_2', 'slow': False}} -> OK
+08 {'tool': 'place', 'args': {'object_id': 'red_2', 'bin_id': 'red'}} -> OK
+09 {'tool': 'grasp', 'args': {'object_id': 'blue_2', 'slow': False}} -> OK
+10 {'tool': 'place', 'args': {'object_id': 'blue_2', 'bin_id': 'blue'}} -> OK
+11 {'tool': 'finish', 'args': {}} -> OK

@@ -1,0 +1,6 @@
+plan    slip=False success=20/20 mean_steps=9.0
+react   slip=False success=20/20 mean_steps=9.0
+hybrid  slip=False success=20/20 mean_steps=9.0
+plan    slip=True  success=0/20 mean_steps=1.0
+react   slip=True  success=20/20 mean_steps=10.0
+hybrid  slip=True  success=20/20 mean_steps=11.0

@@ -1,0 +1,11 @@
+test_bad_edge (test_workflow.TestWorkflow.test_bad_edge) ... ok
+test_bound (test_workflow.TestWorkflow.test_bound) ... ok
+test_default_and_agent (test_workflow.TestWorkflow.test_default_and_agent) ... ok
+test_missing_branch (test_workflow.TestWorkflow.test_missing_branch) ... ok
+test_mock_model (test_workflow.TestWorkflow.test_mock_model) ... ok
+test_wrong_skill (test_workflow.TestWorkflow.test_wrong_skill) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.058s
+
+OK

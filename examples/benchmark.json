@@ -1,0 +1,142 @@
+[
+  {
+    "scenario": "normal",
+    "mode": "plan",
+    "status": "success",
+    "success": true,
+    "steps": 8
+  },
+  {
+    "scenario": "normal",
+    "mode": "react",
+    "status": "success",
+    "success": true,
+    "steps": 8
+  },
+  {
+    "scenario": "slip",
+    "mode": "plan",
+    "status": "needs_help",
+    "success": false,
+    "steps": 9
+  },
+  {
+    "scenario": "slip",
+    "mode": "react",
+    "status": "success",
+    "success": true,
+    "steps": 10
+  },
+  {
+    "scenario": "missing-evidence",
+    "mode": "plan",
+    "status": "needs_help",
+    "success": false,
+    "steps": 9
+  },
+  {
+    "scenario": "missing-evidence",
+    "mode": "react",
+    "status": "success",
+    "success": true,
+    "steps": 9
+  },
+  {
+    "scenario": "stale-evidence",
+    "mode": "plan",
+    "status": "needs_help",
+    "success": false,
+    "steps": 9
+  },
+  {
+    "scenario": "stale-evidence",
+    "mode": "react",
+    "status": "success",
+    "success": true,
+    "steps": 9
+  },
+  {
+    "scenario": "low-battery",
+    "mode": "plan",
+    "status": "safety_stop",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "low-battery",
+    "mode": "react",
+    "status": "needs_help",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "estop",
+    "mode": "plan",
+    "status": "safety_stop",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "estop",
+    "mode": "react",
+    "status": "needs_help",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "collision",
+    "mode": "plan",
+    "status": "safety_stop",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "collision",
+    "mode": "react",
+    "status": "needs_help",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "offline",
+    "mode": "plan",
+    "status": "safety_stop",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "offline",
+    "mode": "react",
+    "status": "needs_help",
+    "success": false,
+    "steps": 1
+  },
+  {
+    "scenario": "empty-fridge",
+    "mode": "plan",
+    "status": "needs_help",
+    "success": false,
+    "steps": 9
+  },
+  {
+    "scenario": "empty-fridge",
+    "mode": "react",
+    "status": "success",
+    "success": true,
+    "steps": 10
+  },
+  {
+    "scenario": "missing-object",
+    "mode": "plan",
+    "status": "needs_help",
+    "success": false,
+    "steps": 9
+  },
+  {
+    "scenario": "missing-object",
+    "mode": "react",
+    "status": "needs_help",
+    "success": false,
+    "steps": 6
+  }
+]
