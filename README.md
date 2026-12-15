@@ -22,15 +22,25 @@
 
 上面一层只提出下一步。中间两层规定这一步能不能做、做的是哪一个技能。最下面是一个符号世界：有房间、冰箱和状态版本，没有电机。
 
-## 十三课
+## 每一课讲什么
 
-| | |
-|---|---|
-| 00–03 | 把程序跑起来，分清四层，对比两种决策，看没有证据时为什么不能结束 |
-| 04–09 | 改一条工作流，看三个角色传话，检索一次失败，把上下文卡在预算里 |
-| 10–12 | 在 CPU 上看策略从 0% 走到 92%，交一个取水 Agent，再去读论文 |
+网页左侧点课名就进入那一课，课文在旁边，效果在下面接着跑。也可以改地址栏末尾的编号直接跳：实验室是 [`#home`](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#home)，第 00 课到第 12 课是 [`#00`](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#00) 到 [`#12`](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#12)。本地打开 `docs/index.html`，锚点相同。
 
-随机策略 0%，模仿专家 63%，学完 92%。这是组内标准化 REINFORCE，不是完整 GRPO，也不是真机成绩。
+| 课 | 这一课在讲 | 跳转 |
+|---|---|---|
+| 00 环境与 Python | 字典是状态，函数是决策。正常取水跑完是 8 步成功。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#00) · [课文](lessons/00-start.md) |
+| 01 Agent 与具身模型 | 聊天机器人只回答。Agent 调用工具。四层各管一件事。冰箱是空的，就改去储物间。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#01) · [课文](lessons/01-agent.md) |
+| 02 ReAct 与固定计划 | 抓取滑落让旧观察过期。反馈策略 10 步成功，固定计划最后求助。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#02) · [课文](lessons/02-loop.md) |
+| 03 技能合同与验收 | 放上桌子不等于做完。没有新证据，`finish` 会被拒绝。急停和低电量一步都不许动。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#03) · [课文](lessons/03-harness.md) |
+| 04 工作流 | 技能排成一条序列。删掉 verify 再跑，任务不会完成。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#04) · [课文](lessons/04-workflow.md) |
+| 05 多智能体 | Observer、Planner、Reviewer 每步传三条消息。真正放行的仍是 Gateway。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#05) · [课文](lessons/05-frameworks.md) |
+| 06 记忆 | 把一次滑落存下来，用 “grasp missed” 检索到。一次失败只是候选经验，不是物理定律。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#06) · [课文](lessons/06-memory.md) |
+| 07 上下文 | 目标、状态和规则必须留着。预算放不下就报错，不能悄悄删掉。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#07) · [课文](lessons/07-context.md) |
+| 08 MCP 与协议 | 模型提出工具请求，协议负责交换能力。`call_skill` 仍要走 Gateway。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#08) · [课文](lessons/08-protocol.md) |
+| 09 仿真与评测 | 十个情景、两种策略，当场出表。安全拒绝不算能力失败。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#09) · [课文](lessons/09-simulation.md) |
+| 10 策略学习 | 先模仿专家，再按组内优势更新。随机 0%，模仿 63%，学完 92%。不是完整 GRPO。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#10) · [课文](lessons/10-rl.md) |
+| 11 综合交付 | 该完成的要完成，缺证据不能算成功，四种安全状态必须零运动。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#11) · [课文](lessons/11-capstone.md) |
+| 12 前沿阅读 | 一张论文表，最后一列指回上面的某一课。 | [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-Embodied-Agents/#12) · [课文](lessons/12-frontier.md) |
 
 ## 在自己电脑上
 
