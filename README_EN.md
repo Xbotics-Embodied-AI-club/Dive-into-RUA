@@ -1,4 +1,4 @@
-# Dive into Embodied Agents
+# Dive into RUA (Robot use agent)
 
 Get a bottle from the fridge to the living-room table.
 

@@ -1,4 +1,4 @@
-# Dive into Embodied Agents
+# Dive into RUA（Robot use agent）
 
 一瓶水，要从冰箱拿到客厅的茶几上。
 

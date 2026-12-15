@@ -91,7 +91,7 @@
     const current = lesson(page);
     const ui = t();
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = current ? current.id + ' · ' + current.title[lang] + ' · Dive into Embodied Agents' : 'Dive into Embodied Agents';
+    document.title = current ? current.id + ' · ' + current.title[lang] + ' · Dive into RUA' : 'Dive into RUA (Robot use agent)';
     let lastStage = '';
     const nav = ['<button data-page="home" class="' + (page === 'home' ? 'on' : '') + '">' + esc(ui.lab) + '</button>'].concat(course.lessons.map(item => {
       const head = item.stage[lang] === lastStage ? '' : '<p class="group">' + esc(item.stage[lang]) + '</p>';
@@ -101,7 +101,7 @@
     const article = current
       ? '<p class="kicker">' + esc(current.stage[lang]) + ' · ' + current.id + '</p><h1>' + esc(current.title[lang]) + '</h1><div class="prose">' + current.html[lang] + '</div>'
       : '<p class="kicker">' + esc(ui.kicker) + '</p><h1>' + esc(ui.homeTitle) + '</h1><p class="lead">' + esc(ui.homeLead) + '</p><div class="layers">' + ui.layers.map(pair => '<div><b>' + esc(pair[0]) + '</b><span>' + esc(pair[1]) + '</span></div>').join('') + '</div>';
-    app.innerHTML = '<header><a class="brand" href="#home">Dive into Embodied Agents</a><div class="lang" role="group"><button data-lang="zh" class="' + (lang === 'zh' ? 'on' : '') + '">中文</button><button data-lang="en" class="' + (lang === 'en' ? 'on' : '') + '">EN</button></div></header><div class="shell"><nav>' + nav + '</nav><main>' + article + '<section class="lab" id="lab"></section><p class="foot">' + esc(ui.foot) + '</p></main></div>';
+    app.innerHTML = '<header><a class="brand" href="#home">Dive into RUA</a><div class="lang" role="group"><button data-lang="zh" class="' + (lang === 'zh' ? 'on' : '') + '">中文</button><button data-lang="en" class="' + (lang === 'en' ? 'on' : '') + '">EN</button></div></header><div class="shell"><nav>' + nav + '</nav><main>' + article + '<section class="lab" id="lab"></section><p class="foot">' + esc(ui.foot) + '</p></main></div>';
     app.querySelectorAll('[data-page]').forEach(button => { button.onclick = () => { location.hash = button.dataset.page; }; });
     app.querySelectorAll('[data-lang]').forEach(button => { button.onclick = () => { lang = button.dataset.lang; localStorage.setItem('diea-lang', lang); render(); }; });
     mount(current);

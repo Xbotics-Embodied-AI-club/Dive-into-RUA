@@ -1,1 +1,1 @@
-"""Dive into Embodied Agents: a safe, simulated teaching environment."""
+"""Dive into RUA (Robot use agent): a safe, simulated teaching environment."""
