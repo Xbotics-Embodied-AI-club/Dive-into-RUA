@@ -240,7 +240,3 @@ Git clone 命令仅在仓库上传后可用；ZIP 用户直接解压即可。模
 ## 十四、社区与贡献
 
 由 Xbotics 学习项目维护，欢迎补充教材、实验、论文解读、翻译与测试。请阅读 [贡献指南](CONTRIBUTING.md)。
-
-## 十五、致谢与许可证
-
-参考 [HelloAgents](https://github.com/datawhalechina/hello-agents) 和 [Xbotics Embodied AI Handbook](https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook) 的相关章节，并结合公开研究重新组织教学代码。开源许可证尚需维护方确认；本包未擅自附加许可声明，正式公开发布前请确认原创及第三方内容权利。
