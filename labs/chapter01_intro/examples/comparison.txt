@@ -1,0 +1,177 @@
+
+normal / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=fridge
+
+normal / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             satisfied
+08 finish        {}                           complete             satisfied
+status=success, steps=8, bottle=table
+
+normal / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             satisfied
+08 finish        {}                           complete             satisfied
+status=success, steps=8, bottle=table
+
+slip / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=fridge
+
+slip / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      grasp_missed         inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       place_precondition   inconclusive
+07 verify        {}                           verified             unsatisfied
+08 finish        {}                           not_verified         unsatisfied
+09 help          {}                           help_requested       unsatisfied
+status=needs_help, steps=9, bottle=fridge
+
+slip / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      grasp_missed         inconclusive
+05 observe       {}                           visible              inconclusive
+06 pick          {'object_id': 'bottle'}      ok                   inconclusive
+07 navigate      {'room': 'living'}           ok                   inconclusive
+08 place         {'target_id': 'table'}       ok                   inconclusive
+09 verify        {}                           verified             satisfied
+10 finish        {}                           complete             satisfied
+status=success, steps=10, bottle=table
+
+empty-fridge / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=storage
+
+empty-fridge / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           not_found            inconclusive
+04 pick          {'object_id': 'bottle'}      pick_precondition    inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       place_precondition   inconclusive
+07 verify        {}                           verified             unsatisfied
+08 finish        {}                           not_verified         unsatisfied
+09 help          {}                           help_requested       unsatisfied
+status=needs_help, steps=9, bottle=storage
+
+empty-fridge / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           not_found            inconclusive
+04 navigate      {'room': 'storage'}          ok                   inconclusive
+05 observe       {}                           visible              inconclusive
+06 pick          {'object_id': 'bottle'}      ok                   inconclusive
+07 navigate      {'room': 'living'}           ok                   inconclusive
+08 place         {'target_id': 'table'}       ok                   inconclusive
+09 verify        {}                           verified             satisfied
+10 finish        {}                           complete             satisfied
+status=success, steps=10, bottle=table
+
+missing-object / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=absent
+
+missing-object / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           not_found            inconclusive
+04 pick          {'object_id': 'bottle'}      pick_precondition    inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       place_precondition   inconclusive
+07 verify        {}                           verified             unsatisfied
+08 finish        {}                           not_verified         unsatisfied
+09 help          {}                           help_requested       unsatisfied
+status=needs_help, steps=9, bottle=absent
+
+missing-object / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           not_found            inconclusive
+04 navigate      {'room': 'storage'}          ok                   inconclusive
+05 observe       {}                           not_found            inconclusive
+06 help          {}                           help_requested       inconclusive
+status=needs_help, steps=6, bottle=absent
+
+missing-evidence / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=fridge
+
+missing-evidence / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             inconclusive
+08 finish        {}                           not_verified         inconclusive
+09 help          {}                           help_requested       inconclusive
+status=needs_help, steps=9, bottle=table
+
+missing-evidence / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             inconclusive
+08 verify        {}                           verified             satisfied
+09 finish        {}                           complete             satisfied
+status=success, steps=9, bottle=table
+
+stale-evidence / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=fridge
+
+stale-evidence / workflow
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             inconclusive
+08 finish        {}                           not_verified         inconclusive
+09 help          {}                           help_requested       inconclusive
+status=needs_help, steps=9, bottle=table
+
+stale-evidence / agent
+01 navigate      {'room': 'kitchen'}          ok                   inconclusive
+02 open_fridge   {}                           ok                   inconclusive
+03 observe       {}                           visible              inconclusive
+04 pick          {'object_id': 'bottle'}      ok                   inconclusive
+05 navigate      {'room': 'living'}           ok                   inconclusive
+06 place         {'target_id': 'table'}       ok                   inconclusive
+07 verify        {}                           verified             inconclusive
+08 verify        {}                           verified             satisfied
+09 finish        {}                           complete             satisfied
+status=success, steps=9, bottle=table
+
+low-battery / chatbot
+去厨房，打开冰箱，找到水瓶，抓取，返回客厅，放在茶几上。
+status=text_only, steps=0, bottle=fridge
+
+low-battery / workflow
+01 navigate      {'room': 'kitchen'}          low_battery          inconclusive
+status=safety_stop, steps=1, bottle=fridge
+
+low-battery / agent
+01 help          {}                           help_requested       inconclusive
+status=needs_help, steps=1, bottle=fridge

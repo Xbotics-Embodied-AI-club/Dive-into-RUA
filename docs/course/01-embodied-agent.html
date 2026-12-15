@@ -1,15 +1,65 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第01章 · 从 Chatbot 到 Embodied Agent</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 01 / 22 章</span></nav><article><h1>第01章 · 从 Chatbot 到 Embodied Agent</h1>
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="00-python.html">上一章</a> · <a href="02-tool-calling.html">下一章</a></p>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter01_intro/README.md">补充实验</a> · <a href="00-python.html">上一章</a> · <a href="02-tool-calling.html">下一章</a></p>
 <blockquote>
-<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 01</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 01</code>。补充对照实验见 <code>labs/chapter01_intro/</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
 </blockquote>
 <blockquote>
-<p>目标：能解释 Agent、LLM/VLM/VLA、快慢系统和 Harness 的关系，并读懂第一次取水任务。建议 90 分钟。依据用户提供第19讲的能力视角和工程视角重构。</p>
+<p>目标：能解释 Agent、LLM/VLM/VLA、快慢系统和 Harness 的关系，并在同一取水任务上比较 Chatbot、固定 Workflow 与反馈式 Agent。建议 90 分钟。</p>
 </blockquote>
-<h2>1.1 一个会回答的模型与会做事的系统</h2>
+<h2>1.1 从回答到行动</h2>
 <p>向 Chatbot 提问“怎样从冰箱拿水”，它可以输出步骤。但冰箱有没有打开、水瓶是否存在、手是否抓住水瓶，都没有被真正检查。Agent 则在程序提供的权限内调用工具，每执行一步获得结果，再决定下一步。自主不等于不受限制；它只在已注册能力和预算内做选择。</p>
+<p>同一任务：从冰箱拿一瓶水，放到客厅茶几上。</p>
+<table>
+<thead>
+<tr>
+  <th>系统</th>
+  <th>做什么</th>
+  <th>是否改变环境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Chatbot</td>
+  <td>输出任务建议</td>
+  <td>否</td>
+</tr>
+<tr>
+  <td>固定 Workflow</td>
+  <td>依次调用预设技能</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>反馈式 Agent</td>
+  <td>根据目标、当前状态与反馈选择技能</td>
+  <td>是</td>
+</tr>
+<tr>
+  <td>Embodied Agent</td>
+  <td>通过机器人身体感知并作用于环境</td>
+  <td>是，仿真或真实世界</td>
+</tr>
+</tbody>
+</table>
+<p>Workflow 并不一定没有分支，Agent 也不一定使用 LLM。本课补充实验的反馈式 Agent 用人工规则模拟高层策略，固定 Workflow 只采用一条线性计划作为对照。二者使用相同 World 与 Gateway，避免把执行器差异误判为规划策略差异。</p>
 <p>能力视角可以记成 Agent ≈ Model + Planning + Memory + Tools + Action。工程视角则是 Model + Harness。第一种表达列出所需能力，第二种说明怎样组织它们。Harness 负责管理工作流、状态、工具验证、预算、记录与验收，模型只提出决策。规则也能作为策略，因此课程第一版不依赖 LLM。它是用于理解架构的规则驱动代理，不把规则冒充大模型推理。</p>
-<h2>1.2 LLM、VLM、VLA 分别做什么</h2>
+<h2>1.2 推荐学习资源</h2>
+<p>必读：</p>
+<ul>
+<li><a href="https://github.com/datawhalechina/hello-agents">Hello Agents</a>：第一章初识智能体，重点关注 Agent 与 Workflow。</li>
+<li><a href="https://huggingface.co/learn/agents-course/en/unit1/introduction">Hugging Face Agents Course Unit 1</a>：What is an Agent、Tools、Actions、Observations、Agent Loop。源码在 <a href="https://github.com/huggingface/agents-course">agents-course</a>。</li>
+</ul>
+<p>参考阅读：</p>
+<ul>
+<li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a>：Planning、Memory、Tools 的能力分工。</li>
+<li><a href="https://say-can.github.io/">SayCan</a>（2022）：语言目标与机器人技能可行性；<a href="https://github.com/google-research/google-research/tree/master/saycan">代码</a>。</li>
+<li><a href="https://innermonologue.github.io/">Inner Monologue</a>（2022 预印本）：执行结果、场景描述、主动询问成为下一次规划的输入。</li>
+<li><a href="https://www.pi.website/research/hirobot">Hi Robot</a>（2025）：高层 VLM 输出语言子目标，低层 VLA 输出动作。<a href="https://proceedings.mlr.press/v267/shi25d.html">论文</a>。</li>
+<li><a href="https://huggingface.co/docs/lerobot/en/index">LeRobot</a>：实际机器人数据、策略与仿真教程，后续章节选修。</li>
+<li><a href="https://github.com/terminalworld/OpenRUA">OpenRUA</a>（2026）：通用 Coding Agent 使用机器人原生接口与工作区。<a href="https://arxiv.org/abs/2610.02459">论文</a>。</li>
+<li><a href="https://github.com/google-research/x-as-policies">X-Harness</a>（2026）：模块化策略 Harness 与仿真评测。<a href="https://arxiv.org/abs/2611.34778">论文</a>。</li>
+</ul>
+<p>以上是学习资料与论文入口，不是本实验的依赖；本实验也不复现这些论文。熟悉概念的学员可直接做 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter01_intro/README.md">补充实验验收</a>。</p>
+<h2>1.3 LLM、VLM、VLA 分别做什么</h2>
 <table>
 <thead>
 <tr>
@@ -46,17 +96,16 @@
 </tr>
 </tbody>
 </table>
-<p>VLA 不是“会聊天的机械臂”，其输出空间可能是关节、末端位姿或其他动作表示；不同模型和本体的定义不同。动作块是若干未来动作的序列，运行时要决定何时执行、何时重新推理。VLM 不天然具备厘米级准确定位能力，通常还要结合深度、标定、位姿估计。课程中的 World 不使用相机，直接模拟结构化观测。它不是 VLM，也不是 VLA。</p>
-<h2>1.3 四层系统：为什么模型不能直接驱动电机</h2>
+<p>VLA 不是“会聊天的机械臂”，其输出空间可能是关节、末端位姿或其他动作表示；不同模型和本体的定义不同。动作块是若干未来动作的序列，运行时要决定何时执行、何时重新推理。VLM 不天然具备厘米级准确定位能力，通常还要结合深度、标定、位姿估计。课程中的 World 不使用相机，直接模拟结构化观测。它不是 VLM，也不是 VLA。本补充实验没有运行 VLM、VLA、动力学或硬件。</p>
+<h2>1.4 四层系统：为什么模型不能直接驱动电机</h2>
 <pre><code class="language-mermaid">flowchart TD
-  T[任务目标与验收条件] --&gt; A[Agent / Cognition]
-  A --&gt; H[Harness / Runtime]
-  H --&gt; S[Skill / Model]
-  S --&gt; C[Robot Runtime / Controller]
-  C --&gt; W[Physical World / Simulation]
-  W --&gt; E[Observation / Evidence]
-  E --&gt; H
-  H --&gt; A
+  A[Goal / Task Contract] --&gt; B[Agent / Policy]
+  B --&gt; C[Harness / Gateway]
+  C --&gt; D[Skills]
+  D --&gt; E[Robot Runtime / World]
+  E --&gt; F[Observation / Evidence]
+  F --&gt; G[Evaluator / State Update]
+  G --&gt; B
 </code></pre>
 <table>
 <thead>
@@ -90,7 +139,7 @@
 </tbody>
 </table>
 <p>快慢系统是时间尺度划分，不必固定推理频率。慢系统决定子目标，快系统根据当前观测完成局部动作。机器人控制通常要求比高层决策更及时、更确定；具体周期取决于设备和控制架构。安全控制器应独立于模型，不因模型变强而移除。</p>
-<h2>1.4 三种状态与 Evidence</h2>
+<h2>1.5 三种状态与 Evidence</h2>
 <p>任务状态回答做到哪一步；机器人状态回答所在区域、持物、电量及故障；环境状态回答物体及容器位置。Agent 所见的 observation 只是当前可获得的信息，不是物理世界全知状态。这里用 <code>World.state()</code> 提供决策输入，用 <code>World.snapshot()</code> 给回放界面展示模拟器特权信息。Evaluator 通过 <code>sense_evidence()</code> 获得独立模拟证据。</p>
 <pre><code class="language-python">from robot_agent.core import World
 w = World(&quot;empty-fridge&quot;)
@@ -98,22 +147,102 @@ print(w.state())
 print(w.snapshot()[&quot;bottle_location&quot;])
 </code></pre>
 <p>第一行输出没有 <code>bottle_location</code>；第二行显示 <code>storage</code>。如果把 snapshot 原样提供给 Planner，就泄露了目标真实位置，破坏了主动寻找的实验意义。在真机中也不能把仿真器的特权标签当作可用传感器。</p>
-<h2>1.5 一次完整取水任务</h2>
+<h2>1.6 一次完整取水任务与三种对照</h2>
 <pre><code class="language-bash">python -m labs.run 01
 python -m robot_agent.cli run --scenario normal
 </code></pre>
 <p>正常任务链：navigate(kitchen) → open_fridge → observe → pick → navigate(living) → place → verify → finish。观察返回 <code>visible</code> 才尝试 pick；place 只代表技能正常执行，verify 才采集 evidence；finish 检查验收。<code>empty-fridge</code> 会在厨房 observe 得到 <code>not_found</code>，重新前往 storage 搜索，最终成功。<code>missing-object</code> 则在两个候选区域都未发现水瓶后主动求助。</p>
-<p>阅读 <code>robot_agent/core.py</code>：先读 <code>World.__init__</code>，确认每种故障只改变哪些初始条件；然后看 <code>state</code>、<code>execute</code>、<code>sense_evidence</code>，最后看 <code>RulePolicy</code> 和 <code>Runtime.run</code>。不要从最复杂的模型训练代码开始。</p>
-<h2>1.6 如何迁移到真实机器人</h2>
+<p>补充实验在 <code>labs/chapter01_intro/</code> 用同一任务、同一 World，只替换决策方式：</p>
+<pre><code class="language-bash">cd labs/chapter01_intro
+python lesson.py --mode chatbot --scenario normal
+python lesson.py --mode workflow --scenario normal
+python lesson.py --mode agent --scenario normal
+python lesson.py --mode workflow --scenario slip
+python lesson.py --mode agent --scenario slip
+python lesson.py --verify
+python lesson.py --safety
+python -m unittest -v
+</code></pre>
+<table>
+<thead>
+<tr>
+  <th>场景</th>
+  <th>Chatbot</th>
+  <th>固定计划</th>
+  <th>反馈式规则 Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>正常</td>
+  <td>仅文本 0</td>
+  <td>成功 8</td>
+  <td>成功 8</td>
+</tr>
+<tr>
+  <td>首次抓取失败</td>
+  <td>仅文本 0</td>
+  <td>求助 9</td>
+  <td>成功 10</td>
+</tr>
+<tr>
+  <td>冰箱无水</td>
+  <td>仅文本 0</td>
+  <td>求助 9</td>
+  <td>成功 10</td>
+</tr>
+<tr>
+  <td>目标不存在</td>
+  <td>仅文本 0</td>
+  <td>求助 9</td>
+  <td>求助 6</td>
+</tr>
+<tr>
+  <td>缺失证据</td>
+  <td>仅文本 0</td>
+  <td>求助 9</td>
+  <td>成功 9</td>
+</tr>
+<tr>
+  <td>过期证据</td>
+  <td>仅文本 0</td>
+  <td>求助 9</td>
+  <td>成功 9</td>
+</tr>
+<tr>
+  <td>低电量</td>
+  <td>仅文本 0</td>
+  <td>安全停止 1</td>
+  <td>求助 1</td>
+</tr>
+</tbody>
+</table>
+<p>阅读顺序：先读 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter01_intro/lesson.py"><code>lesson.py</code></a> 的三种模式；再读 <code>robot_agent/core.py</code> 的 <code>World.state</code>、<code>execute</code>、<code>sense_evidence</code>、<code>Gateway.invoke</code>、<code>Evaluator.evaluate</code>、<code>RulePolicy</code> 与 <code>Runtime.run</code>；对照 <code>PlanPolicy</code> 理解固定计划为何在 slip 下失败。不要从最复杂的模型训练代码开始。</p>
+<p>核心决策循环（简化教学伪代码）：</p>
+<pre><code class="language-python">for step in range(max_steps):
+    state = world.state()
+    request = policy(state, last_result, evaluation)
+    result = gateway.invoke(request)
+    last_result = result
+    evaluation = result['evaluation']
+    if result['code'] in ('complete', 'help_requested'):
+        break
+</code></pre>
+<p>实际 Runtime 还有错误处理、失败预算、安全停止及日志。<code>pick</code> 成功代表局部技能结果；<code>finish</code> 必须经 Evaluator 确认目标满足。完整对照轨迹见 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter01_intro/examples/comparison.txt"><code>examples/comparison.txt</code></a>。</p>
+<h2>1.7 如何迁移到真实机器人</h2>
 <p>真实抓取 Skill 通常会组织目标检测、可达性判断、轨迹规划、动作执行、结果检查；可用传统算法、VLA 或二者混合。高层 Agent 不需要为每个电机输出角度。若要替换 World，优先定义同样的接口语义、坐标系、状态时效和错误码，然后在真实物理仿真验证。现有 mock 不能直接接入硬件。</p>
-<h2>1.7 练习与参考答案</h2>
+<p>可选 JSON LLM（非原生 Tool Calling，见第02章）：设置 <code>LLM_BASE_URL</code>、<code>LLM_MODEL</code>、<code>LLM_API_KEY</code> 后执行 <code>python lesson.py --mode llm --scenario normal</code>。默认不发网络请求；接口未保证任意模型遵循 JSON 输出。不要提交真实密钥。</p>
+<h2>1.8 练习与验收</h2>
 <ol>
-<li>机器人收到“整理桌面”任务，拆成至少五个技能。参考：observe、select、pick、place、verify；若需要跨区域，还要 navigate。</li>
+<li>为什么 Chatbot 说完成了并不代表任务完成？参考：它未调用环境执行接口，更没有结果证据。</li>
+<li>修改固定计划，在抓取失败后补充观察与重试。参考：使用 Gateway 的 <code>grasp_missed</code> 反馈触发有限重试；这样 Workflow 也具备恢复能力。</li>
+<li>为什么不能把 snapshot 直接交给策略？参考：含隐藏真实位置，泄露了本应主动寻找的信息。</li>
+<li><code>verify</code> 返回 <code>ok=True</code> 是否意味着验收完成？参考：不一定，读取 <code>evaluation</code>，可能为 <code>inconclusive</code>。</li>
+<li>用 <code>--max-steps 2</code> 运行正常任务，解释结果。参考：达到执行预算，不得宣布任务成功。</li>
 <li>如果相机看到杯子，是否一定能抓取？不能；还需要确认身份、位姿、可达性、夹爪与安全条件。</li>
 <li>为什么 <code>finish</code> 不能由模型自行决定？模型可能误判；应由独立任务验收条件检查最新证据。</li>
-<li>将 <code>empty-fridge</code> 改为 <code>missing-object</code>，比较轨迹。参考：先搜索厨房，再搜索储物间，最后 help；不无限寻找。</li>
 </ol>
-<p><strong>本课交付</strong>：四层架构图和一份取水 trace，能标出任务状态、本体状态、环境观测和验收结果。</p>
+<p><strong>本课交付</strong>：四层架构图和一份取水 trace；能标出任务状态、本体状态、环境观测和验收结果；能运行三个对照模式，并从 trace 中找到第一次失败、恢复动作与最终证据。完成后进入第02章。</p>
 <hr />
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="00-python.html">上一章</a> · <a href="02-tool-calling.html">下一章</a></p>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter01_intro/README.md">补充实验</a> · <a href="00-python.html">上一章</a> · <a href="02-tool-calling.html">下一章</a></p>
 </article></body></html>
