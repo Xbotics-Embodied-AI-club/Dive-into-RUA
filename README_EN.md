@@ -18,16 +18,12 @@ No GPU, no API key, and no physical robot.
 2. [Quick start](#02-quick-start)
 3. [Course design and learning path](#03-course-design-and-learning-path)
 4. [Full syllabus](#04-full-syllabus)
-5. [Unified architecture](#05-unified-architecture)
-6. [Core projects](#06-core-projects)
-7. [Agentic RL and continual learning](#07-agentic-rl-and-continual-learning)
-8. [Frontier and open source](#08-frontier-and-open-source)
-9. [Repository layout](#09-repository-layout)
-10. [Install and run](#10-install-and-run)
-11. [30-day study plan](#11-30-day-study-plan)
-12. [Evaluation and quality](#12-evaluation-and-quality)
-13. [Roadmap](#13-roadmap)
-14. [Community and contributing](#14-community-and-contributing)
+5. [Repository layout](#05-repository-layout)
+6. [Install and run](#06-install-and-run)
+7. [30-day study plan](#07-30-day-study-plan)
+8. [Evaluation and quality](#08-evaluation-and-quality)
+9. [Roadmap](#09-roadmap)
+10. [Community and contributing](#10-community-and-contributing)
 
 ---
 
@@ -60,7 +56,7 @@ By the end you should be able to:
 | People with sim / arm experience who need decision + eval | Main + extras | Lab / Studio add planar kinematics and workflow editing |
 | Demo-only readers | Browse | Online Demo or local `docs/index.html` |
 
-**Not required** for the main track: GPU, cloud API, real robot, ROS, MuJoCo. Optional LLM / MCP / training stacks are under [Install and run](#10-install-and-run).
+**Not required** for the main track: GPU, cloud API, real robot, ROS, MuJoCo. Optional LLM / MCP / training stacks are under [Install and run](#06-install-and-run).
 
 ---
 
@@ -144,93 +140,7 @@ Bilingual lesson text lives in `lessons/*.md`.
 
 ---
 
-## 05 Unified architecture
-
-![Four layers: Cognition, Harness, Skill, Runtime](docs/assets/layers.jpg)
-
-| Layer | In this repo | Role |
-|---|---|---|
-| **Model / Cognition** | `policies.py` (ReAct / Plan / Team / optional LLM) | Propose the next skill and args only |
-| **Harness** | Gateway, budgets, independent evaluator | May it run? Is evidence enough? Is safety clear? |
-| **Skills** | `CATALOG` navigate / observe / pick / place / verify / finish / help | One action with preconditions and success criteria |
-| **Runtime** | `World` | Rooms, fridge, grip, versions; no motors |
-
-Upper layers propose; the middle adjudicates; the bottom executes. A chat model must not bypass the Gateway. Acceptance comes from independent sensing semantics (`sense_evidence`), not model self-report.
-
-Optional: `advanced/mcp_server.py`, `LLMPolicy` + `.env.example`, and planar / workflow runtimes in extras.
-
----
-
-## 06 Core projects
-
-| Project | Path | What you practice |
-|---|---|---|
-| **Home water fetch (main)** | `robot_agent/` + `lessons/` + `docs/` | Ten scenarios, contracts, memory, eval, tabular RL |
-| **Planar arm Lab** | `extras/robot-agent-lab-github/` | Plan / ReAct / Hybrid; slip injection; traces and GIF |
-| **Robot Agent Studio** | `extras/robot-agent-studio/` | Visual graphs, branches and retries, HTTP / MCP hooks |
-| **RUA course itself** | Repo root | One course + one testable runtime |
-
-Suggested order: main 00–09 → 10–11 → (optional) Lab → Studio → lesson 12.
-
-Lab:
-
-```bash
-cd extras/robot-agent-lab-github
-python main.py --backend planar --mode hybrid --slip --out trace.json
-python evaluate.py
-```
-
-Studio:
-
-```bash
-cd extras/robot-agent-studio
-python -m studio.server
-# open http://127.0.0.1:8765
-```
-
----
-
-## 07 Agentic RL and continual learning
-
-Lesson 10 shows an agentic learning loop on a **CPU tabular policy**, deliberately not full GRPO:
-
-1. **Reward**: −0.02 per step; −0.1 more on invalid calls; +1 on independent acceptance (no reward for empty observes)
-2. **Data**: behavior-clone the rule expert, then normalize advantage inside each group (default 4 rollouts)
-3. **Update**: REINFORCE on a softmax; no ratio clip, no reference-policy KL
-4. **Fixed-seed results** (`examples/training.json`): random 0% → BC 63% → RL 92% → greedy 100%
-
-```bash
-python -m robot_agent.cli train --groups 400 --out examples/my_training.json
-```
-
-Optional: `advanced/export_sft.py`, `advanced/train_sft.py` (install from `advanced/requirements.txt` as needed). Numbers do not transfer to large models or real robots.
-
-Continual learning here means **trace → memory → benchmark → change contracts/flow/policy → benchmark again**, with evaluator and safety outside the improvement loop (lesson 11).
-
----
-
-## 08 Frontier and open source
-
-Lesson 12 is a reading list, not a reproduction claim. Two lines are meeting: a harness outside the model orchestrates a frozen or trainable VLA; history, subgoals, and world models move inside—**permission, independent acceptance, and hard stop still belong to the system**.
-
-| Theme | Entry points | Lesson |
-|---|---|---|
-| Affordances and feedback | SayCan / Inner Monologue | 02 |
-| Hierarchical scenes, failure summaries | SayPlan / REFLECT | 06 |
-| Code composing robot APIs | Code as Policies | 04 |
-| High/low levels, subgoals | Hi Robot / π0.7 | 01 |
-| Spatiotemporal / in-model memory | ReMEmbR, RoboMemory, MemoryVLA | 06 |
-| Multi-turn RL / training infra | Planner-R1, SimpleVLA-RL, RLinf | 10 |
-| On-robot learning with intervention | HIL-SERL | 11 |
-| Orchestration, evidence, frozen low level | Hi-VLA, Harness VLA | 03 |
-| Runtime and MCP harness | PhyAgentOS, OpenETA | 08 |
-| Long visual context | LongContextVLA | 07 |
-
-Course lineage: HelloAgents and [Xbotics Handbook, lecture 19](https://xbotics-embodied-ai-club.github.io/Xbotics-Embodied-AI-Handbook/part6-agent-world-model/19-embodied-agent.html). Full table: [lessons/12-frontier.md](lessons/12-frontier.md).
-
----
-
-## 09 Repository layout
+## 05 Repository layout
 
 ```text
 Robot-Agent-Course/
@@ -257,7 +167,7 @@ Robot-Agent-Course/
 
 ---
 
-## 10 Install and run
+## 06 Install and run
 
 ### Baseline (required)
 
@@ -298,7 +208,7 @@ Symbolic simulation does **not** connect to hardware. Safety scenarios teach sto
 
 ---
 
-## 11 30-day study plan
+## 07 30-day study plan
 
 About 1–2 hours per day; compress or stretch by week.
 
@@ -328,7 +238,7 @@ Score split: task loop 30 · contracts and safety 20 · recovery 20 · logs and 
 
 ---
 
-## 12 Evaluation and quality
+## 08 Evaluation and quality
 
 ### Automated (main track)
 
@@ -349,7 +259,7 @@ Treat safety refusals and help-stops as distinct from capability failures (lesso
 
 ---
 
-## 13 Roadmap
+## 09 Roadmap
 
 Done:
 
@@ -371,7 +281,7 @@ Hardware loops, full GRPO/VLA training, industrial safety stacks are **out of de
 
 ---
 
-## 14 Community and contributing
+## 10 Community and contributing
 
 ### How to contribute
 

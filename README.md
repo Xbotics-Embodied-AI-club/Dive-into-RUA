@@ -18,16 +18,12 @@
 2. [快速体验](#02-快速体验)
 3. [课程设计与学习路线](#03-课程设计与学习路线)
 4. [完整课程目录](#04-完整课程目录)
-5. [统一技术架构](#05-统一技术架构)
-6. [核心实战项目](#06-核心实战项目)
-7. [Agentic RL 与持续学习](#07-agentic-rl-与持续学习)
-8. [前沿技术与开源生态](#08-前沿技术与开源生态)
-9. [项目目录结构](#09-项目目录结构)
-10. [安装与运行](#10-安装与运行)
-11. [30 天学习计划](#11-30-天学习计划)
-12. [评测与项目质量](#12-评测与项目质量)
-13. [Roadmap](#13-roadmap)
-14. [社区与贡献指南](#14-社区与贡献指南)
+5. [项目目录结构](#05-项目目录结构)
+6. [安装与运行](#06-安装与运行)
+7. [30 天学习计划](#07-30-天学习计划)
+8. [评测与项目质量](#08-评测与项目质量)
+9. [Roadmap](#09-roadmap)
+10. [社区与贡献指南](#10-社区与贡献指南)
 
 ---
 
@@ -60,7 +56,7 @@
 | 有仿真 / 机械臂经验、想补决策与评测 | 主线 + extras | Lab / Studio 提供二维运动学与工作流编辑 |
 | 只想看网页演示、暂不写代码 | 可体验 | 打开在线 Demo 或本地 `docs/index.html` |
 
-**不要求**：GPU、云端 API、真实机器人、ROS、MuJoCo（主线）。选修 LLM / MCP / 训练栈见 [安装与运行](#10-安装与运行)。
+**不要求**：GPU、云端 API、真实机器人、ROS、MuJoCo（主线）。选修 LLM / MCP / 训练栈见 [安装与运行](#06-安装与运行)。
 
 ---
 
@@ -144,93 +140,7 @@ extras 不占用主线课号：先完成符号世界闭环，再进入 Lab（二
 
 ---
 
-## 05 统一技术架构
-
-![四层：Cognition 选下一步，Harness 校验与预算，Skill 一次动作，Runtime 符号世界](docs/assets/layers.jpg)
-
-| 层 | 本仓库对应 | 职责 |
-|---|---|---|
-| **Model / Cognition** | `policies.py`（ReAct / Plan / Team / 可选 LLM） | 只提出下一步技能与参数 |
-| **Harness** | Gateway、预算、独立 Evaluator | 能不能做、证据是否够、安全是否允许 |
-| **Skills** | `CATALOG` 中 navigate / observe / pick / place / verify / finish / help 等 | 一次动作的合同：前置、成功条件、是否运动 |
-| **Runtime** | `World` 符号世界 | 房间、冰箱、持握、状态版本；无电机 |
-
-原则：上层提议，中间裁决，下层执行。聊天模型不能绕过 Gateway 直接改世界。验收来自独立传感器语义（`sense_evidence`），不是模型自说自话。
-
-选修扩展：`advanced/mcp_server.py`（协议侧）、`LLMPolicy` + `.env.example`（兼容 OpenAI 的接口）、extras 中的二维 Runtime 与工作流运行时。
-
----
-
-## 06 核心实战项目
-
-| 项目 | 位置 | 你练什么 |
-|---|---|---|
-| **家庭取水（主线）** | `robot_agent/` + `lessons/` + `docs/` | 十种情景、合同、记忆、评测、表格 RL |
-| **二维机械臂 Lab** | `extras/robot-agent-lab-github/` | Plan / ReAct / Hybrid；滑落注入；轨迹与 GIF |
-| **Robot Agent Studio** | `extras/robot-agent-studio/` | 可视化节点编排、分支与重试、HTTP / MCP 扩展点 |
-| **RUA 课程本体** | 本仓库根目录 | 把上述能力收成「一门课 + 一套可测运行时」 |
-
-建议顺序：主线 00–09 → 第 10–11 课 →（可选）Lab → Studio → 第 12 课阅读。
-
-Lab 快速命令：
-
-```bash
-cd extras/robot-agent-lab-github
-python main.py --backend planar --mode hybrid --slip --out trace.json
-python evaluate.py
-```
-
-Studio 快速命令：
-
-```bash
-cd extras/robot-agent-studio
-python -m studio.server
-# 浏览器打开 http://127.0.0.1:8765
-```
-
----
-
-## 07 Agentic RL 与持续学习
-
-第 10 课在 **CPU 表格策略** 上演示「Agentic」学习闭环，刻意不做完整 GRPO：
-
-1. **奖励**：每步 −0.02；无效调用再 −0.1；独立验收通过 +1（不奖励空转 observe）
-2. **数据**：规则专家轨迹做行为克隆，再按组（默认 4 条）算组内标准化优势
-3. **更新**：softmax 上做 REINFORCE；无 ratio clip、无参考策略 KL
-4. **固定种子结果**（见 `examples/training.json`）：随机 0% → BC 63% → RL 92% → 贪心 100%
-
-```bash
-python -m robot_agent.cli train --groups 400 --out examples/my_training.json
-```
-
-可选进阶：`advanced/export_sft.py`、`advanced/train_sft.py`（需按 `advanced/requirements.txt` 自行安装训练栈）。数字不能外推到大模型或真机；missing / stale 等故障类型未必进入训练混合，评估时仍要单独看。
-
-持续学习在本课的落点是：**轨迹入库（记忆）→ 评测表 → 改合同/流程/策略 → 再 benchmark**，Evaluator 与安全检查留在改进循环之外（第 11 课）。
-
----
-
-## 08 前沿技术与开源生态
-
-第 12 课给出阅读入口（非本仓库复现声明）。两条线在靠拢：外面用 Harness 编排冻结或可训练的 VLA；模型内吸收历史、子目标与世界模型——**权限、独立验收、安全停机仍由系统保证**。
-
-| 方向 | 代表入口 | 回指课次 |
-|---|---|---|
-| 技能可行性与反馈 | SayCan / Inner Monologue | 02 |
-| 分层场景与失败摘要 | SayPlan / REFLECT | 06 |
-| 代码组合机器人 API | Code as Policies | 04 |
-| 高低层与子目标 | Hi Robot / π0.7 | 01 |
-| 时空 / 模型内记忆 | ReMEmbR、RoboMemory、MemoryVLA | 06 |
-| 多轮交互 RL / 训练基建 | Planner-R1、SimpleVLA-RL、RLinf | 10 |
-| 真机在线与人工干预 | HIL-SERL | 11 |
-| 编排、证据、冻结低层 | Hi-VLA、Harness VLA | 03 |
-| Runtime 与 MCP harness | PhyAgentOS、OpenETA | 08 |
-| 长视觉上下文 | LongContextVLA | 07 |
-
-课程整理脉络参考 HelloAgents 与 [Xbotics 手册第 19 讲](https://xbotics-embodied-ai-club.github.io/Xbotics-Embodied-AI-Handbook/part6-agent-world-model/19-embodied-agent.html)。完整表见 [lessons/12-frontier.md](lessons/12-frontier.md)。
-
----
-
-## 09 项目目录结构
+## 05 项目目录结构
 
 ```text
 Robot-Agent-Course/
@@ -257,7 +167,7 @@ Robot-Agent-Course/
 
 ---
 
-## 10 安装与运行
+## 06 安装与运行
 
 ### 基础环境（主线必装）
 
@@ -298,7 +208,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 11 30 天学习计划
+## 07 30 天学习计划
 
 按每天约 1–2 小时设计；可按周压缩或拉长。
 
@@ -328,7 +238,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 12 评测与项目质量
+## 08 评测与项目质量
 
 ### 自动化结果（主线）
 
@@ -349,7 +259,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 13 Roadmap
+## 09 Roadmap
 
 已完成（课程主线）：
 
@@ -371,7 +281,7 @@ python -m unittest discover -s tests -v
 
 ---
 
-## 14 社区与贡献指南
+## 10 社区与贡献指南
 
 ### 你可以怎么贡献
 
