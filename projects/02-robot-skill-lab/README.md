@@ -1,8 +1,8 @@
 <div align="center">
 
-# Robot Agent Lab
+# Robot Skill Lab
 
-### 从零构建具身智能体 · ReAct / Planning / Reflection
+### Agent2Robot Part 02 · 从零构建具身智能体 · ReAct / Planning / Reflection
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![Simulation](https://img.shields.io/badge/Simulation-Planar%20%7C%20PyBullet-0D9488) ![Baseline](https://img.shields.io/badge/Baseline-120%20episodes-2563EB) ![GPU](https://img.shields.io/badge/Baseline-no%20GPU%20required-475569)
 

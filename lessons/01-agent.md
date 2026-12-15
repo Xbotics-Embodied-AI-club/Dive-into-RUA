@@ -1,8 +1,8 @@
 # 01 · Agent 与具身模型
 
 <!-- title_en: Agents and embodied models -->
-<!-- stage_zh: 基础 -->
-<!-- stage_en: Basics -->
+<!-- stage_zh: Part 01 · 智能体基础 -->
+<!-- stage_en: Part 01 · Agent Fundamentals -->
 <!-- demo: run -->
 <!-- scenario: empty-fridge -->
 <!-- mode: react -->

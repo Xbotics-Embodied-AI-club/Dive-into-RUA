@@ -3,7 +3,7 @@ Stdio-only mock tools. Every mutation passes through Gateway. Restart resets ses
 """
 from mcp.server.fastmcp import FastMCP
 from robot_agent.core import World,Gateway,intent
-mcp=FastMCP('Dive into RUA (simulation only)')
+mcp=FastMCP('Agent2Robot (simulation only)')
 gateway=Gateway(World('slip'))
 remaining=18
 finished=False

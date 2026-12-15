@@ -32,7 +32,7 @@ Python 3.10+，核心只使用标准库，无需 GPU、API Key、npm 或 Docker�
 
 ```bash
 # 解压后进入项目根目录
-cd robot-agent-studio
+cd projects/04-robot-use-agent-studio
 python -m studio.server
 ```
 

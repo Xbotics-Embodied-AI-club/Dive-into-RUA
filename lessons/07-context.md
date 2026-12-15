@@ -1,8 +1,8 @@
 # 07 · 上下文
 
 <!-- title_en: Context -->
-<!-- stage_zh: 实践 -->
-<!-- stage_en: Practice -->
+<!-- stage_zh: Part 03 · 核心工程 -->
+<!-- stage_en: Part 03 · Harness Engineering -->
 <!-- demo: context -->
 <!-- scenario: normal -->
 <!-- mode: react -->

@@ -1,8 +1,8 @@
 # 11 · 综合交付
 
 <!-- title_en: Capstone -->
-<!-- stage_zh: 进阶 -->
-<!-- stage_en: Advanced -->
+<!-- stage_zh: Part 06 · 前沿与综合 -->
+<!-- stage_en: Part 06 · Research & Frontier -->
 <!-- demo: checklist -->
 <!-- scenario: normal -->
 <!-- mode: react -->

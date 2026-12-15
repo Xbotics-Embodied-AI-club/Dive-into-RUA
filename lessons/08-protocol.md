@@ -1,8 +1,8 @@
 # 08 · MCP 与协议
 
 <!-- title_en: MCP and protocols -->
-<!-- stage_zh: 实践 -->
-<!-- stage_en: Practice -->
+<!-- stage_zh: Part 03 · 核心工程 -->
+<!-- stage_en: Part 03 · Harness Engineering -->
 <!-- demo: tools -->
 <!-- scenario: normal -->
 <!-- mode: react -->

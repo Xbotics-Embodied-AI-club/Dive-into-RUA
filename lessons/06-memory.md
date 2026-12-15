@@ -1,8 +1,8 @@
 # 06 · 记忆
 
 <!-- title_en: Memory -->
-<!-- stage_zh: 实践 -->
-<!-- stage_en: Practice -->
+<!-- stage_zh: Part 03 · 核心工程 -->
+<!-- stage_en: Part 03 · Harness Engineering -->
 <!-- demo: memory -->
 <!-- scenario: slip -->
 <!-- mode: react -->

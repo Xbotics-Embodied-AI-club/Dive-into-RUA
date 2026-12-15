@@ -1,8 +1,8 @@
 # 03 · 技能合同与验收
 
 <!-- title_en: Skill contracts and acceptance -->
-<!-- stage_zh: 基础 -->
-<!-- stage_en: Basics -->
+<!-- stage_zh: Part 03 · 核心工程 -->
+<!-- stage_en: Part 03 · Harness Engineering -->
 <!-- demo: contracts -->
 <!-- scenario: missing-evidence -->
 <!-- mode: react -->

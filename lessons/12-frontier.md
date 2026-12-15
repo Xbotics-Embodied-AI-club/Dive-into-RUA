@@ -1,8 +1,8 @@
 # 12 · 前沿阅读
 
 <!-- title_en: Frontier reading -->
-<!-- stage_zh: 前沿 -->
-<!-- stage_en: Frontier -->
+<!-- stage_zh: Part 06 · 前沿与综合 -->
+<!-- stage_en: Part 06 · Research & Frontier -->
 <!-- demo: read -->
 <!-- scenario: normal -->
 <!-- mode: react -->

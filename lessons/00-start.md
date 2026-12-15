@@ -1,8 +1,8 @@
 # 00 · 环境与 Python
 
 <!-- title_en: Environment and Python -->
-<!-- stage_zh: 基础 -->
-<!-- stage_en: Basics -->
+<!-- stage_zh: Part 01 · 智能体基础 -->
+<!-- stage_en: Part 01 · Agent Fundamentals -->
 <!-- demo: hello -->
 <!-- scenario: normal -->
 <!-- mode: react -->

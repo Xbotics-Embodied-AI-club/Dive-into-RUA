@@ -1,1 +1,1 @@
-"""Dive into RUA (Robot use agent): a safe, simulated teaching environment."""
+"""Agent2Robot harness runtime: a safe, simulated teaching environment."""

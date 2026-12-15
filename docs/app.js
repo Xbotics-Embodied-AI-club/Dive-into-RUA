@@ -22,11 +22,11 @@
   };
   const T = {
     zh: {
-      kicker:'具身智能 · 交互课程', lab:'实验室', play:'播放', pause:'暂停', step:'单步', reset:'重置',
+      kicker:'Agent2Robot · 交互课程', lab:'实验室', play:'播放', pause:'暂停', step:'单步', reset:'重置',
       plan:'固定计划', react:'反馈策略', scenario:'情景', policy:'策略', code:'对应代码', trace:'每一步',
       effect:'运行效果', local:'本地同样的命令', hidden:'隐藏', table:'茶几', fridge:'冰箱', shelf:'架子', none:'没有水瓶',
       idle:'还没动作', homeTitle:'把一瓶水从冰箱拿到茶几',
-      homeLead:'左边是十三课。这一页直接跑同一套规则：策略提出技能，Gateway 决定放行，Evaluator 只看证据。',
+      homeLead:'左边是 Agent2Robot 十三课。这一页直接跑同一套规则：策略提出技能，Gateway 决定放行，Evaluator 只看证据。',
       layers:[['认知','选下一步'],['Harness','校验与预算'],['技能','一次动作'],['Runtime','符号世界']],
       heldOff:'手里空着 → observe', heldOn:'手里有瓶 → place', drop:'去掉验证', restore:'恢复验证',
       record:'记一次滑落', search:'检索', budget:'字符预算', over:'必填内容超出预算，安全字段不会被删掉。',
@@ -34,11 +34,11 @@
       session:'新会话', read:'读取状态', messages:'这一步的三条消息', call:'当前调用'
     },
     en: {
-      kicker:'Embodied agents · interactive course', lab:'Lab', play:'Play', pause:'Pause', step:'Step', reset:'Reset',
+      kicker:'Agent2Robot · interactive course', lab:'Lab', play:'Play', pause:'Pause', step:'Step', reset:'Reset',
       plan:'Fixed plan', react:'Reactive', scenario:'Scenario', policy:'Policy', code:'Code', trace:'Steps',
       effect:'What happens', local:'Same command locally', hidden:'hidden', table:'Table', fridge:'Fridge', shelf:'Shelf', none:'No bottle',
       idle:'No action yet', homeTitle:'Carry a bottle from the fridge to the table',
-      homeLead:'Thirteen lessons are on the left. This page runs the same rules: a policy proposes a skill, the gateway allows it, and the evaluator trusts evidence only.',
+      homeLead:'Thirteen Agent2Robot lessons are on the left. This page runs the same rules: a policy proposes a skill, the gateway allows it, and the evaluator trusts evidence only.',
       layers:[['Cognition','Choose the next skill'],['Harness','Check and budget'],['Skill','One action'],['Runtime','Symbolic world']],
       heldOff:'Empty gripper → observe', heldOn:'Bottle in hand → place', drop:'Drop verify', restore:'Restore verify',
       record:'Record a slip', search:'Search', budget:'Character budget', over:'Mandatory context exceeds the budget. Safety fields stay.',
@@ -91,7 +91,7 @@
     const current = lesson(page);
     const ui = t();
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = current ? current.id + ' · ' + current.title[lang] + ' · Dive into RUA' : 'Dive into RUA (Robot use agent)';
+    document.title = current ? current.id + ' · ' + current.title[lang] + ' · Agent2Robot' : 'Agent2Robot · Robot-Use Agent';
     let lastStage = '';
     const nav = ['<button data-page="home" class="' + (page === 'home' ? 'on' : '') + '">' + esc(ui.lab) + '</button>'].concat(course.lessons.map(item => {
       const head = item.stage[lang] === lastStage ? '' : '<p class="group">' + esc(item.stage[lang]) + '</p>';
@@ -101,7 +101,7 @@
     const article = current
       ? '<p class="kicker">' + esc(current.stage[lang]) + ' · ' + current.id + '</p><h1>' + esc(current.title[lang]) + '</h1><div class="prose">' + current.html[lang] + '</div>'
       : '<p class="kicker">' + esc(ui.kicker) + '</p><h1>' + esc(ui.homeTitle) + '</h1><p class="lead">' + esc(ui.homeLead) + '</p><div class="layers">' + ui.layers.map(pair => '<div><b>' + esc(pair[0]) + '</b><span>' + esc(pair[1]) + '</span></div>').join('') + '</div>';
-    app.innerHTML = '<header><a class="brand" href="#home">Dive into RUA</a><div class="lang" role="group"><button data-lang="zh" class="' + (lang === 'zh' ? 'on' : '') + '">中文</button><button data-lang="en" class="' + (lang === 'en' ? 'on' : '') + '">EN</button></div></header><div class="shell"><nav>' + nav + '</nav><main>' + article + '<section class="lab" id="lab"></section><p class="foot">' + esc(ui.foot) + '</p></main></div>';
+    app.innerHTML = '<header><a class="brand" href="#home">Agent2Robot</a><div class="lang" role="group"><button data-lang="zh" class="' + (lang === 'zh' ? 'on' : '') + '">中文</button><button data-lang="en" class="' + (lang === 'en' ? 'on' : '') + '">EN</button></div></header><div class="shell"><nav>' + nav + '</nav><main>' + article + '<section class="lab" id="lab"></section><p class="foot">' + esc(ui.foot) + '</p></main></div>';
     app.querySelectorAll('[data-page]').forEach(button => { button.onclick = () => { location.hash = button.dataset.page; }; });
     app.querySelectorAll('[data-lang]').forEach(button => { button.onclick = () => { lang = button.dataset.lang; localStorage.setItem('diea-lang', lang); render(); }; });
     mount(current);

@@ -1,14 +1,18 @@
-# Dive into RUA (Robot Use Agent)
+# Agent2Robot: Hands-on Robot-Use Agent
 
-Get a bottle from the fridge to the living-room table.
+**From Agent Fundamentals to Robot-Use Intelligence**
 
-The gripper slips once. A plan written in advance stops there. An agent that looks again observes, picks the bottle up, sets it down, and proves the task with evidence. All thirteen lessons hang on that one bottle.
+An beginner-friendly open course that bridges AI Agent Engineering and Robotics Engineering. Start from LLM agents, learn how a general agent perceives, understands, and uses a robot, and build embodied agents with planning, reliable execution, recovery, and continual learning.
+
+**Motto: Think · Act · Verify · Remember · Learn**
 
 ![A robot carries a bottle from an open fridge toward the living room](docs/assets/banner.jpg)
 
-[Read it and watch it run](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/) · [中文](README.md)
+[Read it and watch it run](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/) · [中文](README.md) · [Curriculum outline](curriculum/OUTLINE.md)
 
-No GPU, no API key, and no physical robot.
+**v0.2** ships 14 runnable lessons, light simulation, harness, memory/context, Studio, and CPU policy learning. The planned ~23-chapter curriculum is in the outline; items not marked delivered are not claimed as implemented.
+
+No GPU, API key, or real robot for the main track. ROS / MuJoCo not required.
 
 ---
 
@@ -31,285 +35,155 @@ No GPU, no API key, and no physical robot.
 
 ### Positioning
 
-**Dive into RUA** is an embodied-agent course that runs in the browser and on your machine. One task—fetch water from the fridge to the table—ties together **Model + Harness + Skills + Runtime** as reproducible experiments, not slide-only theory.
+Tasks such as “fridge → table” turn **Model + Harness + Skills + Runtime** into experiments: policies propose, the Gateway adjudicates, the Evaluator trusts independent evidence only. Models must not bypass the execution layer to drive motors.
 
-The main line is a symbolic simulator (rooms, fridge, state versions, independent acceptance). No motors. `extras/` adds a planar-arm Lab and a visual Studio as physical and low-code extensions of the same ideas.
+### Three pillars
 
-### Learning goals
-
-By the end you should be able to:
-
-- Separate a chatbot from an agent, and name what each of the four layers owns
-- Compare a fixed plan with ReAct under faults such as a slipped grasp
-- Define “done” with skill contracts and independent evidence, and “no motion” under safety stops
-- Build workflows, multi-agent messages, and memory search while keeping the Gateway as the only executor
-- Run tabular policy learning on CPU (imitation → group-normalized advantage) and wire reward to acceptance
-- Map frontier papers back to a concrete lesson layer instead of trend talk
+1. **Robot Agent Harness Engineering** — contracts, gateway, evidence, safety, budgets  
+2. **Robot-Use Agent Engineering** — how a general model uses a robot (workflows / Studio; VLA routes reserved)  
+3. **Robot Agent Evaluation & Learning** — evaluation, rollouts, reward, policy improvement  
 
 ### Who it is for
 
-| Audience | Fit | Notes |
-|---|---|---|
-| Students / engineers past Python basics | Main track | Dict as state, function as decision is enough |
-| Robotics / embodied beginners | Main track | Build an agent systems view before real robots or VLAs |
-| Agent / LLM builders who need the “body” side | Main track | Harness, evidence, budgets, protocols transfer |
-| People with sim / arm experience who need decision + eval | Main + extras | Lab / Studio add planar kinematics and workflow editing |
-| Demo-only readers | Browse | Online Demo or local `docs/index.html` |
-
-**Not required** for the main track: GPU, cloud API, real robot, ROS, MuJoCo. Optional LLM / MCP / training stacks are under [Install and run](#06-install-and-run).
+Embodied-AI beginners, students and researchers; LLM-agent builders moving to robots; robotics engineers who need harness and planning; open-source learners interested in VLA and agentic RL.
 
 ---
 
 ## 02 Quick start
 
-### Web demo (best first step)
+### Web demo
 
-Open the [course site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/). Pick a lesson on the left; text sits above the live run. Jump by hash: lab [`#home`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#home), lessons [`#00`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) … [`#12`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12). Locally open `docs/index.html` with the same hashes.
+Open the [course site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/). Lab [`#home`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#home), lessons [`#00`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) … [`#12`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12). Or open `docs/index.html` locally.
 
 ### The route goes wrong
 
 ![Six beats: living room, fridge, look, slip, look again, place](docs/assets/route.jpg)
 
-At step 4 the bottle hits the floor. The old observation expires; the gateway refuses a pick that relies on it. The reactive policy spends two extra steps and finishes. The fixed plan walks the original list, then asks for help.
+At step 4 the bottle drops. Stale observations are refused. Reactive finishes; the fixed plan ends in help.
 
 ### One local command
 
 ```bash
-# Python 3.10+, repo root, no third-party deps
 python -m robot_agent.cli run --scenario slip
 python -m unittest discover -s tests -v
 ```
 
-Use `py -3` on Windows or `python3` on macOS/Linux if needed.
+### Stage projects
 
-Expect: `slip` + default ReAct ≈ 10 steps `status=success`; 11 tests pass.
-
-### Simulation GIF / extensions
-
-The main line is a symbolic state machine plus page playback, not video rendering. For a visible arm:
-
-| Asset | Path | Notes |
+| Project | Path | One line |
 |---|---|---|
-| Planar recovery GIF | `extras/robot-agent-lab-github/docs/assets/demo.gif` | Slip → re-observe → replan → sort done |
-| Lab dashboard | `extras/robot-agent-lab-github/docs/index.html` | Offline replay of real Python traces |
-| Studio live sim | `extras/robot-agent-studio` | Local server, drag nodes, run workflows |
+| Hello Robot Agent | [projects/01-hello-robot-agent](projects/01-hello-robot-agent/) | Minimal agent loop |
+| Robot Skill Lab | [projects/02-robot-skill-lab](projects/02-robot-skill-lab/) | Planar sort + GIF |
+| Robot Harness Lab | [projects/03-robot-harness-lab](projects/03-robot-harness-lab/) | Fetch contracts |
+| Robot-Use Agent Studio | [projects/04-robot-use-agent-studio](projects/04-robot-use-agent-studio/) | Visual workflows |
+| Embodied Agent RL Lab | [projects/05-embodied-agent-rl-lab](projects/05-embodied-agent-rl-lab/) | CPU policy learning |
+| Personal Robot Agent | [projects/06-personal-robot-agent](projects/06-personal-robot-agent/) | Capstone checklist |
 
 ---
 
 ## 03 Course design and learning path
 
-Three stages: **Basics → Practice → Frontier (with advanced labs)**.
-
 ```text
-Basics (00–03)      State, agent, ReAct vs plan, contracts, safety stops
-      ↓
-Practice (04–09)    Workflows, multi-agent, memory, context budget, MCP, benchmarks
-      ↓
-Advanced / frontier (10–12)  Policy learning, capstone, paper mapping
+Part 01 Agent Fundamentals     Hello Robot Agent (lessons 00–02)
+Part 02 Robot Fundamentals     Robot Skill Lab (planar project)
+Part 03 Harness Engineering    Robot Harness Lab (03, 05–09)
+Part 04 Robot-Use Agent        Studio + workflows (04)
+Part 05 Learning               Embodied Agent RL Lab (10)
+Part 06 Research & Frontier    Personal Robot Agent (11–12)
 ```
 
-| Stage | Lessons | Focus |
-|---|---|---|
-| Basics | 00–03 | Finish fetch; four layers; two policies; evidence as done |
-| Practice | 04–09 | Sequences; multi-agent proposes only; memory and budget; protocol and tables |
-| Advanced / frontier | 10–12 | Reward ↔ acceptance; ship a testable agent; map papers back |
-
-Extras are outside the lesson numbers: finish the symbolic loop, then Lab, then Studio.
+See [curriculum/OUTLINE.md](curriculum/OUTLINE.md) for delivered vs planned chapters.
 
 ---
 
 ## 04 Full syllabus
 
-| Lesson | Stage | Topics | Lab / demo | Level |
+| Lesson | Part | Topics | Lab | Level |
 |---|---|---|---|---|
-| [00 Environment and Python](lessons/00-start.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) | Basics | Dict = state, function = decision | `run --scenario normal`, ~8 steps | ★☆☆ |
-| [01 Agents and embodied models](lessons/01-agent.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#01) | Basics | Chat vs agent; four layers | `empty-fridge` → storage | ★☆☆ |
-| [02 ReAct and a fixed plan](lessons/02-loop.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#02) | Basics | Closed loop vs open list | `slip`: ReAct succeeds / Plan needs help | ★★☆ |
-| [03 Skill contracts and acceptance](lessons/03-harness.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#03) | Basics | Pre/post, evidence, e-stop | No evidence → no `finish`; low battery → no motion | ★★☆ |
-| [04 Workflows](lessons/04-workflow.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#04) | Practice | Skill sequences and verify | Drop verify → task incomplete | ★★☆ |
-| [05 Multi-agent teams](lessons/05-frameworks.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#05) | Practice | Observer / Planner / Reviewer | Three messages/step; Gateway executes | ★★☆ |
-| [06 Memory](lessons/06-memory.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#06) | Practice | Store and retrieve failures | Query `grasp missed` | ★★☆ |
-| [07 Context](lessons/07-context.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#07) | Practice | Goal / state / rule budget | Overflow raises; never silent delete | ★★☆ |
-| [08 MCP and protocols](lessons/08-protocol.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#08) | Practice | Capability exchange and `call_skill` | Tool calls still through Gateway | ★★★ |
-| [09 Simulation and evaluation](lessons/09-simulation.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#09) | Practice | Ten scenarios × two policies | `cli benchmark`; safety refuse ≠ skill fail | ★★☆ |
-| [10 Policy learning](lessons/10-rl.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#10) | Advanced | Imitation + group-advantage REINFORCE | Random 0% → BC 63% → learned 92% (not full GRPO) | ★★★ |
-| [11 Capstone](lessons/11-capstone.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#11) | Advanced | Recoverable success + zero-motion safety | Tests + benchmark as acceptance | ★★★ |
-| [12 Frontier reading](lessons/12-frontier.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12) | Frontier | Map papers/frameworks back | Last column points to lessons 01–11 | ★★☆ |
-
-Bilingual lesson text lives in `lessons/*.md`.
+| [00 Environment and Python](lessons/00-start.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) | 01 | Dict = state | `normal` | ★☆☆ |
+| [01 Agents and embodied models](lessons/01-agent.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#01) | 01 | Chat vs agent; four layers | `empty-fridge` | ★☆☆ |
+| [02 ReAct and a fixed plan](lessons/02-loop.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#02) | 01 | Closed vs open loop | `slip` | ★★☆ |
+| [03 Skill contracts and acceptance](lessons/03-harness.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#03) | 03 | Contracts, evidence, e-stop | `contracts` | ★★☆ |
+| [04 Workflows](lessons/04-workflow.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#04) | 04 | Sequences and verify | workflow JSON | ★★☆ |
+| [05 Multi-agent teams](lessons/05-frameworks.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#05) | 03 | Observer/Planner/Reviewer | `--mode team` | ★★☆ |
+| [06 Memory](lessons/06-memory.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#06) | 03 | Store and retrieve | memory CLI | ★★☆ |
+| [07 Context](lessons/07-context.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#07) | 03 | Budget and safety fields | `context` | ★★☆ |
+| [08 MCP and protocols](lessons/08-protocol.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#08) | 03 | Capabilities via Gateway | optional MCP | ★★★ |
+| [09 Simulation and evaluation](lessons/09-simulation.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#09) | 03 | Ten scenarios × two policies | `benchmark` | ★★☆ |
+| [10 Policy learning](lessons/10-rl.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#10) | 05 | BC + group-advantage REINFORCE | `train` | ★★★ |
+| [11 Capstone](lessons/11-capstone.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#11) | 06 | Recovery + zero-motion safety | tests | ★★★ |
+| [12 Frontier reading](lessons/12-frontier.md) · [Site](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12) | 06 | Map papers back | reading table | ★★☆ |
 
 ---
 
 ## 05 Repository layout
 
 ```text
-Robot-Agent-Course/
-├── README.md / README_EN.md
-├── lessons/                     # Lessons 00–12 (bilingual)
-├── robot_agent/                 # World / Gateway / policies / memory / RL / CLI
-├── docs/                        # Course site + sim frontend (GitHub Pages)
-├── tests/                       # Course unit tests
-├── examples/                    # benchmark, workflow, training, SFT samples
-├── scripts/                     # Demo / site build, sim checks
-├── advanced/                    # Optional MCP, SFT export/train
-├── extras/
-│   ├── robot-agent-lab-github/  # Planar Lab
-│   └── robot-agent-studio/      # Visual Studio
-└── .github/workflows/           # CI + Pages
+Agent2Robot/
+├── curriculum/OUTLINE.md
+├── lessons/                     # v0.2 lessons 00–12
+├── robot_agent/                 # Harness Lab runtime
+├── projects/01…06-…             # Six stage projects
+├── docs/ · tests/ · examples/ · scripts/ · advanced/
+└── .github/workflows/
 ```
-
-| Kind | Paths |
-|---|---|
-| Tutorials | `lessons/`, `docs/`, extras `docs/tutorial.md` |
-| Source | `robot_agent/`, `advanced/`, `extras/*/…` |
-| Tests | `tests/`, extras tests |
-| Experiment assets | `examples/`, `docs/demo-data.js`, extras examples and GIFs |
 
 ---
 
 ## 06 Install and run
 
-### Baseline (required)
-
-- Python **3.10+**
-- Run commands from the **repo root**
-- Main track needs **stdlib only**
-
 ```bash
 python -m robot_agent.cli run --scenario normal
-python -m robot_agent.cli run --scenario slip --mode plan
 python -m robot_agent.cli run --scenario slip --mode react
 python -m robot_agent.cli benchmark
 python -m unittest discover -s tests -v
 ```
 
-Subcommands: `run` / `train` / `memory` / `benchmark` / `contracts` / `context`. Scenarios: `normal`, `slip`, `missing-evidence`, `stale-evidence`, `low-battery`, `estop`, `collision`, `offline`, `empty-fridge`, `missing-object`.
+```bash
+cd projects/02-robot-skill-lab
+python main.py --backend planar --mode hybrid --slip --out trace.json
 
-### Optional
+cd projects/04-robot-use-agent-studio
+python -m studio.server
+```
 
-| Need | How |
-|---|---|
-| Optional LLM policy | `.env.example` (`LLM_*`); inject as env vars; never commit secrets |
-| MCP / training stack | `advanced/requirements.txt`; install only what you use |
-| Lab GIF | `pip install Pillow`, then `python render.py trace.json demo.gif` in Lab |
-| Studio | Stdlib HTTP server; see `docs/integration.md` for third-party hooks |
-
-### FAQ
-
-| Symptom | Fix |
-|---|---|
-| No `python` | Windows: `py -3`; macOS/Linux: `python3` |
-| `ModuleNotFoundError: robot_agent` | Stay at repo root, not under `extras/` |
-| Plan fails on `slip` | Expected; use `--mode react` or lesson 02 |
-| Real robot / GPU training | Out of main scope; read lessons 11–12 boundaries first |
-| Pages ≠ local | Trust `docs/`; CI runs `scripts/build_site.py` |
-
-Symbolic simulation does **not** connect to hardware. Safety scenarios teach stops; they are not industrial functional-safety certification.
+Optional LLM via `.env.example`; MCP/training via `advanced/requirements.txt`. Symbolic simulation does not connect to hardware.
 
 ---
 
 ## 07 30-day study plan
 
-About 1–2 hours per day; compress or stretch by week.
-
-| Phase | Days | Goal | Homework |
-|---|---|---|---|
-| Week 1 · Basics | D1–D2 | Setup + lessons 00–01 | Run `normal`; sketch the four layers |
-| | D3–D4 | Lessons 02–03 | Compare plan/react on `slip`; draft a “no evidence → no finish” test |
-| | D5–D7 | Review | Hand-run `empty-fridge`, `estop`, `low-battery` |
-| Week 2 · Practice A | D8–D10 | Lessons 04–05 | Edit `examples/workflow.json`; read team messages |
-| | D11–D14 | Lessons 06–07 | Build a memory DB; hit the context budget on purpose |
-| Week 3 · Practice B | D15–D17 | Lessons 08–09 | Skim optional MCP path; interpret your own `benchmark` dump |
-| | D18–D21 | Extras (optional) | Lab three modes + slip, or Studio export of a custom graph |
-| Week 4 · Capstone | D22–D25 | Lessons 10–11 | Run `train`; compare to `examples/training.json`; keep traces and test output |
-| | D26–D28 | Lesson 12 | Deep-read 2–3 papers; map each to a layer/lesson |
-| | D29–D30 | **Graduation project** | Below |
-
-### Graduation project (lesson 11 bar)
-
-Ship a “reliable fetch agent” pack:
-
-1. One successful recovery trace (e.g. `slip`) and one zero-motion safety trace (e.g. `estop`)
-2. `unittest` and `benchmark` results
-3. A four-layer diagram
-4. A short failure review: change flow / contracts / memory before weights
-
-Score split: task loop 30 · contracts and safety 20 · recovery 20 · logs and evaluation 15 · reproducibility 15.
+| Phase | Days | Focus |
+|---|---|---|
+| Part 01 | D1–D7 | Lessons 00–02 |
+| Part 02 | D8–D11 | Skill Lab modes + slip |
+| Part 03 | D12–D20 | Lessons 03, 05–09 |
+| Part 04 | D21–D23 | Lesson 04 + Studio |
+| Part 05 | D24–D26 | `train` vs `examples/training.json` |
+| Part 06 | D27–D30 | Capstone checklist |
 
 ---
 
 ## 08 Evaluation and quality
 
-### Automated (main track)
-
-- 11 unit tests (budget, stale observation, safety stops, memory, training advantage, plan vs react, …) — see `examples/test-results.txt`
-- CI on Python 3.10 / 3.12: tests, `benchmark`, demo/site build, `check_sim.js`
-- Training sample: `examples/training.json` (tabular group-normalized REINFORCE, **not** full GRPO)
-
-### Capability boundary
-
-| Supports claims about | Does not support |
-|---|---|
-| Contracts, evidence, Gateway under fault modes | Real-robot grasp rates or force control |
-| Policy contrast and tabular RL trends in symbols | The same numbers for LLMs / VLAs |
-| Teaching semantics of zero motion | Functional-safety product certification |
-| Site and CLI consistency (build scripts) | Live LLM calls inside the browser by default |
-
-Treat safety refusals and help-stops as distinct from capability failures (lesson 09).
+11 unit tests · CI on 3.10/3.12 · training sample random 0% → BC 63% → RL 92% (tabular; **not** full GRPO). Safety refusals are not capability failures.
 
 ---
 
 ## 09 Roadmap
 
-Done:
+**v0.2 done:** 14 lessons, symbolic harness, memory/context, Skill Lab, Studio, CPU learning, Pages.
 
-- [x] Symbolic home-fetch runtime + thirteen-lesson site
-- [x] Contracts / evidence / safety scenarios and benchmark
-- [x] Memory, context budget, workflow and multi-agent demos
-- [x] CPU tabular policy learning and test gate
-- [x] Extras: planar Lab and Studio
-
-Planned / welcome:
-
-- [ ] Closer metric alignment across main, Lab, and Studio
-- [ ] Clearer optional LLM vs rule trace comparison (still offline by default)
-- [ ] Living lesson-12 reading list with mappings (no unverified “reproduced” claims)
-- [ ] LICENSE and contribution templates
-- [ ] Optional richer exports for external trainers without diluting the teaching core
-
-Hardware loops, full GRPO/VLA training, industrial safety stacks are **out of default scope**.
+**Next:** ~23 chapters, robot fundamentals chapters, live tool-calling, spatial grounding, Code as Policy, optional MuJoCo, hybrid VLA behind harness, unified eval, living paper index.
 
 ---
 
 ## 10 Community and contributing
 
-### How to contribute
+Do not bypass independent acceptance or safety zero-motion. Mark outline rows when chapters move from planned to delivered. Before PRs: tests + `benchmark`.
 
-- Fix lesson typos, keep EN/ZH aligned, improve example interpretation
-- New tests or scenarios must not bypass independent acceptance or safety zero-motion
-- Extras fixes: PR in the subfolder and note impact on main lesson numbers
-- Frontier links: include “read for” and “maps to lesson”
-
-Before a PR:
-
-```bash
-python -m unittest discover -s tests -v
-python -m robot_agent.cli benchmark
-```
-
-### Talk
-
-- Course and handbook: [Dive into RUA](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/) · [Xbotics Handbook, lecture 19](https://xbotics-embodied-ai-club.github.io/Xbotics-Embodied-AI-Handbook/part6-agent-world-model/19-embodied-agent.html)
-- Issues / Discussions for repro and course questions
-
-### Acknowledgments
-
-Thanks to HelloAgents, the Xbotics embodied-AI club, and authors of the cited open work. This course is a teaching distillate and runnable miniature, not an endorsement that those papers are reproduced here.
-
-### License
-
-If no `LICENSE` file is present yet, confirm terms with maintainers before redistribution. **Local teaching and experiments** are the assumed default. Extras may state their own terms. SPDX license PRs are welcome.
+Site: [Dive-into-RUA Pages](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/). Thanks to HelloAgents, Xbotics, and cited open work—this is a teaching distillate, not a reproduction claim.
 
 ---
 
-Symbolic simulation. It does not connect to hardware. Get the bottle right under contracts and evidence first; then grow the world.
+Symbolic simulation. No hardware.
