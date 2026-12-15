@@ -1,26 +1,72 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第00章 · Python 与开发环境</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 00 / 22 章</span></nav><article><h1>第00章 · Python 与开发环境</h1>
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="01-embodied-agent.html">下一章</a></p>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter00_basics/README.md">补充实验</a> · <a href="01-embodied-agent.html">下一章</a></p>
 <blockquote>
-<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 00</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 00</code>。补充完整状态循环与单元测试见 <code>labs/chapter00_basics/</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
 </blockquote>
 <blockquote>
-<p>本课不需要机器人、显卡、ROS、Docker 或大模型 API。目标不是先学完 Python，而是掌握读懂后面代码所需的最少知识。建议 60–90 分钟。</p>
+<p>本课不需要机器人、显卡、ROS、Docker 或大模型 API。目标不是先学完 Python，而是掌握读懂后面代码所需的最少知识。建议 60–90 分钟。此处机器人是布尔状态模拟，不是物理仿真或 LLM Agent。</p>
 </blockquote>
 <h2>0.1 为什么用 Python 学 Robot Agent？</h2>
 <p>机器人系统的底层控制常使用 C++ 等语言，而高层任务规划、模型接口、数据处理和仿真往往可以使用 Python。我们先把机器人当成一个有状态、有能力目录的环境：程序发出请求，环境返回结果。这样可以先学 Agent 工程，不必同时学习机械臂动力学。课程有三个层次：符号状态世界（主线）、二维机械臂（extras）、真实物理仿真（选修参考）。第一层不会模拟真实接触和碰撞，但能验证任务逻辑。</p>
-<h2>0.2 安装与打开项目</h2>
+<h2>0.2 推荐学习资源</h2>
+<table>
+<thead>
+<tr>
+  <th>资源</th>
+  <th>建议内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/datawhalechina/learn-python-the-smart-way">Datawhale 聪明方法学 Python</a></td>
+  <td>主教材：基础语法、数据结构、函数、模块</td>
+</tr>
+<tr>
+  <td><a href="https://liaoxuefeng.com/books/python/">廖雪峰 Python 教程</a></td>
+  <td>中文补充：函数、类、异常、文件</td>
+</tr>
+<tr>
+  <td><a href="https://cs50.harvard.edu/python/">CS50P</a></td>
+  <td>函数、条件、循环、异常、单元测试、文件</td>
+</tr>
+<tr>
+  <td><a href="https://programming-26.mooc.fi/part-1/">Helsinki Python MOOC 2026</a></td>
+  <td>补充练习</td>
+</tr>
+<tr>
+  <td><a href="https://docs.python.org/zh-cn/3/tutorial/">Python 官方教程</a></td>
+  <td>查阅控制流、数据结构、模块、输入输出、异常、类</td>
+</tr>
+<tr>
+  <td><a href="https://docs.python.org/zh-cn/3/library/venv.html">venv 官方文档</a></td>
+  <td>虚拟环境</td>
+</tr>
+<tr>
+  <td><a href="https://git-scm.com/book/zh/v2">Pro Git 中文版</a></td>
+  <td>起步、Git 基础</td>
+</tr>
+<tr>
+  <td><a href="https://docs.python.org/zh-cn/3/library/unittest.html">unittest</a></td>
+  <td>自动化测试</td>
+</tr>
+</tbody>
+</table>
+<p>资源均为外链，不复制第三方教材；免费阅读不等同于允许任意再分发，引用时遵守各自许可。熟悉 Python 的学员可跳过语法精读，直接做 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter00_basics/README.md">补充实验验收</a>。</p>
+<h2>0.3 安装与打开项目</h2>
 <p>从 <a href="https://www.python.org/downloads/">Python 官网</a> 安装 3.10 或更高版本。Windows 安装时勾选 Add Python to PATH；macOS/Linux 可以用系统可用的 <code>python3</code>。下载本仓库 ZIP、解压，用 VS Code 或任意文本编辑器打开 <strong>包含 README.md 的 Dive-into-RUA 目录</strong>。终端是输入命令的窗口，不是 Python 的 <code>&gt;&gt;&gt;</code> 交互提示符。</p>
 <pre><code class="language-bash">python --version
+python -m pip --version
+git --version
 python -m labs.run 00
 </code></pre>
-<p>Windows 如果只有 <code>py</code>，可用 <code>py -3 -m labs.run 00</code>，后面命令同理。Linux/macOS 如没有 <code>python</code> 则换成 <code>python3</code>。不需要运行 pip。<code>-m</code> 的意思是运行一个可导入的模块；<code>labs.run</code> 对应 <code>labs/run.py</code>。Python 从当前工作目录寻找包，所以不要进入 <code>labs/</code> 后再照抄命令。</p>
+<p>Windows 如果只有 <code>py</code>，可用 <code>py -3 -m labs.run 00</code>，后面命令同理。Linux/macOS 如没有 <code>python</code> 则换成 <code>python3</code>。不需要运行 pip。<code>-m</code> 的意思是运行一个可导入的模块；<code>labs.run</code> 对应 <code>labs/run.py</code>。Python 从当前工作目录寻找包，所以不要进入 <code>labs/</code> 后再照抄命令。Git 可选。</p>
 <p>可选虚拟环境用于隔离后续 MCP、模型库依赖，基础实验不强制：</p>
 <pre><code class="language-bash">python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
 # macOS/Linux: source .venv/bin/activate
 </code></pre>
 <p>如果 PowerShell 策略不允许激活脚本，可以直接使用 <code>.venv\Scripts\python.exe</code>，无需修改系统策略。</p>
-<h2>0.3 必要的 Python 语法</h2>
+<h2>0.4 必要的 Python 语法</h2>
 <p>把机器人状态写成字典（dict）：</p>
 <pre><code class="language-python">state = {&quot;holding&quot;: False, &quot;visible&quot;: True}
 print(state[&quot;visible&quot;])  # True
@@ -42,8 +88,8 @@ print(choose({&quot;holding&quot;: False, &quot;visible&quot;: True}))
 for index, skill in enumerate(plan, start=1):
     print(index, skill)
 </code></pre>
-<p>这只是打印步骤，没有真的调用机器人。下一课把打印替换成受控执行，再下一课让反馈改变列表。</p>
-<h2>0.4 从 Python 字典到 JSON</h2>
+<p>这只是打印步骤，没有真的调用机器人。下一节用完整状态循环替换打印。</p>
+<h2>0.5 从 Python 字典到 JSON</h2>
 <p>模型、HTTP 接口和 MCP 常用 JSON 交换数据。Python dict 和 JSON 文本不是一回事：Python 用 <code>True</code>、<code>None</code>，JSON 用 <code>true</code>、<code>null</code>。不要自己用字符串替换。</p>
 <pre><code class="language-python">import json
 request = {&quot;skill&quot;: &quot;pick&quot;, &quot;arguments&quot;: {&quot;object_id&quot;: &quot;bottle&quot;}}
@@ -52,19 +98,38 @@ print(wire)
 print(json.loads(wire)[&quot;arguments&quot;][&quot;object_id&quot;])
 </code></pre>
 <p>序列化把对象转换为文本，反序列化把文本恢复为对象。后续 Gateway 还需要检查字段类型、技能是否存在、参数是否有效。JSON 可解析并不意味着请求应该执行。</p>
-<h2>0.5 认识项目与运行结果</h2>
-<pre><code class="language-text">robot_agent/core.py       世界、技能目录、验证、执行循环
-robot_agent/policies.py   固定计划、消息协作、可选模型接口
-robot_agent/memory.py     SQLite 记忆和上下文构建
-robot_agent/rl.py         CPU 学习实验
-labs/run.py              每课一个可独立执行的实验函数
-examples/                工作流、轨迹和训练记录
-extras/                  二维机械臂与 Studio 独立项目
+<h2>0.6 从最小状态到执行循环</h2>
+<p>阅读 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter00_basics/robot_basics.py"><code>labs/chapter00_basics/robot_basics.py</code></a>，依次看 <code>choose</code>、<code>parse_request</code>、<code>Robot.execute</code>、<code>run</code>、<code>main</code>。</p>
+<ol>
+<li><strong>字典</strong>：<code>state = {'visible': True, 'holding': False, 'placed': False}</code>；字段描述当前环境。</li>
+<li><strong>条件与函数</strong>：<code>choose(state)</code> 返回 <code>pick</code>；把 holding 改为 True，返回 <code>place</code>。函数只选择动作，不改变世界。</li>
+<li><strong>JSON 与异常</strong>：<code>parse_request</code> 将 JSON 字符串恢复为字典并校验工具名和参数；合法 JSON 不代表可执行请求。</li>
+<li><strong>类</strong>：<code>Robot</code> 保存自己的状态；<code>execute</code> 检查前置条件再更新状态。</li>
+<li><strong>循环与停止</strong>：<code>run</code> 每次重新选择动作，收到反馈，写入轨迹；达上限停止，不误报成功。</li>
+<li><strong>文件与命令行</strong>：<code>main</code> 使用 argparse 读取参数，pathlib 写入 JSON 文件。</li>
+<li><strong>单元测试</strong>：用 unittest 验证每个环节，而不是只看终端输出。</li>
+</ol>
+<p>在 <code>labs/chapter00_basics/</code> 目录执行：</p>
+<pre><code class="language-bash">python robot_basics.py --scenario normal --out normal.json
+python robot_basics.py --scenario slip --out slip.json
+python robot_basics.py --scenario missing --max-steps 3 --out missing.json
+python -m unittest -v
+</code></pre>
+<p>实际结果：normal success 4 步；slip success 6 步（首次抓空后重新观察）；missing budget_exhausted 3 步。10 个测试应全部通过。</p>
+<h2>0.7 认识项目与运行结果</h2>
+<pre><code class="language-text">robot_agent/core.py              世界、技能目录、验证、执行循环
+robot_agent/policies.py          固定计划、消息协作、可选模型接口
+robot_agent/memory.py            SQLite 记忆和上下文构建
+robot_agent/rl.py                CPU 学习实验
+labs/run.py                      每课一个可独立执行的实验函数
+labs/chapter00_basics/           第00章完整状态循环与单元测试
+examples/                        工作流、轨迹和训练记录
+extras/                          二维机械臂与 Studio 独立项目
 </code></pre>
 <pre><code class="language-bash">python -m robot_agent.cli run --scenario normal --out examples/my_trace.json
 </code></pre>
 <p>终端打印 JSON，文件中也保存同一份报告。正常状态 <code>status=success</code>、<code>steps=8</code>；<code>initial</code> 是初始状态，<code>trace</code> 是逐步请求与结果，<code>evaluation</code> 是最终独立验收状态。浏览器打开 <code>docs/household.html</code> 可以观察已预生成的轨迹；它不会自动读取刚刚导出的 JSON，也不是实时物理仿真。</p>
-<h2>0.6 常见问题与自查</h2>
+<h2>0.8 常见问题、练习与验收</h2>
 <table>
 <thead>
 <tr>
@@ -95,10 +160,15 @@ extras/                  二维机械臂与 Studio 独立项目
 </tr>
 </tbody>
 </table>
-<p>练习 A：把示例中 <code>visible</code> 改为 False、holding 改为 False，预测输出。答案：observe。
-练习 B：把 holding 和 visible 同时设为 True，为什么输出 place？答案：持物条件优先，避免抓取第二件物体。
-练习 C：将正常任务的 <code>--max-steps</code> 改成 2。答案：输出 budget_exhausted；步骤预算耗尽不是任务完成。</p>
-<p><strong>本课交付</strong>：一份 hello.py、一份正常任务 trace、一段用自己的话解释“选择动作”和“执行动作”的区别。无需把全部代码背下来。</p>
+<p>练习：</p>
+<ul>
+<li>将 <code>choose</code> 的 holding 判断与 visible 判断交换，再运行测试，理解动作优先级。恢复代码。</li>
+<li>将正常任务的 max-steps 改为 2，解释为什么未完成（budget_exhausted；步骤预算耗尽不是任务完成）。</li>
+<li>在 parse_request 中传入不存在的工具和缺少参数的请求，确认均被拒绝。</li>
+<li>给 Robot 新增 <code>battery</code> 字段，设计低电量拒绝运动的规则，并新增测试。此项由学员完成，非当前已实现功能。</li>
+<li>将正常、失败、预算耗尽三个 JSON 轨迹读入 Python，输出动作次数和失败次数。</li>
+</ul>
+<p><strong>本课交付</strong>：能解释字典与 JSON 的区别、动作选择与执行的区别；能运行正常/失败/停止三个场景；能修改一个条件并编写测试；提交 Python 源码、轨迹和测试结果。熟悉 Python 的学员可直接验收。完成后进入第01章。</p>
 <hr />
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="01-embodied-agent.html">下一章</a></p>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter00_basics/README.md">补充实验</a> · <a href="01-embodied-agent.html">下一章</a></p>
 </article></body></html>

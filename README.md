@@ -66,7 +66,7 @@ flowchart TD
 
 | 模块 | 章节 | 实验 | 难度 |
 |---|---|---|---|
-| P01 | [00 · Python 与开发环境](chapters/part01-agent-fundamentals/00-python.md) | Python 状态决策 | 入门 |
+| P01 | [00 · Python 与开发环境](chapters/part01-agent-fundamentals/00-python.md) | Python 状态决策 / [补充循环](labs/chapter00_basics/) | 入门 |
 | P01 | [01 · 从 Chatbot 到 Embodied Agent](chapters/part01-agent-fundamentals/01-embodied-agent.md) | 取水 Agent | 入门 |
 | P01 | [02 · Structured Output 与 Tool Calling](chapters/part01-agent-fundamentals/02-tool-calling.md) | mock 原生 Tool Calling | 入门 |
 | P01 | [03 · 经典 Agent 范式](chapters/part01-agent-fundamentals/03-agent-patterns.md) | 计划 vs 反馈 | 入门 |
@@ -176,6 +176,7 @@ Dive-into-RUA/
 │   ├── rl.py                 # CPU 策略学习
 │   └── cli.py
 ├── labs/                     # 23个逐章入口
+│   └── chapter00_basics/     # 第00章完整状态循环与单元测试
 ├── projects/                 # 6个阶段项目指南
 ├── extras/                   # 原二维机械臂与 Studio 完整源码
 ├── advanced/                 # 可选 MCP / SFT
