@@ -1,25 +1,36 @@
 # Robot Harness Lab
 
-**模块：** Part 03 智能体核心工程  
-**阶段交付：** 带任务合同、技能网关、独立验收、安全检查、记忆与失败恢复的家庭取水 Agent。
+[课程首页](../../README.md) · 第08–11章
 
-## 核心能力
+## 目标
 
-- Task / Skill Contract 与 Skill Gateway
-- Observation、Skill Result、Evidence
-- Independent Evaluator（模型不能自证成功）
-- Safety、Permission、Execution Budget
-- Memory 与 Context 预算
+任务合同、独立验收、持久记忆与上下文预算。
 
-## 怎么跑
+## 预备知识
 
-在仓库根目录（运行时包为 `robot_agent/`）：
+[08 Harness 与 Runtime](../../chapters/part03-harness-engineering/08-harness.md) · [09 Memory 与 RAG](../../chapters/part03-harness-engineering/09-memory-rag.md) · [10 Context Engineering](../../chapters/part03-harness-engineering/10-context-engineering.md) · [11 MCP、Skills 与 A2A](../../chapters/part03-harness-engineering/11-mcp-skills-a2a.md)
+
+## 实验步骤
+
+从仓库根目录执行（包含 cd 的命令请在新终端单独运行）。
 
 ```bash
-python -m robot_agent.cli run --scenario missing-evidence
 python -m robot_agent.cli contracts
-python -m robot_agent.cli benchmark
-python -m unittest discover -s tests -v
+python -m robot_agent.cli run --scenario missing-evidence --out examples/my_trace.json
+python -m labs.run 09
+python -m labs.run 10
 ```
 
-配套课文：`lessons/03` · `05`–`09`。
+## 验收
+
+解释证据不足、过期、低电量及重试预算。
+
+## 能力边界
+
+状态版本是教学模拟，MCP SDK 可选未实测。
+
+## 作业
+
+- 保存一次正常 trace 与一次失败 trace。
+- 修改一个非安全参数，运行相同测试，报告前后差异。
+- 写出不能由本实验得出的结论。

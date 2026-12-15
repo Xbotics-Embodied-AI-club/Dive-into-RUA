@@ -1,25 +1,34 @@
 # Hello Robot Agent
 
-**模块：** Part 01 智能体基础  
-**阶段交付：** 一个可通过 Python 直接运行的最小 Robot Agent。
+[课程首页](../../README.md) · 第00–03章
 
-## 你在练什么
+## 目标
 
-- 规则策略与可选大模型策略
-- 结构化工具 / 技能调用
-- 多轮 Agent Loop
-- 失败后的重试与重规划（见 ReAct vs 计划）
-- 任务轨迹日志（CLI JSON 输出）
+通过 mock tool calling 与家庭取水反馈实验，学习任务、工具和环境闭环。
 
-## 怎么跑
+## 预备知识
 
-在仓库根目录：
+[00 Python 与开发环境](../../chapters/part01-agent-fundamentals/00-python.md) · [01 从 Chatbot 到 Embodied Agent](../../chapters/part01-agent-fundamentals/01-embodied-agent.md) · [02 Structured Output 与 Tool Calling](../../chapters/part01-agent-fundamentals/02-tool-calling.md) · [03 经典 Agent 范式](../../chapters/part01-agent-fundamentals/03-agent-patterns.md)
+
+## 实验步骤
+
+从仓库根目录执行（包含 cd 的命令请在新终端单独运行）。
 
 ```bash
-python -m robot_agent.cli run --scenario normal
-python -m robot_agent.cli run --scenario slip --mode react
-python -m robot_agent.cli run --scenario slip --mode plan
+python -m labs.run 02
+python -m robot_agent.cli run --scenario slip
 ```
 
-配套课文：`lessons/00-start.md` · `01-agent.md` · `02-loop.md`  
-网页：仓库 `docs/` 或 GitHub Pages 第 00–02 课。
+## 验收
+
+输出 success 或 verified、错误反馈与恢复 trace。
+
+## 能力边界
+
+不需要真实 LLM；真实 API 为选修。
+
+## 作业
+
+- 保存一次正常 trace 与一次失败 trace。
+- 修改一个非安全参数，运行相同测试，报告前后差异。
+- 写出不能由本实验得出的结论。

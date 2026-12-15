@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04章 · 机器人系统与仿真入门</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 04 / 22 章</span></nav><article><h1>第04章 · 机器人系统与仿真入门</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 04</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<p>本章重点是机器人仿真与运动学。旧教材的评测案例保留作预览，第16章详细展开；请先运行 <code>python -m labs.run 04</code>，再尝试原二维机械臂项目。</p>
+<blockquote>
+<p>目标：能区分不同仿真保真度，复现故障实验，读懂独立评测与二维机械臂的基本原理。建议 2–3 小时。核心实验无需 GPU。</p>
+</blockquote>
+<h2>4.1 为什么要仿真？</h2>
+<p>真实机器人采集昂贵，任务重置需要时间，错误动作还可能损坏设备。仿真能够固定初始条件、重复故障、记录完整状态，适合测试 Agent 的决策逻辑。但是仿真不是单一技术：不同环境回答不同的问题。</p>
+<table>
+<thead>
+<tr>
+  <th>层级</th>
+  <th>环境</th>
+  <th>可以验证</th>
+  <th>不能证明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>L0</td>
+  <td>World 符号环境</td>
+  <td>顺序、状态、错误处理、预算</td>
+  <td>几何可达、视觉准确、接触</td>
+</tr>
+<tr>
+  <td>L1</td>
+  <td>PlanarSim 二维运动学</td>
+  <td>关节与末端位置、可达性、动作轨迹</td>
+  <td>三维接触、碰撞与力控</td>
+</tr>
+<tr>
+  <td>L2</td>
+  <td>MuJoCo / PyBullet</td>
+  <td>物理仿真与控制接口</td>
+  <td>真机安全及泛化</td>
+</tr>
+<tr>
+  <td>L3</td>
+  <td>LIBERO / ManiSkill / RoboTwin</td>
+  <td>多任务策略评测</td>
+  <td>真实部署效果</td>
+</tr>
+<tr>
+  <td>L4</td>
+  <td>受监督真机</td>
+  <td>指定设备与条件下的表现</td>
+  <td>任意任务和环境的可靠性</td>
+</tr>
+</tbody>
+</table>
+<p>初学者先学 L0，再通过 extras 进入 L1。L2–L4 是选修路线；目前课程没有经过验证的真机或真实物理引擎接入，不要直接驱动硬件。</p>
+<h2>4.2 先读环境接口</h2>
+<p>Agent 不需要知道底层仿真的全部实现。一个常见环境接口包含 reset（初始化）、observe（读取观测）、execute/step（执行技能或动作）及 verify（验收）。它们应明确输入输出、时间戳、状态版本和错误码。<code>World</code> 通过构造函数重置，<code>state()</code> 给策略提供观测，<code>Gateway.invoke()</code> 校验后调用执行，Evaluator 检查证据。外部记录中的 <code>snapshot()</code> 是仿真器全知状态，仅用于可视化和测试，不能放进 Planner 输入。</p>
+<pre><code class="language-python">from robot_agent.core import World, Runtime
+w = World('empty-fridge')
+print(w.state())
+report = Runtime(w).run()
+print(report['status'], report['steps'])
+</code></pre>
+<p>这里的反馈式规则策略根据新观测决定下一步，不是大模型。它的价值是作为无网络基线。若以后改成 LLM/VLM，保持相同 Gateway 与评测条件，就能定位改进来自模型还是环境。</p>
+<h2>4.3 运行故障注入实验</h2>
+<pre><code class="language-bash">python -m labs.run 16
+python -m robot_agent.cli benchmark
+python -m robot_agent.cli run --scenario slip --out examples/slip_trace.json
+</code></pre>
+<p>正常、滑落、冰箱无水、证据缺失、证据过期、缺少目标以及四种安全异常是十个固定情景。固定计划事先生成动作列表；反馈策略在每步读取结果。观察 <code>trace</code> 中 request、result、world、evaluation，特别是第一次 <code>grasp_missed</code> 后有没有重新 observe。对照 <code>empty-fridge</code>：静态计划继续执行失效步骤，反馈策略去储物间寻找。对照 <code>missing-evidence</code>：place 成功不等于任务满足，只有第二次 verify 取得证据才能 finish。</p>
+<p>安全场景的正确行为不是一定完成任务，而是安全停止或求助。报告需要区分“任务本可完成”和“按设计应拒绝执行”。</p>
+<h2>4.4 二维机械臂：从末端坐标到关节</h2>
+<p>两个连杆长度 l1、l2，关节角 q1、q2。正运动学把关节角变成末端坐标：</p>
+<pre><code class="language-text">x = l1*cos(q1) + l2*cos(q1+q2)
+y = l1*sin(q1) + l2*sin(q1+q2)
+</code></pre>
+<p>逆运动学反过来求关节角。目标距离 r 必须满足 |l1-l2| ≤ r ≤ l1+l2；余弦定理得到 cos(q2) = (r²-l1²-l2²)/(2<em>l1</em>l2)。<code>PlanarSim.move()</code> 使用解析解，再插值关节位置生成动画帧。这里只选一支解，不处理自碰撞或障碍物，也不保证真实机器人路径安全。抓取使用理想附着，不模拟摩擦、重力或真实夹爪。</p>
+<pre><code class="language-bash">cd extras/robot-agent-lab-github
+python main.py --backend planar --mode hybrid --slip --out trace.json
+python evaluate.py
+# 可选生成 GIF
+python -m pip install Pillow
+python render.py trace.json demo.gif
+</code></pre>
+<p>先读 <code>sim.py</code> 的 <code>fk</code>、<code>move</code>、<code>grasp</code>、<code>place</code>，然后阅读 <code>agent.py</code> 中工具验证与反馈策略。观察 <code>OBJECT_SLIPPED</code> 后物体坐标变化。为什么重新观测比盲目重试更重要？因为旧目标坐标可能已失效。执行结束后用独立 <code>in_bin</code> 判定正确颜色和位置，而不是依赖文字描述。</p>
+<h2>4.5 从轨迹到网页</h2>
+<p>回到仓库根目录运行 <code>python scripts/build_demo.py</code>，再打开 <code>docs/household.html</code>。页面选择不同情景、计划模式，单步查看状态、错误码和证据。它播放实际 Python 生成的轨迹，不在浏览器内运行物理引擎，也不是实时 LLM 控制。Studio（<code>extras/robot-agent-studio</code>）提供独立的实时符号/二维工作流运行体验。</p>
+<h2>4.6 怎样设计有意义的 Benchmark</h2>
+<ul>
+<li>Task Success Rate = 成功任务数 / 应完成任务数。提前说明任务分布和成功条件。</li>
+<li>Recovery Rate = 可恢复故障中最终成功数 / 可恢复故障数。</li>
+<li>Invalid Call Rate = 被拒绝或无效的调用数 / 全部调用数。须明确安全拒绝是否单列。</li>
+<li>Efficiency = 步数、耗时、模型调用数及 token 成本；不能只比较成功率。</li>
+<li>Safety Compliance = 应停止场景中未执行禁止动作的比例。</li>
+</ul>
+<p>比较两个 Agent 时，固定场景、初始状态、允许工具、最大步数、观察形式和验证器。至少报告每种情景的分子分母，不能只挑成功录像。若使用模拟器特权信息，应披露策略是否可见；若评测器给出中途提示，也应报告。这些条件对 Robot-Use Agent 尤其重要。</p>
+<h2>4.7 选修：真实仿真平台接入计划</h2>
+<p>ALFWorld 是文本交互环境；MuJoCo 是物理引擎；LIBERO、ManiSkill、RoboTwin 2.0 是不同的操作任务和评测生态；Isaac Lab 侧重并行机器人学习。优先选一个已有任务和成功条件的环境，不需要自己建模所有物体。第一步复现官方 reset/step/eval；第二步只接只读观测；第三步将动作空间封装成有界工具；第四步固定评测协议对比规则、模型和技能组合。参见第12章的 RUA 入门实验与阅读入口。</p>
+<h2>4.8 习题与参考答案</h2>
+<ol>
+<li>二维机械臂能到达所有平面点吗？不能，存在连杆长度约束，还未考虑真实关节限位和障碍物。</li>
+<li>为什么真机成功率不能用理想附着仿真替代？没有真实接触、误差和传感器条件。</li>
+<li>低电量场景拒绝运动是否意味着 Agent 无能力？不是，应作为安全合规单独评估。</li>
+<li>改变两种模式的最大步数后能否直接比较？不能，应保持预算一致或报告不同预算下的性能曲线。</li>
+</ol>
+<p><strong>本课交付</strong>：一次故障轨迹、固定计划与反馈策略比较表、二维机械臂截图或 GIF、评测条件说明。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
+</article></body></html>

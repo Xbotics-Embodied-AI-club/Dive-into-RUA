@@ -1,24 +1,36 @@
 # Personal Robot Agent
 
-**模块：** Part 06 前沿研究与综合实践  
-**阶段交付：** 个人 Robot-Use Agent 毕业项目材料包。
+[课程首页](../../README.md) · 第20–22章
 
-## 交付清单
+## 目标
 
-1. 完整项目源码及 README  
-2. Robot Agent 系统架构图（四层 + 学习闭环可选）  
-3. 可运行的仿真 Demo（符号世界 / Skill Lab / Studio 任选）  
-4. Agent 决策、技能执行与环境反馈日志  
-5. 任务评测结果及失败案例分析  
-6. 后续优化方案  
+选择家庭取水、网格探索或二维分拣的一个任务，完成可运行扩展。
 
-参考分值见 `lessons/11-capstone.md`。前沿阅读入口见 `lessons/12-frontier.md`。
+## 预备知识
 
-## 最低验收（本仓库主线）
+[20 Robot-Use Agent 前沿研究](../../chapters/part06-frontier/20-frontier-research.md) · [21 Agentic VLA 与 Robot Agent OS](../../chapters/part06-frontier/21-agentic-vla-os.md) · [22 Graduation Project](../../chapters/part06-frontier/22-graduation-project.md)
+
+## 实验步骤
+
+从仓库根目录执行（包含 cd 的命令请在新终端单独运行）。
 
 ```bash
+python -m labs.run 22
+python -m robot_agent.rua --seed 42 --target blue --slip
+python -m robot_agent.benchmark
 python -m unittest discover -s tests -v
-python -m robot_agent.cli benchmark
 ```
 
-正常与可恢复情景应完成；缺证据不算成功；四种安全状态零运动。
+## 验收
+
+提交 README、架构、演示、trace、匹配评测、失败案例及复盘。
+
+## 能力边界
+
+毕业项目模板；真实模型、物理和真机不是必修。
+
+## 作业
+
+- 保存一次正常 trace 与一次失败 trace。
+- 修改一个非安全参数，运行相同测试，报告前后差异。
+- 写出不能由本实验得出的结论。

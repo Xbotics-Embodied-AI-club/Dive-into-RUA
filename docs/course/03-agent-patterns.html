@@ -1,0 +1,106 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03章 · 经典 Agent 范式</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 03 / 22 章</span></nav><article><h1>第03章 · 经典 Agent 范式</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="02-tool-calling.html">上一章</a> · <a href="04-robot-simulation.html">下一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 03</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<blockquote>
+<p>目标：理解三种决策范式的差异，亲手比较静态计划与反馈式恢复。建议 90–120 分钟。对应 HelloAgents 第四章的经典范式，而不是把完整机器人控制交给 LLM。</p>
+</blockquote>
+<h2>3.1 Agent Loop 到底是什么</h2>
+<p>普通脚本可以固定执行 A→B→C。Agent Loop 的外层仍然是程序，但下一步可由模型或策略根据目标、状态和执行反馈决定。一个教学版循环如下（实际实现见 <code>Runtime.run</code>）：</p>
+<pre><code class="language-python">from robot_agent.core import World, Gateway, RulePolicy
+w = World(&quot;normal&quot;)
+g = Gateway(w)
+policy = RulePolicy()
+last, evaluation = None, &quot;inconclusive&quot;
+for step in range(18):
+    request = policy(w.state(), last, evaluation)
+    last = g.invoke(request)
+    evaluation = last[&quot;evaluation&quot;]
+    print(step + 1, request[&quot;skill&quot;], last[&quot;code&quot;])
+    if last[&quot;code&quot;] in (&quot;complete&quot;, &quot;help_requested&quot;, &quot;estop&quot;, &quot;collision&quot;, &quot;offline&quot;, &quot;low_battery&quot;):
+        break
+</code></pre>
+<p>这里循环首先获取 state，再由 policy 生成一个结构化意图，Gateway 验证与执行，返回 observation、error 和 evaluation。循环根据结果决定是否继续。这个缩短版没有 Runtime 的连续失败预算、异常捕获与完整 trace，只适合理解调用关系；工程应用使用 <code>Runtime</code>。</p>
+<h2>3.2 ReAct：边观察边行动</h2>
+<p>ReAct 将 Reasoning 与 Acting 交替组织：当前任务和历史反馈影响下一次动作，动作带来新的 Observation。典型流程是选择下一步 → 调工具 → 读取结果 → 更新状态。机器人例子：首次 pick 返回 <code>grasp_missed</code>，不能继续 place；重新 observe 后再尝试。不是无条件重试，而是因为新观测满足了前置条件。</p>
+<pre><code class="language-mermaid">flowchart LR
+  O[Observe state] --&gt; P[Choose skill]
+  P --&gt; G[Validate]
+  G --&gt; A[Execute]
+  A --&gt; E[Verify and update]
+  E --&gt; O
+  E --&gt; F[Finish / help]
+</code></pre>
+<p>本项目的 <code>RulePolicy</code> 是确定性反馈式基线，借鉴 ReAct 循环，不产生 LLM Thought，也不是原论文实现。使用规则先验证系统更容易定位错误；后面可将决策器换成 LLM。日志保存可观察的请求和结果，不要求获取模型隐藏推理。</p>
+<h2>3.3 Plan-and-Solve：先计划再执行</h2>
+<p>Plan-and-Solve 的教学思想是先形成完整计划，再按计划逐步推进。计划能表达任务依赖，让复杂任务有全局结构。<code>PlanPolicy</code> 用 Python iterator 保存预先定义的 8 个请求；<code>next(self.plan, intent('help'))</code> 每次取下一项，结束就请求帮助。该实现不自动修复计划，因此只是静态基线。更成熟的 Plan-and-Solve 系统可以有条件检查、局部 replanning 和动态任务图。</p>
+<p>比如抓取失败时，预先排好的 navigate(living) 和 place(table) 仍会被尝试，place 因未持物被拒绝。相比反馈式策略，这个例子清楚说明计划依赖环境前提，不是静态真理。</p>
+<h2>3.4 Reflection：根据失败证据修改策略</h2>
+<p>Reflection 的基本循环是 Execution → Evaluation → Reflection → Refinement。先获得实际结果，再对照目标分析差距，提出修改并验证。它可以修改 Prompt、恢复策略、任务图或记忆，不必更新模型权重。</p>
+<table>
+<thead>
+<tr>
+  <th>原始失败</th>
+  <th>可核验事实</th>
+  <th>恢复候选</th>
+  <th>验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>grasp_missed</td>
+  <td>未持有物体，观测版本过期</td>
+  <td>重新 observe</td>
+  <td>新 pick 返回成功</td>
+</tr>
+<tr>
+  <td>not_found</td>
+  <td>当前区域未检测到目标</td>
+  <td>搜索候选区域</td>
+  <td>新观测确认目标</td>
+</tr>
+<tr>
+  <td>inconclusive</td>
+  <td>验收证据缺失/陈旧</td>
+  <td>再 verify</td>
+  <td>最新 Evidence 满足</td>
+</tr>
+<tr>
+  <td>estop</td>
+  <td>急停状态激活</td>
+  <td>停止并求助</td>
+  <td>不再尝试运动</td>
+</tr>
+</tbody>
+</table>
+<p>主线反馈规则包含这些恢复行为，并没有额外 LLM 自评步骤。独立的 <code>extras/robot-agent-lab-github/</code> 包含 hybrid 反思重规划实现（规则或可选模型）；第19章会基于评测做更系统的改进。</p>
+<h2>3.5 动手对比：同一个故障，不同策略</h2>
+<pre><code class="language-bash">python -m labs.run 03
+python -m robot_agent.cli run --scenario slip --mode plan --out examples/plan_slip.json
+python -m robot_agent.cli run --scenario slip --mode react --out examples/react_slip.json
+</code></pre>
+<p>实际预期：固定计划 9 步后 needs_help，反馈式规则 10 步后 success。打开两个文件，查找 grasp_missed、pick_precondition、place_precondition、not_verified。固定计划失败后并非每个后续动作都非法，例如导航本身可以合法；关键是任务最终未完成。动态策略的恢复轨迹则出现 observe → pick。两个策略共享同一个 Gateway、环境与任务验收条件，因此可以公平观察编排差异（仍只是确定性教学场景）。</p>
+<h2>3.6 模型接入：从 JSON 意图到工具调用</h2>
+<p><code>LLMPolicy</code> 接收 state、last_result、evaluation，调用 <code>build_context</code> 与可用技能 schema，再请求 OpenAI-compatible <code>/chat/completions</code>。模型返回单条 JSON：</p>
+<pre><code class="language-json">{&quot;skill&quot;:&quot;pick&quot;,&quot;arguments&quot;:{&quot;object_id&quot;:&quot;bottle&quot;}}
+</code></pre>
+<p>此版本使用 JSON 文本解析，不是模型供应商原生 tool calling。即便输出符合 JSON 格式，Gateway 还要检查技能名、参数及状态。可选配置（示例地址仅适用于已经启动的兼容服务）：</p>
+<pre><code class="language-bash"># bash
+export LLM_BASE_URL=http://localhost:8000/v1
+export LLM_MODEL=YOUR_MODEL_ID
+# 如服务要求鉴权，再设置 LLM_API_KEY
+python -m robot_agent.cli run --mode llm --scenario slip
+</code></pre>
+<p>PowerShell 用 <code>$env:LLM_BASE_URL=&quot;http://localhost:8000/v1&quot;</code> 与 <code>$env:LLM_MODEL=&quot;YOUR_MODEL_ID&quot;</code>。不要把密钥提交 Git。真实 API 尚未联机测试；模型可能产生 Markdown 围栏、无效 JSON 或超时，当前 Runtime 将异常记为 policy_error，不会执行异常请求。生产系统可加有限格式修复与原生 schema 支持，而不是无限重试。</p>
+<h2>3.7 练习与答案</h2>
+<ul>
+<li>在固定计划中删除 observe，为什么 pick 被拒绝？因为没有当前状态版本的目标观测。</li>
+<li>在 slip 之后插入 observe、pick 能否修复所有故障？不能。empty-fridge 需要换区域，急停需要停止。应依据错误类型选择恢复策略。</li>
+<li>设计停止条件：最大步骤、连续失败、显式 help、独立验收。当前 Runtime 实现步数与连续失败预算，不包含真机墙钟中断。</li>
+<li>为什么反思不能自行修改 Evaluator？因为修改验收条件可能制造虚假进步。应让策略与评测独立。</li>
+</ul>
+<p><strong>本课交付</strong>：两份 trace、一张失败恢复图，以及一段说明 ReAct 与固定计划各自优点的文字。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="02-tool-calling.html">上一章</a> · <a href="04-robot-simulation.html">下一章</a></p>
+</article></body></html>

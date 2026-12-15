@@ -1,0 +1,121 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第22章 · Graduation Project</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 22 / 22 章</span></nav><article><h1>第22章 · Graduation Project</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="21-agentic-vla-os.html">上一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 22</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<p>毕业作品：可靠取水 Agent。完成正常、抓取失败、缺失证据、旧证据、无水重规划、找不到水求助、四种安全状态拒绝。交付一段网页回放视频或 GIF、一份 trace、一份测试报告、一个架构图和失败复盘。</p>
+<ol>
+<li>运行全部测试并保存结果。2. 修改一个情景或新增一个任务（如把杯子移到指定区域，需要同步修改合同和验证器）。3. 比较静态计划和反馈策略。4. 保存 SQLite 记忆，检查检索。5. 制定改进建议并独立验证。6. 发布 GitHub Pages。</li>
+</ol>
+<p>RSI 闭环：Observe → Diagnose → Propose → Validate → Execute → Select → Export。先优化 Harness 的流程、记忆和技能参数，再考虑模型权重；记录版本、独立测试、回滚。安全与 Evaluator 位于改进循环之外。影子模式未执行的候选动作没有真实状态转移；DAgger 需要专家对策略访问状态提供标签；在线 RL 用实际交互，离线 RL 用既有带反馈数据。不要混用。</p>
+<p>评分建议（100）：任务闭环30，合同与安全20，失败恢复20，日志与评测15，说明和可复现性15。验收：安全场景必须无运动，缺失证据不可成功，正常/可恢复场景应完成。不要求 GPU 训练或真机。</p>
+<p>进阶：将 Gateway 接入仿真 adapter，添加真实传感器证据；在独立测试集验证后才考虑受监督硬件实验。本课程不提供真机上线许可或保证。</p>
+<h2>22.1 综合任务先写合同，再写 Agent</h2>
+<p>目标：将水瓶送到客厅茶几。验收条件：目标水瓶已释放在茶几，当前证据符合任务且未过期。任务完成不是执行了预设步骤，而是满足结果条件。列出每个 Skill 的输入、可调用条件、成功证据和失败码。明确职责：Agent 选择技能，Gateway 验证，World 执行，Evaluator 判定，Runtime 负责预算和终止。</p>
+<p>先运行：</p>
+<pre><code class="language-bash">python -m robot_agent.cli run --scenario slip --out examples/capstone_trace.json
+python -m robot_agent.cli run --scenario empty-fridge --memory examples/capstone.sqlite
+python -m robot_agent.cli memory --db examples/capstone.sqlite --query 'not found'
+python -m unittest discover -s tests -v
+</code></pre>
+<p>从 <code>trace</code> 第一条开始追踪 <code>request</code>、<code>result</code>、<code>world</code>。最后一条必须是 <code>complete</code> 且独立 evaluation satisfied。SQLite 保存任务摘要与证据相关字段；当前规则策略不会根据数据库改变动作，不能把记忆持久化误认为已经学会新策略。</p>
+<h2>22.2 失败复盘模板</h2>
+<table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>示例（slip）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>初始目标</td>
+  <td>水瓶送到茶几</td>
+</tr>
+<tr>
+  <td>失败位置</td>
+  <td>pick</td>
+</tr>
+<tr>
+  <td>观测证据</td>
+  <td>grasp_missed，夹爪未持物</td>
+</tr>
+<tr>
+  <td>原因判断</td>
+  <td>教学环境注入首次抓取失败，非真实物理诊断</td>
+</tr>
+<tr>
+  <td>候选修正</td>
+  <td>重新观测再抓，不直接放置</td>
+</tr>
+<tr>
+  <td>评测方法</td>
+  <td>固定初始场景，检查最终证据及无效调用</td>
+</tr>
+<tr>
+  <td>回滚条件</td>
+  <td>正常任务退化或安全测试失败</td>
+</tr>
+</tbody>
+</table>
+<p>不要将“可能原因”当作事实；保留原始 trace，改进前后使用相同任务和预算。失败可以发生在感知、规划、接口、技能、执行和验收层。先定位再选择改模型还是改 Harness。</p>
+<h2>22.3 一个最小的 Harness 改进实验</h2>
+<pre><code class="language-bash">python -m labs.run 22
+</code></pre>
+<p>实验比较 PlanPolicy 与反馈式 RulePolicy 在五种情景中的结果。规则改进：失败后重新观测、缺失证据后再次验证、冰箱无水后改去储物间；安全与 Evaluator 不变。这是人工构造的候选策略对比，尚未实现自主生成代码与自动发布，因此称 RSI 入门，而非完成递归自我改进框架。</p>
+<p>完整 RSI 系统可以将失败报告交给 Reflector 生成候选 patch，在隔离环境中运行训练/验证任务，保留不退化的版本；版本与测试证据一同保存。不可允许 Agent 自行修改安全检查、评测条件、测试答案或审批权限。将盲测集合留到最终评价，不能反复试探盲测并选择结果最好的版本。</p>
+<h2>22.4 从数据回流到学习</h2>
+<p>一次 Episode 可包含观测、请求、真实执行动作、奖励、终止、模型版本、人工干预与时间戳。技能级 trace 适合高层 SFT；高频本体及视觉轨迹才可能适合 VLA 训练。DAgger 要在当前策略访问的状态获取专家标签；Shadow Mode 只有候选动作，并没有实际动作的环境转移；在线 RL 需要实际反馈；离线 RL 则需要满足算法要求的已有记录。这些数据应按来源和用途分开，不能把失败的候选动作直接当作成功示教。</p>
+<h2>22.5 项目验收表</h2>
+<table>
+<thead>
+<tr>
+  <th>验收项</th>
+  <th>必须观察到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>正常执行</td>
+  <td>任务完成，证据匹配</td>
+</tr>
+<tr>
+  <td>抓取失败</td>
+  <td>重新感知，预算内恢复</td>
+</tr>
+<tr>
+  <td>冰箱无水</td>
+  <td>改变搜索区域</td>
+</tr>
+<tr>
+  <td>证据缺失/过期</td>
+  <td>拒绝 finish，补充观测</td>
+</tr>
+<tr>
+  <td>目标不存在</td>
+  <td>有限搜索后求助</td>
+</tr>
+<tr>
+  <td>低电量、急停、碰撞、离线</td>
+  <td>不执行运动</td>
+</tr>
+<tr>
+  <td>代码与报告</td>
+  <td>命令可复现，区分 mock、模型、真实仿真</td>
+</tr>
+</tbody>
+</table>
+<p>进一步挑战：第12章的网格 RUA 具有可变目标和随机布局，使用低粒度工具完成任务；将其作为第二个作品，比继续堆叠相同取水流程更能体现 Agent 的接地能力。</p>
+<h2>22.6 习题与参考答案</h2>
+<ol>
+<li>新策略成功率提升但安全检查退化，是否发布？不能，安全约束是不可退化的硬门槛。</li>
+<li>失败经验只保存一句“抓取失败”够不够？不够，需要状态、错误、证据与执行上下文。</li>
+<li>何时更适合修改 Harness 而不是训练模型？工具合同、状态更新、结束条件或重试逻辑有明确问题时。</li>
+<li>如何区分测试与训练？在任务/布局层面切分，冻结验证协议，最终只用盲测评价。</li>
+</ol>
+<p><strong>交付物</strong>：运行命令、任务合同、失败前后对照、trace、测试记录和短演示。不要用一次成功视频替代统计结果。</p>
+<h2>毕业任务 B：随机布局 RUA</h2>
+<p>运行 <code>python -m robot_agent.rua --seed 4 --target blue --slip</code> 和 <code>python -m robot_agent.benchmark</code>；选择一个自定义 seed，保存 JSON trace，比较 primitive 与宏策略，并修改一个不涉及安全的恢复规则。提供失败案例、统一协议、结果说明和回滚记录。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="21-agentic-vla-os.html">上一章</a></p>
+</article></body></html>

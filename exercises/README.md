@@ -1,0 +1,27 @@
+# 练习与参考答案
+
+每章正文末尾附练习与参考答案。建议先独立运行和作答，再核对。
+
+- [第00章 Python 与开发环境](../chapters/part01-agent-fundamentals/00-python.md)
+- [第01章 从 Chatbot 到 Embodied Agent](../chapters/part01-agent-fundamentals/01-embodied-agent.md)
+- [第02章 Structured Output 与 Tool Calling](../chapters/part01-agent-fundamentals/02-tool-calling.md)
+- [第03章 经典 Agent 范式](../chapters/part01-agent-fundamentals/03-agent-patterns.md)
+- [第04章 机器人系统与仿真入门](../chapters/part02-robot-fundamentals/04-robot-simulation.md)
+- [第05章 Observation 与 Action](../chapters/part02-robot-fundamentals/05-observation-action.md)
+- [第06章 空间理解与 Grounding](../chapters/part02-robot-fundamentals/06-spatial-grounding.md)
+- [第07章 Robot Primitive 与 Skill](../chapters/part02-robot-fundamentals/07-primitive-skill.md)
+- [第08章 Harness 与 Runtime](../chapters/part03-harness-engineering/08-harness.md)
+- [第09章 Memory 与 RAG](../chapters/part03-harness-engineering/09-memory-rag.md)
+- [第10章 Context Engineering](../chapters/part03-harness-engineering/10-context-engineering.md)
+- [第11章 MCP、Skills 与 A2A](../chapters/part03-harness-engineering/11-mcp-skills-a2a.md)
+- [第12章 Direct Robot Use](../chapters/part04-robot-use-agent/12-direct-robot-use.md)
+- [第13章 Code as Policy](../chapters/part04-robot-use-agent/13-code-as-policy.md)
+- [第14章 Hybrid Agent & VLA](../chapters/part04-robot-use-agent/14-hybrid-vla.md)
+- [第15章 低代码与 Agent 框架](../chapters/part04-robot-use-agent/15-agent-frameworks.md)
+- [第16章 Evaluation 与 Benchmark](../chapters/part05-learning/16-evaluation.md)
+- [第17章 SFT 与模仿学习](../chapters/part05-learning/17-sft.md)
+- [第18章 Embodied Agentic RL](../chapters/part05-learning/18-agentic-rl.md)
+- [第19章 数据回流与 RSI](../chapters/part05-learning/19-self-improvement.md)
+- [第20章 Robot-Use Agent 前沿研究](../chapters/part06-frontier/20-frontier-research.md)
+- [第21章 Agentic VLA 与 Robot Agent OS](../chapters/part06-frontier/21-agentic-vla-os.md)
+- [第22章 Graduation Project](../chapters/part06-frontier/22-graduation-project.md)

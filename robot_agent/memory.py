@@ -19,7 +19,7 @@ class Memory:
 
 def build_context(state, memories=(), budget=1000):
     """GSSC: mandatory state, fresh evidence labels, optional summary selection.
-    Budget is UTF-8 characters (Python len), NOT tokenizer tokens.
+    Budget is Unicode characters (Python len), NOT tokenizer tokens.
     """
     required={'task':'bottle on living table','state':state,'rules':'Only registered skills; verify before finish.'}
     text=json.dumps(required,ensure_ascii=False,separators=(',',':'))

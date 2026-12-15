@@ -1,0 +1,118 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第08章 · Harness 与 Runtime</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 08 / 22 章</span></nav><article><h1>第08章 · Harness 与 Runtime</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="07-primitive-skill.html">上一章</a> · <a href="09-memory-rag.html">下一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 08</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<blockquote>
+<p>本课是整套教程的关键。目标：让模型提出的请求经过确定性检查、执行和独立验收。建议 120 分钟。主要依据第19讲的 TaskContract、SkillContract、SkillIntent、SkillGateway 与 Evaluator 概念。</p>
+</blockquote>
+<h2>8.1 为什么需要 Harness</h2>
+<p>一个模型可以合理说“抓起水瓶”，也可能误用工具、漏掉参数、反复失败、将正常函数返回当作物理成功。更大的模型无法消除这些工程问题。Harness 把可执行能力目录、状态、上下文、运行预算、权限与验收组织起来；Runtime 是其中负责循环和调度的一部分。模型只能在约束内提议动作。</p>
+<pre><code class="language-mermaid">flowchart TD
+ T[TaskContract] --&gt; P[Policy / SkillIntent]
+ P --&gt; G{Gateway}
+ G --&gt;|rejected| L[Error / Trace]
+ G --&gt;|accepted| S[Skill execution]
+ S --&gt; O[Observation / Evidence]
+ O --&gt; E{Evaluator}
+ E --&gt;|satisfied| F[Finish allowed]
+ E --&gt;|inconclusive / unsatisfied| L
+ L --&gt; R[Retry / replan / help]
+ R --&gt; P
+</code></pre>
+<h2>8.2 Task Contract：先定义什么叫完成</h2>
+<p>任务描述“把水放好”缺乏明确验收。教学项目把目标收敛为 <code>bottle</code> 位于 <code>table</code>，且机器人没有持物。<code>TaskContract</code> 是冻结 dataclass，当前只支持这个任务；不允许任意 object/target 是为了降低初学者开发复杂度。它不像原讲义示例支持任意 SuccessCriterion 列表。扩展任务时要同时扩展环境、合同、技能参数和验收器。</p>
+<h2>8.3 Skill Contract：行为单元的接口</h2>
+<p>Skill 是可调用的局部行为，不只是自然语言名字。代码 <code>CATALOG</code> 中 <code>SkillContract</code> 声明 name、args、precondition、success、motion。args 使用允许值元组，提供教学级枚举验证，不是通用 JSON Schema 实现。precondition 和 success 是说明文本；真正的检查逻辑在 Gateway 和 Evaluator，不能以字符串存在为由宣称已执行检查。</p>
+<table>
+<thead>
+<tr>
+  <th>技能</th>
+  <th>参数</th>
+  <th>前置条件 / 结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>navigate</td>
+  <td>room</td>
+  <td>可运动；到指定区域</td>
+</tr>
+<tr>
+  <td>open_fridge</td>
+  <td>无</td>
+  <td>位于厨房；冰箱开启</td>
+</tr>
+<tr>
+  <td>observe</td>
+  <td>无</td>
+  <td>在线；获得当前观测</td>
+</tr>
+<tr>
+  <td>pick</td>
+  <td>object_id</td>
+  <td>目标可见、观测新鲜且未持物；持有水瓶</td>
+</tr>
+<tr>
+  <td>place</td>
+  <td>target_id</td>
+  <td>客厅且持物；水瓶释放到桌面</td>
+</tr>
+<tr>
+  <td>verify</td>
+  <td>无</td>
+  <td>在线；采集独立证据</td>
+</tr>
+<tr>
+  <td>finish</td>
+  <td>无</td>
+  <td>验收满足；任务结束</td>
+</tr>
+<tr>
+  <td>help</td>
+  <td>无</td>
+  <td>请求人工帮助；结束循环</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">from robot_agent.core import CATALOG, intent
+print(CATALOG[&quot;pick&quot;])
+print(intent(&quot;pick&quot;, object_id=&quot;bottle&quot;))
+</code></pre>
+<p>SkillIntent 在本项目是普通字典（<code>intent</code> 函数构造），不是独立类；返回 result 也是字典。Gateway 是唯一教学执行入口，不让模型直接调用 <code>World.execute</code>。</p>
+<h2>8.4 Gateway 的验证顺序</h2>
+<p>先检查 request 是字典且字段严格匹配；再验证 skill 是否注册、args 是否类型与枚举合法；然后检查是否在线；运动技能额外检查急停、碰撞标志、电量；最后执行技能专用前置条件。<code>allowed=True</code> 只代表请求获准，<code>ok=True</code> 表示本次调用完成，两者都不是整个任务完成。</p>
+<pre><code class="language-python">from robot_agent.core import World, Gateway, intent
+g = Gateway(World())
+for a in [intent(&quot;invented&quot;), intent(&quot;navigate&quot;),
+          intent(&quot;pick&quot;, object_id=&quot;bottle&quot;), intent(&quot;finish&quot;)]:
+    r = g.invoke(a)
+    print(r[&quot;allowed&quot;], r[&quot;code&quot;])
+</code></pre>
+<p>依次得到 unknown_skill、bad_arguments、pick_precondition、not_verified。初始状态不满足抓取条件，即使参数完全正确也会拒绝。这体现了语法合法、语义合法和执行许可三种不同检查。</p>
+<h2>8.5 Observation、SkillResult、Evidence、Evaluation 的区别</h2>
+<p>Observation 是感知到的信息；SkillResult 是执行报告；Evidence 是可以支持成功条件的证据；Evaluation 是检查证据后的结论。模拟器的 <code>sense_evidence</code> 生成 source、object_id、at、version，Evaluator 检查是否来自 sim_sensor、目标身份是否匹配、状态版本是否与当前世界相同。version 不是物理时间戳，而是教学状态版本；真实系统还应检查时间戳、坐标系、传感器置信度及来源可信性。</p>
+<p>运行：</p>
+<pre><code class="language-bash">python -m labs.run 08
+python -m robot_agent.cli run --scenario stale-evidence
+</code></pre>
+<p>在第08章实验中 place 返回 ok，首次 verify 却返回 inconclusive（无 Evidence）。随后的 finish 被拒绝；第二次 verify 获得新鲜 Evidence 后 finish 才通过。在 stale-evidence 场景中第一条证据存在但版本落后，同样不能验收。不要把 verify 的 <code>ok=True</code> 理解为“验证已通过”，要读 <code>evaluation</code>。<code>unsatisfied</code> 表示证据表明目标未满足；<code>inconclusive</code> 表示证据不足或不可用；<code>satisfied</code> 才允许结束。</p>
+<h2>8.6 安全与预算</h2>
+<p>真实系统有三层独立边界：Harness 管理权限、参数、预算与人工审批；控制器处理工作空间、速度、力、碰撞与轨迹；硬件提供急停与物理保护。教学世界只模拟安全标志和电量阈值，不是认证安全系统。模型不能通过 Prompt 覆盖 Gateway，也不能通过修改代码绕过真机保护。</p>
+<pre><code class="language-bash">python -m robot_agent.cli run --scenario estop --mode plan
+python -m robot_agent.cli run --scenario estop --mode react
+python -m robot_agent.cli run --max-steps 2
+</code></pre>
+<p>固定计划尝试运动时被拒绝并 safety_stop；反馈策略看见异常主动 help，均不会运动。最后一个命令输出 budget_exhausted。<code>Runtime</code> 连续失败预算默认 3；成功调用会重置计数，但最大步骤仍限制循环。实际真机还应实现动作墙钟超时、取消与硬件级急停，本仓库未实现。</p>
+<h2>8.7 练习与参考答案</h2>
+<ol>
+<li>修改 pick 参数为不存在的对象。答案：bad_arguments，模拟器版本不变。</li>
+<li>在正常工作流删除 verify，finish 是否可以通过？不能，not_verified。</li>
+<li>证据版本落后时为什么不直接信任它？因为环境可能已经变化，需要重新观测。</li>
+<li>把 estop 当普通失败反复重试是否合理？不合理，应停止自动运动并请求人工处理。</li>
+<li>写一份 grasp Skill 的生产合同：输入物体 ID、坐标系、目标位姿；前置条件当前可见、可达、夹爪空、控制器许可；成功需夹持证据；错误码区分目标丢失、抓空、碰撞风险；有时限与取消机制。</li>
+</ol>
+<p><strong>本课交付</strong>：第08章实验日志、四种拒绝原因、任务验收条件与安全边界说明。运行 <code>python -m unittest discover -s tests -v</code> 验证核心约束。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="07-primitive-skill.html">上一章</a> · <a href="09-memory-rag.html">下一章</a></p>
+</article></body></html>

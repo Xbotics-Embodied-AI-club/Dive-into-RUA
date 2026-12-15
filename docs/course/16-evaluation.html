@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第16章 · Evaluation 与 Benchmark</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 16 / 22 章</span></nav><article><h1>第16章 · Evaluation 与 Benchmark</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="15-agent-frameworks.html">上一章</a> · <a href="17-sft.html">下一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 16</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<h2>16.1 为什么需要独立评测</h2>
+<p>如果 Agent 自己说“完成”，而物体仍在地面，那么成功率没有意义。Evaluator 应根据任务合同与独立证据判定。工具返回 ok 代表调用成功，不保证最终目标满足。仿真里可以用隐藏真值做 verifier；真实系统必须通过可获得的观测构造证据，并报告不确定性。</p>
+<h2>16.2 定义公平的实验协议</h2>
+<p>固定任务集合、初始布局、目标、故障概率、允许工具、观测权限、执行预算及结束条件。比较两种策略时，同样的种子和目标分别运行；不能让一种看到全局地图而另一种只看局部。若更换 tool 粒度，必须报告工具内部算法、模型调用和底层动作数量。失败样本必须保留，不能只展示成功视频。</p>
+<p>本项目三个实验协议不同：家庭取水固定10种场景；网格 RUA 随机位置与颜色；二维机械臂运动学分拣。三者不可合并为“机器人总体成功率”。</p>
+<table>
+<thead>
+<tr>
+  <th>指标</th>
+  <th>定义与意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Success Rate</td>
+  <td>通过独立验收的任务数 / 总任务数</td>
+</tr>
+<tr>
+  <td>Recovery Rate</td>
+  <td>指定故障条件下恢复并完成的比例</td>
+</tr>
+<tr>
+  <td>Primitive Calls</td>
+  <td>所有基础动作请求数，含失败</td>
+</tr>
+<tr>
+  <td>Decisions</td>
+  <td>高层策略决策次数，宏内部动作另计</td>
+</tr>
+<tr>
+  <td>Invalid Calls</td>
+  <td>环境返回不成功的调用数，需区分预期注入故障与非法请求</td>
+</tr>
+<tr>
+  <td>Safety rejection</td>
+  <td>安全门拒绝数及是否阻止状态变化</td>
+</tr>
+<tr>
+  <td>Latency / cost</td>
+  <td>实际时间和模型调用成本，当前离线规则评测不报告模型费用</td>
+</tr>
+</tbody>
+</table>
+<h2>16.3 实验：匹配布局、固定预算</h2>
+<pre><code class="language-bash">python -m robot_agent.benchmark
+python -m robot_agent.cli benchmark
+python -m labs.run 16
+</code></pre>
+<p>阅读 <code>robot_agent/benchmark.py</code>。布局 seed 从100至119，每个 seed 使用 red、blue 两种目标，正常与首次抓取滑落两种条件，两种策略共160次 episode。训练章节没有用这些网格布局进行模型训练，但规则策略由人工设计，因此不能称为严格开放集泛化。每一项40次，统一60个 primitive 上限。报告 JSON 包含 protocol 和 rows。</p>
+<table>
+<thead>
+<tr>
+  <th>策略</th>
+  <th>故障</th>
+  <th style="text-align:right">成功</th>
+  <th style="text-align:right">平均 primitive</th>
+  <th style="text-align:right">平均决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>primitive</td>
+  <td>无</td>
+  <td style="text-align:right">40/40</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">11</td>
+</tr>
+<tr>
+  <td>primitive</td>
+  <td>slip</td>
+  <td style="text-align:right">40/40</td>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">12</td>
+</tr>
+<tr>
+  <td>hybrid_analytic</td>
+  <td>无</td>
+  <td style="text-align:right">40/40</td>
+  <td style="text-align:right">11</td>
+  <td style="text-align:right">6.775</td>
+</tr>
+<tr>
+  <td>hybrid_analytic</td>
+  <td>slip</td>
+  <td style="text-align:right">40/40</td>
+  <td style="text-align:right">12</td>
+  <td style="text-align:right">7.775</td>
+</tr>
+</tbody>
+</table>
+<p>两个 slip 组各40次非成功调用正是注入的抓取失败。不是40次越权。结果说明组合宏减少高层调用，但不改变动作本身。本地运行结果可在 <code>examples/matched_benchmark.json</code> 查看；若修改代码或 seed，需要重新生成结果。不要直接引用表格作为真实机器人成功率。</p>
+<h2>16.4 失败分类与消融</h2>
+<p>失败分为任务目标错误、技能选择错误、参数错误、感知不足、环境执行失败、证据缺失、安全拒绝、预算耗尽。先按 trace 找第一处偏离，再确认后续恢复。若改进了多个组件，无法知道哪项贡献最大，因此做消融：同一模型只更换工具粒度；同一策略只改变观察范围；同一 Skill 只改终止方式。当前项目保留安全门和 evaluator，比较静态计划与反馈式策略。</p>
+<pre><code class="language-mermaid">flowchart LR
+    A[Task set and seed] --&gt; B[Run policy A]
+    A --&gt; C[Run policy B]
+    B --&gt; D[Independent evaluator]
+    C --&gt; D
+    D --&gt; E[Success + cost + failures]
+    E --&gt; F[Regression gate]
+</code></pre>
+<h2>16.5 如何从教学 benchmark 到研究 benchmark</h2>
+<p>阅读 <a href="https://arxiv.org/abs/2607.04434">RoboDojo</a>、<a href="https://github.com/google-research/x-as-policies">X-Harness</a>、<a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a> 等公开项目，记录任务划分、观测/动作接口、模型版本、演示是否提供、是否允许反复调试、预算和成功条件。不同研究环境或允许的工具有差异，不能只拿总分横向比较。真实环境还需要人工监督和独立安全流程。</p>
+<p>练习：1. 20个任务中16成功，成功率80%；若其中8个故障任务成功6个，恢复率75%。2. 为什么同时报告决策次数与 primitive？宏把多个动作合并，只有前者会夸大效率。3. 将 max_steps 降低到2，家庭任务是否完成？不会，应报告 budget_exhausted。4. 设计一个未见布局评测协议，锁定种子，不按测试失败调整专用技能。5. 对测试结果报告置信区间或多种 seed 的波动；本版只报告固定协议的描述性统计。</p>
+<p><strong>验收：</strong> 保存一份 JSON 评测报告、比较正常与故障条件、提供一条失败 trace 和归因。不要将教学实验标作真实模型 benchmark。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="15-agent-frameworks.html">上一章</a> · <a href="17-sft.html">下一章</a></p>
+</article></body></html>

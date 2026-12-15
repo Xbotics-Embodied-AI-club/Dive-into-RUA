@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第14章 · Hybrid Agent &amp; VLA</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 14 / 22 章</span></nav><article><h1>第14章 · Hybrid Agent &amp; VLA</h1>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="13-code-as-policy.html">上一章</a> · <a href="15-agent-frameworks.html">下一章</a></p>
+<blockquote>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 14</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+</blockquote>
+<h2>14.1 为什么混合控制值得学习</h2>
+<p>传统算法适合几何明确的移动、定位、可达性判断；学习型策略适合视觉条件下的复杂接触和操作。高层模型适合理解开放目标、拆解子任务、判断失败。把所有问题都交给一个模型或一个技能可能浪费已有能力。Hybrid Agent 让系统选择合适的执行器，而不是强制一条路线。</p>
+<p>例如整理桌面：先用几何定位找到杯子，若规则抓取可靠就调用解析式抓取；若涉及复杂姿态或柔性物体，可由经过验证的局部 VLA 技能执行；释放后由独立传感器证据确认目标状态。高层模型不应负责实时电机控制。</p>
+<h2>14.2 层级接口和控制权交接</h2>
+<table>
+<thead>
+<tr>
+  <th>组件</th>
+  <th>输入</th>
+  <th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Planner</td>
+  <td>goal、最新 observation、失败经验</td>
+  <td>子任务或 skill 请求</td>
+</tr>
+<tr>
+  <td>Skill Router</td>
+  <td>请求、目录、可用执行器</td>
+  <td>经校验的具体后端</td>
+</tr>
+<tr>
+  <td>Analytic skill</td>
+  <td>坐标、对象、约束</td>
+  <td>运动请求及状态反馈</td>
+</tr>
+<tr>
+  <td>VLA skill</td>
+  <td>图像、本体状态、语言子目标</td>
+  <td>action chunk 或局部结果</td>
+</tr>
+<tr>
+  <td>Controller</td>
+  <td>动作、硬件状态</td>
+  <td>实际执行与安全停止</td>
+</tr>
+<tr>
+  <td>Evaluator</td>
+  <td>独立证据、成功条件</td>
+  <td>satisfied / unsatisfied / inconclusive</td>
+</tr>
+</tbody>
+</table>
+<p>什么时候把控制权交回高层？不能只依赖固定动作数。可以用成功检测、超时、失去目标、用户中断、控制器拒绝等事件。检查动作的时间尺度不同于高层模型推理频率；安全事件必须由控制器立即处理。</p>
+<h2>14.3 教学实现：解析式宏 + 基础动作</h2>
+<p>本章 <code>hybrid_run()</code> 实现一个可运行的混合粒度路由，不加载 VLA。局部目标可见且手为空时，调用 pick_visible；持有目标后调用 move_to 和 open_gripper；否则回到 primitive 探索。宏执行失败后返回高层，根据新状态恢复。两个策略都经过 <code>GridWorld.act()</code>，使用相同边界、目标、动作预算和 verifier。</p>
+<pre><code class="language-python">from robot_agent.rua import run
+from robot_agent.rua_tools import hybrid_run
+r=run(4,'blue',True)
+h=hybrid_run(4,'blue',True)
+print(r['success'],r['steps'])
+print(h['success'],h['steps'],h['decisions'],h['route'])
+</code></pre>
+<pre><code class="language-mermaid">flowchart TD
+    G[Goal + observation] --&gt; R{Skill Router}
+    R --&gt;|Not visible| P[Primitive exploration]
+    R --&gt;|Visible| A[Analytic pick macro]
+    R -. future extension .-&gt; V[VLA backend]
+    P --&gt; O[New observation]
+    A --&gt; O
+    V -.-&gt; O
+    O --&gt; E{Evidence / termination}
+    E --&gt;|Continue or recover| G
+    E --&gt;|Satisfied| F[Finish]
+</code></pre>
+<p>虚线 VLA 是扩展设计，不是已有功能。当前 macro 是确定性代码，也不模拟复杂接触。</p>
+<h2>14.4 如何接入真实模型（选修设计）</h2>
+<p>一个 VLA adapter 应明确：模型权重与版本；训练本体、观测通道和关节/末端动作维度；单位与归一化；推理频率、chunk 长度；动作限幅；允许的目标技能；成功检测与取消。通常需要先在官方支持的仿真任务上单独运行模型，然后封装接口，最后交给高层 Harness。不要将不同本体的动作向量直接复用。若模型结果是连续动作，控制器仍应验证每个动作，并在超时、故障与急停时独立停止。</p>
+<p>第19讲资料介绍的 Hi Robot 使用高层视觉语言子指令与低层 VLA；Hi-VLA 研究高低层编排及终止条件；Harness VLA 将冻结 VLA 和解析式工具结合。论文中的仿真特权状态可能用于终止判定，真机须用真实可获得的证据。学习者应该先在可控仿真里完成接口，而不是试图一开始训练整个 VLA。</p>
+<h2>14.5 实验与评测</h2>
+<pre><code class="language-bash">python -m labs.run 14
+python -m robot_agent.benchmark
+</code></pre>
+<p>评测输出 primitive 和 hybrid_analytic 在正常、单次滑落条件下的高层决策数与 primitive 调用数。两者在同一160次任务协议下均成功。组合宏减少决策数是教学结论，不能推断 VLA 成功率。记录至少一次 slip 的 route，找到 analytic_pick 后再次调用的原因。思考如果抓取失败不改变观测，系统是否会无限重试；答案：预算必须独立存在，不能只依赖模型自己停止。</p>
+<p>练习：1. 什么时候选择几何工具？目标姿态明确、算法可达性可靠时。2. VLA 返回正常是否等于任务完成？不等于，检查持物或放置证据。3. 修改高层决策预算，观察失败原因；不要更改底层工作空间保护。4. 写一个 mock VLA 接口合同，只描述输入输出和终止，不连接真实电机。</p>
+<p>参考：<a href="https://www.pi.website/blog/hirobot">Hi Robot</a>、<a href="https://arxiv.org/abs/2607.08448">Harness VLA</a>、<a href="https://arxiv.org/abs/2606.10267">Hi-VLA</a>。<strong>验收：</strong> 能解释 skill 路由、交接条件、模型与控制器分工，并复现混合宏对比。</p>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="13-code-as-policy.html">上一章</a> · <a href="15-agent-frameworks.html">下一章</a></p>
+</article></body></html>

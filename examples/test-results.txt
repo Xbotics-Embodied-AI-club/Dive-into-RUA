@@ -9,8 +9,19 @@ test_schema (test_course.CourseTests.test_schema) ... ok
 test_stale (test_course.CourseTests.test_stale) ... ok
 test_team (test_course.CourseTests.test_team) ... ok
 test_training (test_course.CourseTests.test_training) ... ok
+test_benchmark (test_new_modules.NewModules.test_benchmark) ... ok
+test_hybrid (test_new_modules.NewModules.test_hybrid) ... ok
+test_native_invalid (test_new_modules.NewModules.test_native_invalid) ... ok
+test_native_mock (test_new_modules.NewModules.test_native_mock) ... ok
+test_no_privileged_pick (test_new_modules.NewModules.test_no_privileged_pick) ... ok
+test_program_atomic_validation (test_new_modules.NewModules.test_program_atomic_validation) ... ok
+test_program_fail_stop (test_new_modules.NewModules.test_program_fail_stop) ... ok
+test_projection (test_new_modules.NewModules.test_projection) ... ok
+test_guard (test_rua.RUATests.test_guard) ... ok
+test_no_hidden_map (test_rua.RUATests.test_no_hidden_map) ... ok
+test_task_variants (test_rua.RUATests.test_task_variants) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.096s
+Ran 22 tests in 0.285s
 
 OK

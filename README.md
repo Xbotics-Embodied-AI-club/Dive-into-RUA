@@ -1,247 +1,246 @@
-# Agent2Robot：动手学 Robot-Use Agent
+<div align="center">
 
-**From Agent Fundamentals to Robot-Use Intelligence**
+<img src="docs/assets/banner.svg" alt="Dive-into-RUA" width="100%" />
 
-面向初学者的 Robot-Use Agent 开源实践教程：连接 AI Agent Engineering 与 Robotics Engineering，从大模型智能体基础出发，学会让通用智能体感知、理解并使用机器人，构建具备自主规划、可靠执行、失败恢复与持续学习能力的具身智能体。
+# Dive-into-RUA · 动手学 Robot-Use Agent
 
-**核心理念：Think · Act · Verify · Remember · Learn**
+**从数字智能体到物理世界：从第一行 Python 到可验证、可评测的 Robot-Use Agent。**
 
-![机器人端着水瓶，从打开的冰箱走向客厅](docs/assets/banner.jpg)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![Core](https://img.shields.io/badge/Core-CPU%20%2F%20No%20API-0d9488) ![Course](https://img.shields.io/badge/Lessons-23-64748b)
 
-[在浏览器里边读边看它跑](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/) · [English](README_EN.md) · [课程大纲](curriculum/OUTLINE.md)
+[English](README_EN.md) · [课程首页](docs/index.html) · [快速体验](#二快速体验) · [课程目录](#四完整课程目录) · [研究导航](references/README.md) · [贡献指南](CONTRIBUTING.md)
 
-当前版本 **v0.2**：14 课可运行教材 + 轻量仿真 + Harness + Memory/Context + Studio + CPU 策略学习。规划中的 23 章完整教材见大纲；未标注「已交付」的内容不代表本仓库已实现。
+</div>
 
-不用 GPU、不用 API Key、不用真机即可跑通主线（符号仿真）。不要求 ROS / MuJoCo。
+## 一、项目介绍
 
----
+**Dive-into-RUA** 是 Xbotics 具身智能方向的实战教程：学习如何让通用 Agent 通过工具、技能和受约束的运行系统使用机器人，而不是直接生成电机指令。课程贯穿 Model + Harness、Skill Contract、Evidence、Evaluator、Memory、Context、MCP、Agentic RL 等能力。
 
-## 目录
+RUA（Robot-Use Agent）是具身智能 Agent 的一条技术路线；与 Coding Agent 使用终端和代码类似，它通过有限的物理能力接口完成目标。学习者先在符号环境和二维运动学仿真中理解系统，再选择真实模型、物理仿真或真机扩展。**基础必修无需机器人、GPU、大模型 API、ROS 或 Docker。**
 
-1. [项目介绍](#01-项目介绍)
-2. [快速体验](#02-快速体验)
-3. [课程设计与学习路线](#03-课程设计与学习路线)
-4. [完整课程目录](#04-完整课程目录)
-5. [项目目录结构](#05-项目目录结构)
-6. [安装与运行](#06-安装与运行)
-7. [30 天学习计划](#07-30-天学习计划)
-8. [评测与项目质量](#08-评测与项目质量)
-9. [Roadmap](#09-roadmap)
-10. [社区与贡献指南](#10-社区与贡献指南)
+适合有意学习 Agent 的 Python 初学者、机器人开发者、高校学生和科研人员。23章提供原理解释、代码、实验、边界说明及练习；六个阶段项目共用核心代码，不要求重复搭建环境。
 
----
+## 二、快速体验
 
-## 01 项目介绍
+| 家庭机器人取水 | Robot-Use Agent 网格探索 |
+|---|---|
+| ![实际家庭任务界面](docs/assets/household.png) | ![RUA 轨迹回放](docs/assets/rua-preview.png) |
+| [Harness 回放](docs/household.html) | [RUA 回放](docs/rua.html) |
+| **二维机械臂分拣** | **Robot Agent Studio** |
+| ![机械臂实测轨迹](extras/robot-agent-lab-github/docs/assets/demo.gif) | ![Studio 实际运行截图](docs/assets/studio.png) |
+| [机械臂源码](extras/robot-agent-lab-github/) | [Studio 源码与安装](extras/robot-agent-studio/) |
 
-### 项目定位
-
-用「冰箱取水 → 放到茶几」等可复现任务，把 **Model + Harness + Skills + Runtime** 串成实验：策略只提议，Gateway 裁决，Evaluator 只认独立证据。模型不得绕过执行层直接控电机。
-
-### 三项核心能力
-
-1. **Robot Agent Harness Engineering** — 合同、网关、证据、安全与预算，解决可靠运行  
-2. **Robot-Use Agent Engineering** — 通用模型如何使用机器人（工作流 / Studio，预留 VLA 路线）  
-3. **Robot Agent Evaluation & Learning** — 评测、Rollout、奖励与策略改进  
-
-### 适用人群
-
-- 具身智能初学者、高校学生与科研人员  
-- 从大模型 Agent 转向具身智能的开发者  
-- 需要 Harness / 任务规划的机器人工程师  
-- 关注 VLA、Agentic RL 与开源实践的学习者  
-
-### 项目特色
-
-零基础友好 · 实践驱动 · 软硬件解耦 · 系统化覆盖 Agent / Harness / Skill / Memory / Context / MCP / Evaluation / Agentic RL · 前沿索引与阶段项目交付。
-
----
-
-## 02 快速体验
-
-### 网页 Demo
-
-打开 [在线课程页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/)。实验室 [`#home`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#home)，第 00–12 课 [`#00`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) … [`#12`](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12)。本地打开 `docs/index.html`。
-
-### 这条路会出事
-
-![六步：客厅、打开冰箱、观察、瓶子滑落、再看一眼、放到茶几](docs/assets/route.jpg)
-
-第 4 步瓶子掉了。旧观察过期，Gateway 拒绝用过期观察去抓。反馈策略多走两步成功；固定计划走完原列表后求助。
-
-### 本机一条命令
+下载仓库后直接双击 `docs/index.html`，打开静态课程门户，浏览23章 HTML 教材和仿真回放；Studio 则需要启动本地 Python 服务。GitHub Pages 可在仓库 Settings → Pages 中选择分支 `main` 和 `/docs`，实际部署后再使用在线站点地址。
 
 ```bash
+python -m labs.run 00
 python -m robot_agent.cli run --scenario slip
-python -m unittest discover -s tests -v
+python -m robot_agent.rua --seed 4 --target blue --slip
 ```
 
-### 阶段项目速览
+网页展示实际运行的 Python 轨迹，并非浏览器实时物理引擎或真实 VLM。基础运行全离线。
 
-| 项目 | 路径 | 一句话 |
+## 三、教程设计与学习路线
+
+```mermaid
+flowchart TD
+ A[Part 01 · Agent Fundamentals] --> B[Part 02 · Robot Fundamentals]
+ B --> C[Part 03 · Harness Engineering]
+ C --> D[Part 04 · Robot-Use Agent]
+ D --> E[Part 05 · Learning and Self-Improvement]
+ E --> F[Part 06 · Frontier and Graduation Project]
+```
+
+| 阶段 | 知识 | 实战成果 |
 |---|---|---|
-| Hello Robot Agent | [projects/01-hello-robot-agent](projects/01-hello-robot-agent/) | 最小 Agent Loop |
-| Robot Skill Lab | [projects/02-robot-skill-lab](projects/02-robot-skill-lab/) | 二维臂分拣 + GIF |
-| Robot Harness Lab | [projects/03-robot-harness-lab](projects/03-robot-harness-lab/) | 取水合同与验收 |
-| Robot-Use Agent Studio | [projects/04-robot-use-agent-studio](projects/04-robot-use-agent-studio/) | 可视化编排 |
-| Embodied Agent RL Lab | [projects/05-embodied-agent-rl-lab](projects/05-embodied-agent-rl-lab/) | CPU 策略学习 |
-| Personal Robot Agent | [projects/06-personal-robot-agent](projects/06-personal-robot-agent/) | 毕业交付清单 |
+| Part 01 · 智能体基础 | Python、模型、工具调用和规划 | [Hello Robot Agent](projects/01-hello-robot-agent/README.md) |
+| Part 02 · 机器人使用基础 | 仿真、观测、空间接地与技能 | [Robot Skill Lab](projects/02-robot-skill-lab/README.md) |
+| Part 03 · Harness 核心工程 | 合同、记忆、上下文、协议 | [Robot Harness Lab](projects/03-robot-harness-lab/README.md) |
+| Part 04 · Robot-Use Agent 开发 | 基础动作、DSL、混合宏、工作流 | [Robot Use Agent Studio](projects/04-robot-use-agent-studio/README.md) |
+| Part 05 · 学习与持续改进 | 评测、BC、RL、回归改进 | [Embodied Agent Rl Lab](projects/05-embodied-agent-rl-lab/README.md) |
+| Part 06 · 前沿与综合实践 | 研究阅读与毕业项目 | [Personal Robot Agent](projects/06-personal-robot-agent/README.md) |
 
----
+## 四、完整课程目录
 
-## 03 课程设计与学习路线
+每章在根目录执行 `python -m labs.run NN`，从 00 至 22。点击标题进入完整教材。
 
-按「基础知识 → 机器人使用 → 核心工程 → 综合实践 → 持续学习 → 前沿研究」展开。
+| 模块 | 章节 | 实验 | 难度 |
+|---|---|---|---|
+| P01 | [00 · Python 与开发环境](chapters/part01-agent-fundamentals/00-python.md) | Python 状态决策 | 入门 |
+| P01 | [01 · 从 Chatbot 到 Embodied Agent](chapters/part01-agent-fundamentals/01-embodied-agent.md) | 取水 Agent | 入门 |
+| P01 | [02 · Structured Output 与 Tool Calling](chapters/part01-agent-fundamentals/02-tool-calling.md) | mock 原生 Tool Calling | 入门 |
+| P01 | [03 · 经典 Agent 范式](chapters/part01-agent-fundamentals/03-agent-patterns.md) | 计划 vs 反馈 | 入门 |
+| P02 | [04 · 机器人系统与仿真入门](chapters/part02-robot-fundamentals/04-robot-simulation.md) | 二维 IK | 入门 |
+| P02 | [05 · Observation 与 Action](chapters/part02-robot-fundamentals/05-observation-action.md) | 局部观察与动作 | 入门 |
+| P02 | [06 · 空间理解与 Grounding](chapters/part02-robot-fundamentals/06-spatial-grounding.md) | 合成 RGB-D 坐标 | 入门 |
+| P02 | [07 · Robot Primitive 与 Skill](chapters/part02-robot-fundamentals/07-primitive-skill.md) | 组合技能 | 入门 |
+| P03 | [08 · Harness 与 Runtime](chapters/part03-harness-engineering/08-harness.md) | 合同、证据及安全门 | 实践 |
+| P03 | [09 · Memory 与 RAG](chapters/part03-harness-engineering/09-memory-rag.md) | SQLite 记忆 | 实践 |
+| P03 | [10 · Context Engineering](chapters/part03-harness-engineering/10-context-engineering.md) | 字符预算 GSSC | 实践 |
+| P03 | [11 · MCP、Skills 与 A2A](chapters/part03-harness-engineering/11-mcp-skills-a2a.md) | 本地协议 mock | 实践 |
+| P04 | [12 · Direct Robot Use](chapters/part04-robot-use-agent/12-direct-robot-use.md) | 随机布局 RUA | 实践 |
+| P04 | [13 · Code as Policy](chapters/part04-robot-use-agent/13-code-as-policy.md) | 有限 JSON DSL | 实践 |
+| P04 | [14 · Hybrid Agent & VLA](chapters/part04-robot-use-agent/14-hybrid-vla.md) | 混合宏路由 | 实践 |
+| P04 | [15 · 低代码与 Agent 框架](chapters/part04-robot-use-agent/15-agent-frameworks.md) | 工作流与角色消息 | 实践 |
+| P05 | [16 · Evaluation 与 Benchmark](chapters/part05-learning/16-evaluation.md) | 匹配 benchmark | 实践 |
+| P05 | [17 · SFT 与模仿学习](chapters/part05-learning/17-sft.md) | CPU 行为克隆 | 进阶 |
+| P05 | [18 · Embodied Agentic RL](chapters/part05-learning/18-agentic-rl.md) | CPU 强化学习 | 进阶 |
+| P05 | [19 · 数据回流与 RSI](chapters/part05-learning/19-self-improvement.md) | 策略回归对比 | 进阶 |
+| P06 | [20 · Robot-Use Agent 前沿研究](chapters/part06-frontier/20-frontier-research.md) | 论文映射与交接 | 进阶 |
+| P06 | [21 · Agentic VLA 与 Robot Agent OS](chapters/part06-frontier/21-agentic-vla-os.md) | 证据交接 | 进阶 |
+| P06 | [22 · Graduation Project](chapters/part06-frontier/22-graduation-project.md) | 综合项目 | 进阶 |
 
-```text
-Part 01 智能体基础     Hello Robot Agent（课 00–02）
-Part 02 机器人使用     Robot Skill Lab（二维仿真项目）
-Part 03 核心工程       Robot Harness Lab（课 03、05–09）
-Part 04 Robot-Use      Studio + 工作流（课 04）
-Part 05 学习改进       Embodied Agent RL Lab（课 10）
-Part 06 前沿与综合     Personal Robot Agent（课 11–12）
+## 五、统一技术架构
+
+```mermaid
+flowchart TD
+ U[Human Instruction] --> A[L1 Agent / Cognition: Planning, Memory, Context]
+ A --> H[L2 Harness: Task Contract, Gateway, Runtime, Safety]
+ H --> S[L3 Tools and Skills: Primitive, Geometry, Semantic Skill]
+ S --> W[L4 Robot Runtime: Symbolic, Grid, Planar]
+ W --> O[Observation and Evidence]
+ O --> V[Independent Evaluator]
+ V --> H
+ H --> A
+ H --> L[Rollout and Learning]
+ L -. independent validation .-> A
+ S -. optional future adapter .-> X[VLA / Physics / Real Robot]
 ```
 
-完整规划与「已交付 / 规划中」见 [curriculum/OUTLINE.md](curriculum/OUTLINE.md)。
+| 层级 | 职责 | 本版实现 |
+|---|---|---|
+| Cognition | 理解、规划、选择 | 规则基线、可选 JSON/原生工具模型接口 |
+| Harness | 合同、调度、验证、安全 | `core.py`、`memory.py`、执行预算与验收 |
+| Tools & Skills | 基础动作、空间计算、宏 | `rua.py`、`grounding.py`、`rua_tools.py` |
+| Runtime | 环境与身体交互 | 符号、离散网格、二维运动学 |
+| Learning | 评测、BC、RL、改进 | 表格策略、回归实验、SFT 数据导出 |
 
----
+模型输出只是一条请求；是否执行、任务是否完成必须由独立程序确认。真实 VLA/物理/硬件连接是扩展接口，不是本版已经实现的能力。
 
-## 04 完整课程目录
+## 六、核心实战项目
 
-| 课 | 模块 | 知识点 | 实验 | 难度 |
-|---|---|---|---|---|
-| [00 环境与 Python](lessons/00-start.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#00) | Part 01 | 字典=状态，函数=决策 | `run --scenario normal` | ★☆☆ |
-| [01 Agent 与具身模型](lessons/01-agent.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#01) | Part 01 | 聊天 vs Agent；四层 | `empty-fridge` | ★☆☆ |
-| [02 ReAct 与固定计划](lessons/02-loop.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#02) | Part 01 | 闭环 vs 开环 | `slip` plan/react | ★★☆ |
-| [03 技能合同与验收](lessons/03-harness.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#03) | Part 03 | 合同、证据、急停 | `contracts` | ★★☆ |
-| [04 工作流](lessons/04-workflow.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#04) | Part 04 | 技能序列与 verify | workflow JSON | ★★☆ |
-| [05 多智能体](lessons/05-frameworks.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#05) | Part 03 | Observer/Planner/Reviewer | `--mode team` | ★★☆ |
-| [06 记忆](lessons/06-memory.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#06) | Part 03 | 失败入库与检索 | memory CLI | ★★☆ |
-| [07 上下文](lessons/07-context.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#07) | Part 03 | 预算与安全字段 | `context` | ★★☆ |
-| [08 MCP 与协议](lessons/08-protocol.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#08) | Part 03 | 能力交换仍走 Gateway | 选修 MCP | ★★★ |
-| [09 仿真与评测](lessons/09-simulation.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#09) | Part 03 | 十情景 × 两策略 | `benchmark` | ★★☆ |
-| [10 策略学习](lessons/10-rl.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#10) | Part 05 | BC + 组内优势 REINFORCE | `train` | ★★★ |
-| [11 综合交付](lessons/11-capstone.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#11) | Part 06 | 可恢复 + 安全零运动 | 测试验收 | ★★★ |
-| [12 前沿阅读](lessons/12-frontier.md) · [网页](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/#12) | Part 06 | 论文映射回本课 | 阅读表 | ★★☆ |
+六个 [阶段项目](projects/) 都配有运行命令、源码阅读路径、验收任务和边界。项目 04 的网格实验与原 Studio 是独立后端，不假装已统一实时引擎。
 
----
+| 实验 | 内容 |
+|---|---|
+| 家庭取水 | 正常、抓取滑落、冰箱无水、目标缺失、缺失/过期证据、低电量、急停、碰撞标志、离线 |
+| 机械臂分拣 | 两连杆 FK/IK、插值、分类、抓取失败恢复；理想附着 |
+| RUA Grid | 局部观测、随机目标、primitive 与宏、独立 finish 检查 |
+| Code as Policy | 有限 JSON 顺序程序、完整预检、运行失败停止；不执行任意 Python |
+| Studio | 可视化工作流、节点、执行日志、二维仿真 |
+| Learning Lab | 专家数据、BC、组内标准化策略梯度、回归测试 |
 
-## 05 项目目录结构
+## 七、Agentic RL 与持续改进
+
+固定 CPU 教学协议（100次评估，400组训练，每组4条轨迹）：随机策略 0% → 行为克隆 63% → 强化学习 92%。算法是表格 softmax 策略 + 组内标准化 REINFORCE，**不是完整 LLM GRPO，也不是 VLA 或真机训练**。测试任务类型与训练部分重叠，不代表开放任务泛化。详见 [第18章](chapters/part05-learning/18-agentic-rl.md) 和 [真实训练记录](examples/training.json)。
+
+```mermaid
+flowchart LR
+ E[Execute] --> R[Rollout]
+ R --> Q[Reward / Evidence]
+ Q --> I[Improve policy or harness]
+ I --> V[Independent regression]
+ V -->|accept| E
+ V -->|reject| I
+```
+
+## 八、前沿技术与开源生态
+
+[完整研究索引](references/README.md) · [第20章前沿研究](chapters/part06-frontier/20-frontier-research.md) · [第21章 Agentic VLA / OS](chapters/part06-frontier/21-agentic-vla-os.md)
+
+| 技术 | 代表项目 | 学习问题 |
+|---|---|---|
+| Robot Use | [OpenRUA](https://arxiv.org/abs/2610.02459)、[uni-robot-agent](https://arxiv.org/abs/2611.01560) | 通用模型如何使用机器人接口 |
+| Harness | [X-Harness](https://github.com/google-research/x-as-policies)、[Harness VLA](https://arxiv.org/abs/2607.08448) | 工具粒度、决策时机、局部技能、验证 |
+| Memory | [ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr)、[LongContextVLA](https://arxiv.org/abs/2612.03534) | 时空检索、视觉历史 |
+| Learning | [Embodied Planner-R1](https://github.com/OpenMOSS/Embodied-Planner-R1)、[SimpleVLA-RL](https://arxiv.org/abs/2509.09674) | 高层规划 RL 与低层策略 RL |
+| Evaluation | [RoboDojo](https://arxiv.org/abs/2607.04434)、[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | 公平协议、观测和独立 verifier |
+
+近期核心条目在2026-12-15核对公开资料；论文与第三方框架未整体复现，不将论文结果算作本仓库成绩。
+
+## 九、仓库结构
 
 ```text
-Agent2Robot/
+Dive-into-RUA/
 ├── README.md / README_EN.md
-├── curriculum/OUTLINE.md        # 六大模块与 23 章规划
-├── lessons/                     # v0.2 已交付 00–12 课
-├── robot_agent/                 # Harness Lab 运行时（CLI）
-├── projects/
-│   ├── 01-hello-robot-agent/
-│   ├── 02-robot-skill-lab/      # 二维机械臂
-│   ├── 03-robot-harness-lab/
-│   ├── 04-robot-use-agent-studio/
-│   ├── 05-embodied-agent-rl-lab/
-│   └── 06-personal-robot-agent/
-├── docs/                        # GitHub Pages 交互课
-├── tests/ · examples/ · scripts/ · advanced/
-└── .github/workflows/
+├── chapters/                 # 六大模块、23章教材
+├── robot_agent/              # 教学核心实现
+│   ├── core.py               # 合同、环境、Gateway、Evaluator、Runtime
+│   ├── policies.py           # 固定计划、规则角色、可选 JSON LLM
+│   ├── native_tools.py       # 原生 Tool Calling 适配器
+│   ├── grounding.py          # 合成坐标转换与可达性
+│   ├── rua.py                # 局部观测网格环境
+│   ├── rua_tools.py          # 有限 DSL 与混合宏
+│   ├── memory.py             # SQLite 与 GSSC
+│   ├── benchmark.py          # 匹配评测
+│   ├── rl.py                 # CPU 策略学习
+│   └── cli.py
+├── labs/                     # 23个逐章入口
+├── projects/                 # 6个阶段项目指南
+├── extras/                   # 原二维机械臂与 Studio 完整源码
+├── advanced/                 # 可选 MCP / SFT
+├── examples/                 # 实测 JSON、SFT、测试日志
+├── references/               # 论文索引
+├── exercises/                # 练习导航
+├── docs/                     # 静态教材、回放、图片
+├── scripts/                  # 构建网页与数据
+├── tests/                    # 核心自动化测试
+└── .github/workflows/ci.yml
 ```
 
-执行主线：用户任务 → 规划 → Context → Skill → Harness 校验 → Runtime → Observation/Evidence → Evaluator → 继续 / 重规划 / 求助 / 结束。  
-改进闭环：Rollout → 质量评估 → 经验沉淀 → 优化 Model/Skill/Harness → 独立评测 → 发布或回滚。
+## 十、安装与运行
 
----
-
-## 06 安装与运行
-
-### 基础环境
-
-- Python **3.10+**，仓库根目录执行  
-- 主线 **标准库即可**
+Python 3.10+，从仓库根目录运行。无需安装依赖。Windows 若 `python` 不可用，改为 `py -3`。
 
 ```bash
-python -m robot_agent.cli run --scenario normal
-python -m robot_agent.cli run --scenario slip --mode react
-python -m robot_agent.cli benchmark
+git clone https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA.git
+cd Dive-into-RUA
+python -m labs.run 00
+python -m labs.run 08
+python -m labs.run 13
+python -m labs.run 14
+python -m robot_agent.benchmark
+python -m robot_agent.cli train --groups 400
 python -m unittest discover -s tests -v
 ```
 
-子命令：`run` / `train` / `memory` / `benchmark` / `contracts` / `context`。
+Git clone 命令仅在仓库上传后可用；ZIP 用户直接解压即可。模型接口选修需设置 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`（见 `.env.example`），API 实际连接未测试。`advanced/` 的 MCP/LoRA 示例需要额外依赖；不要在基础阶段统一安装。重建网页教材可选 `pip install mistune`，再 `python scripts/build_portal.py`。已提交生成的静态页面，阅读不需要 mistune。
 
-### 阶段项目
+## 十一、学习计划
 
-```bash
-# Skill Lab
-cd projects/02-robot-skill-lab
-python main.py --backend planar --mode hybrid --slip --out trace.json
+快速路线 7–10天（Part 01–02）；工程路线 4–6周（Part 01–04）；完整路线 8–12周（全部模块）。学习时间仅为建议。
 
-# Studio
-cd projects/04-robot-use-agent-studio
-python -m studio.server   # http://127.0.0.1:8765
-```
+- [ ] 第1周：Agent 基础、工具调用、ReAct
+- [ ] 第2周：机器人观测、几何接地、技能
+- [ ] 第3–4周：Harness、Memory、Context、MCP
+- [ ] 第5–6周：Direct Robot Use、有限程序、混合宏与 Studio
+- [ ] 第7–8周：Benchmark、SFT、RL 与回归
+- [ ] 第9–12周：论文阅读和毕业项目
 
-### 选修
+## 十二、实验评测与质量验证
 
-| 用途 | 做法 |
+| 匹配网格协议 | 成功 | 平均基础动作 | 平均高层决策 |
+|---|---:|---:|---:|
+| Primitive / normal | 40/40 | 11 | 11 |
+| Primitive / slip | 40/40 | 12 | 12 |
+| Hybrid analytic / normal | 40/40 | 11 | 6.775 |
+| Hybrid analytic / slip | 40/40 | 12 | 7.775 |
+
+20个布局种子100–119 × 2目标 × 2故障条件 × 2策略，共160次；双方均是规则策略。宏降低高层决策数，不降低底层动作数。独立验收只证明该教学任务，非真实机器人或大模型性能。详见 [评测 JSON](examples/matched_benchmark.json)。核心22项测试与23个逐章实验已在本地运行通过；CI 已配置，远端未运行。
+
+## 十三、Roadmap
+
+| 状态 | 能力 |
 |---|---|
-| LLM 策略 | `.env.example` 中 `LLM_*`，勿提交密钥 |
-| MCP / 训练栈 | `advanced/requirements.txt` 按需安装 |
-| Lab GIF | Lab 目录 `pip install Pillow` 后 `render.py` |
+| 已实现 | 23章教材、轻量仿真、合同、记忆、GSSC、离散 RUA、有限 DSL、混合宏、CPU 学习 |
+| 已实现、仅离线 mock 验证 | 原生模型 Tool Calling 协议 |
+| 选修未实测 | 外部 LLM API、MCP SDK、PyBullet、GPU LoRA |
+| 后续 | 真实 RGB-D/VLM 接地、成熟物理环境、真实 VLA、完整多轮 GRPO、真机安全适配 |
 
-### 常见问题
+## 十四、社区与贡献
 
-| 现象 | 处理 |
-|---|---|
-| 找不到 `python` | Windows `py -3`；Unix `python3` |
-| `ModuleNotFoundError: robot_agent` | 回到仓库根，不要停在 `projects/` 子目录跑主线 CLI |
-| Plan 在 `slip` 失败 | 预期；改用 `--mode react` |
-| 真机 / GPU | 超出 v0.2 主线；见大纲「规划中」 |
+由 Xbotics 学习项目维护，欢迎补充教材、实验、论文解读、翻译与测试。请阅读 [贡献指南](CONTRIBUTING.md)。
 
-符号仿真不连接硬件。
+## 十五、致谢与许可证
 
----
-
-## 07 30 天学习计划
-
-| 阶段 | 天数 | 目标 |
-|---|---|---|
-| Part 01 | D1–D7 | 课 00–02；跑通 normal / slip |
-| Part 02 | D8–D11 | Skill Lab 三种 mode + 滑落 |
-| Part 03 | D12–D20 | 课 03、05–09；自读 benchmark |
-| Part 04 | D21–D23 | 课 04 + Studio 导出工作流 |
-| Part 05 | D24–D26 | `train` 对照 `examples/training.json` |
-| Part 06 | D27–D30 | 课 11–12 + [毕业清单](projects/06-personal-robot-agent/) |
-
----
-
-## 08 评测与项目质量
-
-- 单元测试 11 项：`examples/test-results.txt`  
-- CI：Python 3.10 / 3.12 + `benchmark` + 站点构建  
-- 训练样例：随机 0% → BC 63% → RL 92%（表格策略，**不是**完整 GRPO）  
-
-安全拒绝 ≠ 能力失败。数字不能外推到大模型或真机。
-
----
-
-## 09 Roadmap
-
-**v0.2 已有：** 14 课、符号 Harness、Memory/Context、Skill Lab、Studio、CPU 策略学习、Pages 交互课。
-
-**后续重点：** 扩充至约 23 章；机器人基础知识专章；真实模型工具调用；视觉空间接地；Code as Policy；MuJoCo 等物理仿真选修；混合 VLA（仍经 Harness）；统一评测体系；论文/开源八维解读索引。
-
----
-
-## 10 社区与贡献指南
-
-- 修课文、补英文、加测试时勿绕过独立验收与安全零运动  
-- 新章节请在 [OUTLINE.md](curriculum/OUTLINE.md) 标明「规划中 → 已交付」  
-- 提 PR 前：`python -m unittest discover -s tests -v` 与 `python -m robot_agent.cli benchmark`  
-
-交流：[在线课](https://xbotics-embodied-ai-club.github.io/Dive-into-RUA/) · [Xbotics 手册第 19 讲](https://xbotics-embodied-ai-club.github.io/Xbotics-Embodied-AI-Handbook/part6-agent-world-model/19-embodied-agent.html)
-
-致谢 HelloAgents、Xbotics 具身智能俱乐部及相关开源作者。本教程为教学缩影，不构成对论文结果的复现背书。
-
-若尚无 `LICENSE`，使用前请与维护者确认；默认想定为本地教学与实验。
-
----
-
-符号仿真，不连接硬件。先让证据与合同把任务拿稳，再谈更大的世界。
+参考 [HelloAgents](https://github.com/datawhalechina/hello-agents) 和 [Xbotics Embodied AI Handbook](https://github.com/Xbotics-Embodied-AI-club/Xbotics-Embodied-AI-Handbook) 的相关章节，并结合公开研究重新组织教学代码。开源许可证尚需维护方确认；本包未擅自附加许可声明，正式公开发布前请确认原创及第三方内容权利。
