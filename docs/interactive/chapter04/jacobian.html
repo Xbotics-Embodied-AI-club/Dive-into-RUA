@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 04 · 第4关：雅可比矩阵、奇异点与静力矩</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <span class="mark">J(q)</span>
+      <span>Dive-into-RUA · Chapter 04 Lab</span>
+    </div>
+    <nav class="nav-links">
+      <a href="../../index.html">课程首页</a>
+      <a href="../../course/04-robot-simulation.html">第04章教材</a>
+      <a href="../../planar/index.html">原轨迹回放页</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <nav class="lab-tabs" aria-label="Chapter 04 实验室关卡">
+      <a href="index.html">第1–2关 · 正运动学 FK</a>
+      <a href="ik.html">第3关 · 逆运动学 IK</a>
+      <a class="active" href="jacobian.html">第4关 · 雅可比与静力矩</a>
+      <a href="trajectory.html">第5关 · 轨迹插值</a>
+    </nav>
+    <div class="eyebrow">Stage 4 · Differential Kinematics &amp; Statics</div>
+    <h1>雅可比矩阵 J(q)、奇异点与静力矩 τ = JᵀF</h1>
+    <p>末端绿圈是<strong>速度可操作性椭圆</strong>（代表单位关节速度能产生的末端速度方向）。把 <code>q₂</code> 拖向 <code>0°</code> 或 <code>180°</code>，亲眼看椭圆被压扁成一条线（<strong>奇异点</strong>）；调节外力 <code>(Fx, Fy)</code>，看电机需要输出多大力矩 <code>(τ₁, τ₂)</code>。</p>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>可操作性椭圆与末端受力图</h2>
+        <span class="tiny">绿椭圆：速度能力 · 橙箭头：末端输出静力 F</span>
+      </div>
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 680 500" aria-label="雅可比矩阵与奇异点画布"></svg>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span>可操作性 |det(J)|</span>
+          <strong id="m-det">0.0000</strong>
+        </div>
+        <div class="metric">
+          <span>奇异状态</span>
+          <strong id="m-sing">正常</strong>
+        </div>
+        <div class="metric">
+          <span>肩关节力矩 τ₁</span>
+          <strong id="m-t1">0.00 N·m</strong>
+        </div>
+        <div class="metric">
+          <span>肘关节力矩 τ₂</span>
+          <strong id="m-t2">0.00 N·m</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>关节角与外力参数</h2>
+        <span class="tiny">l₁=0.42 m, l₂=0.38 m</span>
+      </div>
+      <div class="controls-body">
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>第一关节角 q₁</span>
+            <code id="q1-val">20.0°</code>
+          </div>
+          <input id="q1" type="range" min="-180" max="180" step="1" value="20">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>第二关节角 q₂（决定 det(J) = l₁·l₂·sin q₂）</span>
+            <code id="q2-val">90.0°</code>
+          </div>
+          <input id="q2" type="range" min="-180" max="180" step="1" value="90">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>末端输出静力 Fx</span>
+            <code id="fx-val">0.0 N</code>
+          </div>
+          <input id="fx" type="range" min="-20" max="20" step="0.5" value="0">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>末端输出静力 Fy</span>
+            <code id="fy-val">10.0 N</code>
+          </div>
+          <input id="fy" type="range" min="-20" max="20" step="0.5" value="10">
+        </div>
+
+        <div>
+          <h3>典型姿态预设（对比奇异点）</h3>
+          <div class="btn-row">
+            <button data-q="20,90">最佳灵巧度 (q₂=90°)</button>
+            <button data-q="20,8">接近奇异点 (q₂=8°)</button>
+            <button data-q="20,0">外边界奇异点 (q₂=0°)</button>
+            <button data-q="20,180">内边界奇异点 (q₂=180°)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>实时雅可比矩阵 J(q) 与静力矩公式</h3>
+          <div id="formula-jac" class="formula-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Python 核心实现对照</h2>
+        <span class="tiny">labs/chapter04_simulation/jacobian_and_trajectory.py</span>
+      </div>
+      <div class="content">
+        <pre class="code-block">def static_torques(q1, q2, fx, fy, l1=0.42, l2=0.38):
+    j = jacobian(q1, q2, l1, l2)
+    # 虚功原理：F · dx = tau · dq  =>  tau = J^T * F
+    tau1 = j[0][0] * fx + j[1][0] * fy
+    tau2 = j[0][1] * fx + j[1][1] * fy
+    return tau1, tau2</pre>
+        <div class="notice">
+          <strong>为什么它是通往多体动力学的桥梁？</strong>
+          在 L2 物理引擎里，重力、接触反力和推力都要通过 <code>JᵀF</code> 折算成关节上的广义力矩 <code>τ</code>，才能代进动力学方程 <code>M(q)q̈ + C(q,q̇)q̇ + g(q) = τ</code> 里积分！
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>实验思考题</h2>
+        <span class="tiny">结合椭圆形状与力矩观察</span>
+      </div>
+      <div class="content">
+        <ol>
+          <li>点击 <strong>外边界奇异点 (q₂=0°)</strong>：为什么椭圆会压扁成一条垂直于手臂的线？此时手爪沿着手臂方向还能产生速度吗？</li>
+          <li>同样输出向上的 <code>10 N</code> 推力，为什么 <code>q₂=90°</code> 时肩关节力矩较小，而伸直时（<code>q₂=0°</code>）力臂最长、所需力矩骤增？</li>
+          <li>在奇异点把外力方向旋转到<strong>沿着手臂向外拉</strong>：观察此时两个关节力矩 <code>τ₁, τ₂</code> 是多少？为什么不用电机出力也能拉住？（力全由连杆结构硬抗了！）</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dive-into-RUA · Chapter 04 补充交互实验 · 第4关 雅可比矩阵与静力矩。
+  </footer>
+</main>
+<script src="jacobian.js"></script>
+</body>
+</html>

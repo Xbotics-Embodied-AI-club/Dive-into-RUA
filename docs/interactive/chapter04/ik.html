@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 04 · 第3关：双连杆逆运动学（IK）交互实验</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <span class="mark">IK</span>
+      <span>Dive-into-RUA · Chapter 04 Lab</span>
+    </div>
+    <nav class="nav-links">
+      <a href="../../index.html">课程首页</a>
+      <a href="../../course/04-robot-simulation.html">第04章教材</a>
+      <a href="../../planar/index.html">原轨迹回放页</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <nav class="lab-tabs" aria-label="Chapter 04 实验室关卡">
+      <a href="index.html">第1–2关 · 正运动学 FK</a>
+      <a class="active" href="ik.html">第3关 · 逆运动学 IK</a>
+      <a href="jacobian.html">第4关 · 雅可比与静力矩</a>
+      <a href="trajectory.html">第5关 · 轨迹插值</a>
+    </nav>
+    <div class="eyebrow">Stage 3 · Inverse Kinematics (Analytic &amp; Numeric DLS)</div>
+    <h1>双连杆逆运动学（Inverse Kinematics）</h1>
+    <p>在左侧画布上<strong>直接点击或拖动红色目标点 (x*, y*)</strong>，机械臂会自动反算关节角 (q₁, q₂)。切换 <strong>Elbow Down / Up</strong> 对比双解分支，或切换<strong>数值 DLS 迭代</strong>观察它如何一步步逼近目标。</p>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>可拖动目标点画布（支持鼠标点击/拖拽）</h2>
+        <span class="tiny">虚线为另一支对称解 · 红圈外为不可达区域</span>
+      </div>
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 680 500" style="cursor:crosshair; touch-action:none;" aria-label="双连杆逆运动学交互画布"></svg>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span>目标位置 (x*, y*)</span>
+          <strong id="m-target">(0.450, 0.200)</strong>
+        </div>
+        <div class="metric">
+          <span>求解关节角 (q₁, q₂)</span>
+          <strong id="m-q">(0.0°, 0.0°)</strong>
+        </div>
+        <div class="metric">
+          <span>实际末端与误差</span>
+          <strong id="m-err">0.0000 m</strong>
+        </div>
+        <div class="metric">
+          <span>可达状态</span>
+          <strong id="m-status">可达</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>求解模式与分支切换</h2>
+        <span class="tiny">l₁=0.42 m, l₂=0.38 m（与 PlanarSim 一致）</span>
+      </div>
+      <div class="controls-body">
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>目标 x*</span>
+            <code id="tx-val">0.45 m</code>
+          </div>
+          <input id="tx" type="range" min="-0.95" max="0.95" step="0.01" value="0.45">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>目标 y*</span>
+            <code id="ty-val">0.20 m</code>
+          </div>
+          <input id="ty" type="range" min="-0.95" max="0.95" step="0.01" value="0.20">
+        </div>
+
+        <div>
+          <h3>肘部方向分支（同一目标的两组解）</h3>
+          <div class="btn-row">
+            <button id="btn-down" class="primary">Elbow Down (q₂ ≥ 0)</button>
+            <button id="btn-up">Elbow Up (q₂ ≤ 0)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>求解方法</h3>
+          <div class="btn-row">
+            <button id="btn-analytic" class="primary">解析解（余弦定理）</button>
+            <button id="btn-numeric">数值迭代（DLS 阻尼最小二乘）</button>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <label><input id="show-ghost" type="checkbox" checked> 叠加显示另一支对称解</label>
+        </div>
+
+        <div>
+          <h3>预设测试点</h3>
+          <div class="btn-row">
+            <button data-target="0.45,0.20">PlanarSim 目标 (0.45, 0.20)</button>
+            <button data-target="0.46,0.58">零件 A (0.46, 0.58)</button>
+            <button data-target="0.92,0.00">太远 (0.92, 0.00)</button>
+            <button data-target="0.02,0.00">太近盲区 (0.02, 0.00)</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>实时求解过程与公式</h3>
+          <div id="formula-ik" class="formula-box"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Python 核心实现对照</h2>
+        <span class="tiny">labs/chapter04_simulation/inverse_kinematics.py</span>
+      </div>
+      <div class="content">
+        <pre class="code-block">def ik_analytic(x, y, l1=0.42, l2=0.38, elbow='down'):
+    cos_q2 = (x*x + y*y - l1*l1 - l2*l2) / (2.0 * l1 * l2)
+    if not -1.0 <= cos_q2 <= 1.0:
+        return None  # 超出工作空间
+    q2 = math.acos(cos_q2) if elbow == 'down' else -math.acos(cos_q2)
+    q1 = math.atan2(y, x) - math.atan2(l2*math.sin(q2), l1 + l2*math.cos(q2))
+    return q1, q2</pre>
+        <div class="notice">
+          <strong>L1 解析解 vs 数值迭代：</strong>
+          2 连杆平面臂有解析解；但真实 6 轴/7 轴机器人大多没有解析解，需要用数值 DLS（<code>dq = Jᵀ(JJᵀ + λ²I)⁻¹ e</code>）迭代求解，阻尼项 <code>λ²I</code> 能防止经过奇异点时步长爆炸。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>实验思考题</h2>
+        <span class="tiny">拖动目标点观察</span>
+      </div>
+      <div class="content">
+        <ol>
+          <li>为什么绝大多数可达点都存在 <strong>Elbow Down</strong> 和 <strong>Elbow Up</strong> 两组解？什么时候这两组解会合并成同一组？</li>
+          <li>把目标拖到 <strong>太远 (0.92, 0.00)</strong>：解析解直接返回 <code>None</code>，为什么数值 DLS 还能停在伸直极限处指向目标？</li>
+          <li>如果目标就在圈外但非常靠近边界，机械臂切换为数值迭代后会发生抖动吗？增大或减小阻尼 <code>λ</code> 有什么作用？</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dive-into-RUA · Chapter 04 补充交互实验 · 第3关 逆运动学。
+  </footer>
+</main>
+<script src="ik.js"></script>
+</body>
+</html>

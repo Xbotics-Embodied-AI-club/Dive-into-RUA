@@ -70,7 +70,7 @@ flowchart TD
 | P01 | [01 · 从 Chatbot 到 Embodied Agent](chapters/part01-agent-fundamentals/01-embodied-agent.md) | 取水 Agent / [三种对照](labs/chapter01_intro/) | 入门 |
 | P01 | [02 · Structured Output 与 Tool Calling](chapters/part01-agent-fundamentals/02-tool-calling.md) | mock 原生 Tool Calling | 入门 |
 | P01 | [03 · 经典 Agent 范式](chapters/part01-agent-fundamentals/03-agent-patterns.md) | 计划 vs 反馈 | 入门 |
-| P02 | [04 · 机器人系统与仿真入门](chapters/part02-robot-fundamentals/04-robot-simulation.md) | 二维 IK | 入门 |
+| P02 | [04 · 机器人系统与仿真入门](chapters/part02-robot-fundamentals/04-robot-simulation.md) | 二维 IK / [正运动学补充实验](labs/chapter04_simulation/) | 入门 |
 | P02 | [05 · Observation 与 Action](chapters/part02-robot-fundamentals/05-observation-action.md) | 局部观察与动作 | 入门 |
 | P02 | [06 · 空间理解与 Grounding](chapters/part02-robot-fundamentals/06-spatial-grounding.md) | 合成 RGB-D 坐标 | 入门 |
 | P02 | [07 · Robot Primitive 与 Skill](chapters/part02-robot-fundamentals/07-primitive-skill.md) | 组合技能 | 入门 |
@@ -177,7 +177,8 @@ Dive-into-RUA/
 │   └── cli.py
 ├── labs/                     # 23个逐章入口
 │   ├── chapter00_basics/     # 第00章完整状态循环与单元测试
-│   └── chapter01_intro/      # 第01章 Chatbot/Workflow/Agent 对照
+│   ├── chapter01_intro/      # 第01章 Chatbot/Workflow/Agent 对照
+│   └── chapter04_simulation/ # 第04章双连杆正运动学实验与单元测试
 ├── projects/                 # 6个阶段项目指南
 ├── extras/                   # 原二维机械臂与 Studio 完整源码
 ├── advanced/                 # 可选 MCP / SFT

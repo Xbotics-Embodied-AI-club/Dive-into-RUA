@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+  <rect width="720" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <!-- Left panel: Dexterous q2=90° -->
+  <rect x="20" y="20" width="330" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="48" fill="#0f766e" font-size="14" font-weight="700" font-family="sans-serif">情况 A：最佳灵巧度 (q₂ = 90°)</text>
+  <text x="38" y="68" fill="#64748b" font-size="12" font-family="sans-serif">椭圆饱满：手爪往哪个方向都能动</text>
+
+  <!-- Arm q1=15°, q2=90° -->
+  <line x1="90" y1="220" x2="186" y2="194" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <line x1="90" y1="220" x2="186" y2="194" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="186" y1="194" x2="163" y2="108" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Velocity ellipse (round-ish) -->
+  <ellipse cx="163" cy="108" rx="44" ry="30" transform="rotate(-30 163 108)" fill="#ccfbf1" fill-opacity="0.65" stroke="#0d9488" stroke-width="2"/>
+  <circle cx="90" cy="220" r="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="186" cy="194" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="163" cy="108" r="4.5" fill="#0d9488"/>
+
+  <!-- Force arrow -->
+  <line x1="163" y1="108" x2="163" y2="62" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="163,56 158,65 168,65" fill="#d97706"/>
+  <text x="172" y="72" fill="#b45309" font-size="11" font-weight="700" font-family="sans-serif">F = 10 N</text>
+
+  <rect x="42" y="250" width="286" height="52" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="56" y="272" fill="#0f766e" font-size="11" font-weight="700" font-family="sans-serif">|det(J)| = 0.1596（最大值）</text>
+  <text x="56" y="290" fill="#115e59" font-size="11" font-family="sans-serif">肩关节力矩 τ₁ = +2.89 N·m（较省力）</text>
+
+  <!-- Right panel: Singularity q2=0° -->
+  <rect x="370" y="20" width="330" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="388" y="48" fill="#be123c" font-size="14" font-weight="700" font-family="sans-serif">情况 B：外边界奇异点 (q₂ = 0°)</text>
+  <text x="388" y="68" fill="#64748b" font-size="12" font-family="sans-serif">椭圆压扁成线：沿手臂方向彻底锁死！</text>
+
+  <!-- Arm straight at q1=20°, q2=0° -->
+  <line x1="420" y1="210" x2="510" y2="177" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+  <line x1="420" y1="210" x2="510" y2="177" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="510" y1="177" x2="592" y2="147" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Flattened ellipse (a thin line perpendicular to arm) -->
+  <ellipse cx="592" cy="147" rx="52" ry="2.5" transform="rotate(-110 592 147)" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <circle cx="420" cy="210" r="6" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="510" cy="177" r="5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="592" cy="147" r="4.5" fill="#e11d48"/>
+
+  <!-- Force arrow -->
+  <line x1="592" y1="147" x2="592" y2="100" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="592,94 587,103 597,103" fill="#d97706"/>
+  <text x="602" y="108" fill="#b45309" font-size="11" font-weight="700" font-family="sans-serif">F = 10 N</text>
+
+  <text x="500" y="128" fill="#be123c" font-size="10" font-weight="600" font-family="sans-serif">椭圆压成一条线</text>
+
+  <rect x="392" y="250" width="286" height="52" rx="8" fill="#fff1f2" stroke="#fecdd3"/>
+  <text x="406" y="272" fill="#be123c" font-size="11" font-weight="700" font-family="sans-serif">|det(J)| = 0.0000（奇异点！）</text>
+  <text x="406" y="290" fill="#9f1239" font-size="11" font-family="sans-serif">力臂最长：τ₁ 飙升到 +7.64 N·m</text>
+</svg>

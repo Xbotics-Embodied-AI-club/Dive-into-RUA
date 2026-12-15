@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360">
+  <rect width="720" height="360" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <!-- Left panel: No limit -->
+  <rect x="20" y="20" width="330" height="320" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="48" fill="#0f766e" font-size="14" font-weight="700" font-family="sans-serif">情况 A：关节无限位 |q₂| ≤ 180°</text>
+  <text x="38" y="68" fill="#64748b" font-size="12" font-family="sans-serif">小臂可完全折回，可达半径 [0.04, 0.80] m</text>
+
+  <!-- Center (175, 195), 1m = 115px -->
+  <circle cx="175" cy="195" r="92" fill="#ccfbf1" fill-opacity="0.48" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="175" cy="195" r="5" fill="#ffe4e6" stroke="#e11d48" stroke-width="2"/>
+  <line x1="60" y1="195" x2="315" y2="195" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <line x1="175" y1="86" x2="175" y2="305" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+
+  <!-- Ghosted straight arm (q1=40°, q2=0°) reaching outer circle -->
+  <line x1="175" y1="195" x2="245.5" y2="135.8" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round"/>
+  <circle cx="245.5" cy="135.8" r="4" fill="#0d9488"/>
+  <text x="252" y="132" fill="#0f766e" font-size="10" font-weight="600" font-family="sans-serif">伸直 q₂=0°</text>
+  <text x="252" y="145" fill="#0f766e" font-size="10" font-family="sans-serif">r_max=0.80m</text>
+
+  <!-- Folded arm (q1=-25°, q2=180°) reaching inner circle -->
+  <line x1="175" y1="195" x2="218.8" y2="215.4" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="175" y1="195" x2="218.8" y2="215.4" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <line x1="218.8" y1="215.4" x2="179.2" y2="196.9" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="175" cy="195" r="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="218.8" cy="215.4" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="179.2" cy="196.9" r="4" fill="#e11d48"/>
+
+  <!-- Part B & C markers -->
+  <text x="40" y="256" fill="#be123c" font-size="11" font-weight="600" font-family="sans-serif">折回极限 q₂=180°</text>
+  <text x="40" y="271" fill="#64748b" font-size="10" font-family="sans-serif">内圈仅 0.04m（零件 B 在圈内）</text>
+
+  <circle cx="273" cy="195" r="4" fill="#e11d48"/>
+  <text x="252" y="216" fill="#be123c" font-size="10" font-weight="600" font-family="sans-serif">零件 C (0.85m)</text>
+  <text x="260" y="229" fill="#e11d48" font-size="10" font-family="sans-serif">超出外圈</text>
+
+  <!-- Right panel: With |q2| <= 90 deg -->
+  <rect x="370" y="20" width="330" height="320" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="388" y="48" fill="#b45309" font-size="14" font-weight="700" font-family="sans-serif">情况 B：启用限位 |q₂| ≤ 90°</text>
+  <text x="388" y="68" fill="#64748b" font-size="12" font-family="sans-serif">肘部最弯只能成直角，内圈扩大到 0.566 m</text>
+
+  <!-- Center (535, 195), outer r=92px, inner r=65.1px -->
+  <circle cx="535" cy="195" r="92" fill="#ccfbf1" fill-opacity="0.48" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="535" cy="195" r="65.1" fill="#ffe4e6" fill-opacity="0.82" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="420" y1="195" x2="660" y2="195" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <line x1="535" y1="86" x2="535" y2="305" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+
+  <!-- Arm bent at max limit q2=90° (q1=15°, elbow=(581.7,182.5), tip=(570.4,140.3)) -->
+  <!-- Hypotenuse dashed line from base to tip -->
+  <line x1="535" y1="195" x2="570.4" y2="140.3" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="3 3"/>
+
+  <!-- Links -->
+  <line x1="535" y1="195" x2="581.7" y2="182.5" stroke="#cbd5e1" stroke-width="8" stroke-linecap="round"/>
+  <line x1="535" y1="195" x2="581.7" y2="182.5" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+  <line x1="581.7" y1="182.5" x2="570.4" y2="140.3" stroke="#dbeafe" stroke-width="7" stroke-linecap="round"/>
+  <line x1="581.7" y1="182.5" x2="570.4" y2="140.3" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Right-angle marker at elbow -->
+  <path d="M 573 184.8 L 570.7 176.2 L 579.3 173.9" fill="none" stroke="#d97706" stroke-width="1.6"/>
+
+  <circle cx="535" cy="195" r="5" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <circle cx="581.7" cy="182.5" r="4.5" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
+  <circle cx="570.4" cy="140.3" r="4.5" fill="#0d9488"/>
+
+  <!-- Labels -->
+  <text x="588" y="182" fill="#b45309" font-size="11" font-weight="700" font-family="sans-serif">限位 q₂=90°</text>
+  <text x="588" y="196" fill="#92400e" font-size="10" font-family="sans-serif">再也弯不进去了</text>
+
+  <text x="412" y="138" fill="#be123c" font-size="11" font-weight="700" font-family="sans-serif">直角三角形斜边</text>
+  <text x="412" y="153" fill="#e11d48" font-size="11" font-family="monospace">√(l₁²+l₂²) ≈ 0.566m</text>
+
+  <text x="488" y="232" fill="#be123c" font-size="11" font-weight="700" font-family="sans-serif">近处盲区扩大</text>
+</svg>

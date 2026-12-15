@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+  <rect width="720" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+  <defs>
+    <pattern id="grid1" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#e2e8f0" stroke-width="1"/>
+    </pattern>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="m-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Left coordinate stage -->
+  <rect x="20" y="20" width="380" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="20" y="20" width="380" height="300" rx="10" fill="url(#grid1)"/>
+
+  <!-- World axes -->
+  <line x1="76" y1="268" x2="350" y2="268" stroke="#475569" stroke-width="2" marker-end="url(#m-slate)"/>
+  <line x1="76" y1="268" x2="76" y2="54" stroke="#475569" stroke-width="2" marker-end="url(#m-slate)"/>
+  <text x="356" y="272" fill="#334155" font-size="13" font-weight="600" font-family="sans-serif">X</text>
+  <text x="70" y="44" fill="#334155" font-size="13" font-weight="600" font-family="sans-serif">Y</text>
+  <circle cx="76" cy="268" r="4" fill="#334155"/>
+  <text x="48" y="288" fill="#64748b" font-size="12" font-family="sans-serif">(0, 0)</text>
+
+  <!-- Dashed projections -->
+  <line x1="210" y1="150" x2="210" y2="268" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <line x1="76" y1="150" x2="210" y2="150" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <text x="205" y="288" fill="#2563eb" font-size="13" font-weight="700" font-family="sans-serif">x</text>
+  <text x="54" y="155" fill="#2563eb" font-size="13" font-weight="700" font-family="sans-serif">y</text>
+
+  <!-- Gripper rotated -35 deg at (210, 150) -->
+  <g transform="translate(210, 150) rotate(-35)">
+    <rect x="-24" y="-14" width="48" height="28" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <path d="M 24 -9 L 40 -9 L 40 -3 L 28 -3 M 24 9 L 40 9 L 40 3 L 28 3" fill="none" stroke="#334155" stroke-width="2.2"/>
+    <line x1="0" y1="0" x2="72" y2="0" stroke="#0d9488" stroke-width="2.2" marker-end="url(#m-teal)"/>
+    <line x1="0" y1="0" x2="0" y2="-60" stroke="#2563eb" stroke-width="2.2" marker-end="url(#m-blue)"/>
+    <text x="77" y="4" fill="#0d9488" font-size="12" font-weight="700" font-family="sans-serif">x_local</text>
+    <text x="-18" y="-66" fill="#2563eb" font-size="12" font-weight="700" font-family="sans-serif">y_local</text>
+  </g>
+
+  <!-- Reference horizontal & phi arc -->
+  <line x1="210" y1="150" x2="292" y2="150" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1.5"/>
+  <path d="M 256 150 A 46 46 0 0 0 248 124" fill="none" stroke="#d97706" stroke-width="2.5"/>
+  <text x="262" y="140" fill="#d97706" font-size="14" font-weight="700" font-family="sans-serif">φ</text>
+  <circle cx="210" cy="150" r="5" fill="#0d9488"/>
+
+  <!-- Right explanation card (generous padding, zero overlap) -->
+  <rect x="420" y="20" width="280" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="442" y="54" fill="#0f172a" font-size="15" font-weight="700" font-family="sans-serif">平面刚体位姿 Pose = (x, y, φ)</text>
+  <line x1="442" y1="68" x2="678" y2="68" stroke="#e2e8f0"/>
+
+  <circle cx="450" cy="98" r="5" fill="#2563eb"/>
+  <text x="464" y="103" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">1. 位置 (x, y)</text>
+  <text x="464" y="125" fill="#475569" font-size="12" font-family="sans-serif">手爪中心在桌面上的坐标</text>
+
+  <circle cx="450" cy="166" r="5" fill="#d97706"/>
+  <text x="464" y="171" fill="#0f172a" font-size="13" font-weight="700" font-family="sans-serif">2. 朝向 φ</text>
+  <text x="464" y="193" fill="#475569" font-size="12" font-family="sans-serif">局部 x 轴相对世界 X 轴转角</text>
+  <text x="464" y="213" fill="#64748b" font-size="11" font-family="sans-serif">（逆时针为正，单位：弧度）</text>
+
+  <rect x="442" y="242" width="236" height="54" rx="8" fill="#f0fdfa" stroke="#99f6e4"/>
+  <text x="456" y="264" fill="#0f766e" font-size="12" font-weight="600" font-family="sans-serif">为什么需要 3 个数？</text>
+  <text x="456" y="283" fill="#115e59" font-size="11" font-family="sans-serif">抓零件既要到对位置，也要朝对方向</text>
+</svg>
