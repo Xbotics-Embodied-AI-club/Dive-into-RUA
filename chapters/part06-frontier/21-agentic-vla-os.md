@@ -58,7 +58,7 @@ python -m labs.run 21
 
 1. 预测的子目标图像能否作为完成证据？不能，需要实际观测。2. 内部记忆是否替代任务状态？不能，状态所有权应明确。3. VLA 返回一段动作是否等于结束？不等于，终止由成功检测/超时/安全边界确定。4. 设计机器人 OS 的 Session 对象，至少记录 task_id、target、policy_version、skill registry、budget、trace 与 termination；并定义状态恢复前重新感知。5. 比较外部检索与视觉历史：前者可按需选信息，后者保留更多视觉细节；两者均需评估遗漏、噪声与时效。
 
-**验收：** 提交一张分层系统图和一页研究对比，明确本课程已实现与拟扩展模块。模型能力和 Harness 是互补的，不需要为了“全端到端”而删除安全和验收。
+**验收：** 提交一张分层系统图和一页研究对比，明确本课程已实现与拟扩展模块。模型能力和 Harness 是互补的，不需要为了“全端到端”而删除安全和验收。本地推理与部署清单见 [Fast-RUA deployment](../../hands-on-rua/03-Fast-RUA/deployment.md)；分布式训练基础设施见 [PEAR](../../hands-on-rua/04-PEAR/distributed-rl.md)。
 
 ---
 

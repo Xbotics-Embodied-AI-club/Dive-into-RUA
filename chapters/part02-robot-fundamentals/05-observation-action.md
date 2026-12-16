@@ -65,6 +65,8 @@ python -m robot_agent.rua --seed 4 --target blue --slip
 
 **验收：** 能解释 observation、state、action、result 四者；能通过 trace 找出错误动作；能说明局部观测和特权状态的区别。
 
+开源延伸：夹爪反馈与视觉观测在 [JustRUA](../../hands-on-rua/02-JustRUA/README.md) 消融中同样关键；专区总览 [hands-on-rua](../../hands-on-rua/README.md)。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](04-robot-simulation.md) · [下一章](06-spatial-grounding.md)

@@ -108,6 +108,7 @@ python -m labs.run 16
 <p>阅读 <a href="https://arxiv.org/abs/2607.04434">RoboDojo</a>、<a href="https://github.com/google-research/x-as-policies">X-Harness</a>、<a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO</a> 等公开项目，记录任务划分、观测/动作接口、模型版本、演示是否提供、是否允许反复调试、预算和成功条件。不同研究环境或允许的工具有差异，不能只拿总分横向比较。真实环境还需要人工监督和独立安全流程。</p>
 <p>练习：1. 20个任务中16成功，成功率80%；若其中8个故障任务成功6个，恢复率75%。2. 为什么同时报告决策次数与 primitive？宏把多个动作合并，只有前者会夸大效率。3. 将 max_steps 降低到2，家庭任务是否完成？不会，应报告 budget_exhausted。4. 设计一个未见布局评测协议，锁定种子，不按测试失败调整专用技能。5. 对测试结果报告置信区间或多种 seed 的波动；本版只报告固定协议的描述性统计。</p>
 <p><strong>验收：</strong> 保存一份 JSON 评测报告、比较正常与故障条件、提供一条失败 trace 和归因。不要将教学实验标作真实模型 benchmark。</p>
+<p>开源延伸：控制变量消融范本 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/02-JustRUA/ablation.md">JustRUA</a>、<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/X-Harness.md">X-Harness</a>；LIBERO / RoboDojo 训练评测栈见 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/04-PEAR/README.md">PEAR</a>。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="15-agent-frameworks.html">上一章</a> · <a href="17-sft.html">下一章</a></p>
 </article></body></html>

@@ -65,6 +65,8 @@ flowchart LR
 
 **验收：** 保存一份 JSON 评测报告、比较正常与故障条件、提供一条失败 trace 和归因。不要将教学实验标作真实模型 benchmark。
 
+开源延伸：控制变量消融范本 [JustRUA](../../hands-on-rua/02-JustRUA/ablation.md)、[X-Harness](../../hands-on-rua/05-Extended-Projects/X-Harness.md)；LIBERO / RoboDojo 训练评测栈见 [PEAR](../../hands-on-rua/04-PEAR/README.md)。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](../part04-robot-use-agent/15-agent-frameworks.md) · [下一章](17-sft.md)

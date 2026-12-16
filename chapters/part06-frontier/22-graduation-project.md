@@ -87,6 +87,10 @@ python -m labs.run 22
 
 运行 `python -m robot_agent.rua --seed 4 --target blue --slip` 和 `python -m robot_agent.benchmark`；选择一个自定义 seed，保存 JSON trace，比较 primitive 与宏策略，并修改一个不涉及安全的恢复规则。提供失败案例、统一协议、结果说明和回滚记录。
 
+## 毕业任务 C（选修）：Hands-on RUA
+
+从 [hands-on-rua](../../hands-on-rua/README.md) 任选一条：OpenRUA 最小仿真闭环、JustRUA 消融阅读报告、Fast-RUA 数据卡 + 权重部署笔记，或 PEAR 训练配置对照表。须写明未复现项与算力边界，不得把官方 demo 数字写成本仓库成绩。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](21-agentic-vla-os.md)

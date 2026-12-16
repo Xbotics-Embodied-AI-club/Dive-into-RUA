@@ -17,6 +17,30 @@ python -m advanced.train_sft
 <p>参考 <a href="https://huggingface.co/docs/trl/grpo_trainer">TRL GRPO</a> 的 environment_factory（每条 rollout 独立环境）或 rollout_func（自有 Runtime）。重置世界，模型输出技能调用，Gateway 执行，Observation 回模型，直到预算/结束；reward_funcs 从独立环境验收计算奖励，工具返回 token 不参与策略损失，组内样本共享任务条件。完成 GPU 试验后单独报告 baseline/SFT/GRPO、评估随机种子、显存、生成批次、失败和 KL。完整多轮 LLM GRPO 训练脚本未交付，CPU 实验不可冒充。</p>
 <p>PPO 常用价值估计与比例裁剪；GRPO 用组内相对奖励省去独立 critic，但多 rollout 可能更昂贵。RLAIF/奖励模型需检查偏差；安全限制是独立硬约束。24GB 单卡可尝试小 LLM LoRA，具体显存必须实测；VLA 多环境后训练通常需要更多资源。</p>
 <p>阅读 Embodied Planner-R1、SimpleVLA-RL、RLinf、HIL-SERL。练习：增加课程难度和失败情景；把每次 observe 加奖励会鼓励刷分，应该使用去重子目标或真实进度。</p>
+<h2>开源项目路线 · Fast-RUA 与 PEAR</h2>
+<p>CPU 表格 RL 之后，进阶对照两条公开系统（二者都是 <strong>RUA 开源项目 / 训练基础设施</strong>，不要只当“又一个模型”）：</p>
+<table>
+<thead>
+<tr>
+  <th>项目</th>
+  <th>专区</th>
+  <th>教学重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA/README.md">Fast-RUA</a></td>
+  <td>SFT + 仿真 RL + 本地部署</td>
+  <td>完整后训练流程；RL 代码可对接 PEAR</td>
+</tr>
+<tr>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/04-PEAR/README.md">PEAR</a></td>
+  <td>第18章研究级选修</td>
+  <td>GRPO、异步 Rollout、分布式仿真强化学习</td>
+</tr>
+</tbody>
+</table>
+<p>PEAR 不宜只放在第20章当论文链接；它是后训练引擎。扩展评测与数据回流见第16、19章；推理加速见第21章。专区总览：<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/README.md">hands-on-rua</a>。</p>
 <h2>18.1 为什么需要 RL？</h2>
 <p>规则专家可以在已知场景中写出正确顺序，但场景和技能数量增大后，规则覆盖成本越来越高。SFT/行为克隆利用专家示例学习动作；RL 利用执行后反馈改善决策。二者并不相互排斥，通常先建立基础能力，再通过试错优化。此课从技能级决策开始，不要求机械臂低层控制知识。</p>
 <p>MDP 的五个核心元素：状态 s、行动 a、状态转移 P、奖励 r、折扣 γ。策略 π(a|s) 表示在给定状态下选择各行动的概率。一次 Episode 是从重置到任务终止的完整经历，Rollout 是实际采样的轨迹；Return 是累计（可折扣）奖励。机器人经常看不到全部环境，因此观测 o 只是状态的一部分，必要时需使用记忆。课程策略使用可观测状态编码，不把 <code>snapshot</code> 中的真实隐藏位置用于决策。</p>

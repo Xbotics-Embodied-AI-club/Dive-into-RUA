@@ -58,6 +58,10 @@ LoRA 在冻结大部分预训练参数的情况下，将可训练低秩矩阵加
 
 **验收：** 运行 BC、导出训练样本、解释交叉熵及动作概率变化、描述真实 SFT 所需新增数据和验证。
 
+## 17.7 开源项目路线 · Fast-RUA（SFT 段）
+
+CPU 行为克隆之后，进阶可读 [Fast-RUA](../../hands-on-rua/03-Fast-RUA/README.md)：公开教师轨迹、数据组织与 SFT 检查点。官方推荐推理约 RTX 4090/5090，完整后训练常需多节点；基础课以数据卡与已有权重部署为主，不要求复现全量训练。专区总览：[hands-on-rua](../../hands-on-rua/README.md)。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](16-evaluation.md) · [下一章](18-agentic-rl.md)

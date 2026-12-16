@@ -69,6 +69,8 @@ print(w.act('finish',{}))                 # 未满足物理状态，拒绝
 <h2>12.6 评测协议与下一步</h2>
 <p>在同一环境上固定目标分布、布局、允许工具、观测权限、步数预算和 verifier，报告成功率、无效动作、模型调用数、耗时与安全拒绝。保留独立测试种子，禁止根据测试结果反复修改专用技能。比较 primitive-only、skill-only、hybrid 时须披露每个工具包含的算法和特权信息。</p>
 <p>建议真实仿真阅读顺序：<a href="https://github.com/benchflow-ai/robouse">RoboUse</a>（评测与工具接口）→ <a href="https://github.com/terminalworld/OpenRUA">OpenRUA</a>（机器人使用接口）→ <a href="https://github.com/google-research/x-as-policies">X-Harness</a>（设计消融）→ <a href="https://github.com/robodojo-benchmark/RoboDojo">RoboDojo</a>（统一评测）。外部依赖和具体运行环境按官方 README 安装，本仓库未复现这些系统。</p>
+<h2>12.6.1 开源项目路线 · OpenRUA</h2>
+<p>本章网格实验负责“局部观测 + 低粒度动作 + 独立 finish”。若要第一次体验真实 Coding Agent ↔ ROS 2 / 仿真闭环，进入选修专区 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/01-OpenRUA/README.md">OpenRUA</a>（辅读第02、04章）。统一多后端 Runtime 可对照 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/uni-robot-agent.md">uni-robot-agent</a>。专区总览：<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/README.md">hands-on-rua</a>。</p>
 <h2>12.7 习题与答案</h2>
 <ol>
 <li>为什么局部观测而非全局物体表？任务需要主动探索；全局真值会泄露答案。</li>

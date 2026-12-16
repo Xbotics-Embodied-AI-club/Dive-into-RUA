@@ -8,7 +8,7 @@
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB) ![Core](https://img.shields.io/badge/Core-CPU%20%2F%20No%20API-0d9488) ![Course](https://img.shields.io/badge/Lessons-23-64748b)
 
-[English](README_EN.md) · [课程首页](docs/index.html) · [快速体验](#二快速体验) · [课程目录](#四完整课程目录) · [研究导航](references/README.md) · [贡献指南](CONTRIBUTING.md)
+[English](README_EN.md) · [课程首页](docs/index.html) · [快速体验](#二快速体验) · [课程目录](#四完整课程目录) · [Hands-on RUA](hands-on-rua/README.md) · [研究导航](references/README.md) · [贡献指南](CONTRIBUTING.md)
 
 </div>
 
@@ -74,17 +74,17 @@ flowchart TD
 | P02 | [05 · Observation 与 Action](chapters/part02-robot-fundamentals/05-observation-action.md) | 局部观察与动作 | 入门 |
 | P02 | [06 · 空间理解与 Grounding](chapters/part02-robot-fundamentals/06-spatial-grounding.md) | 合成 RGB-D 坐标 | 入门 |
 | P02 | [07 · Robot Primitive 与 Skill](chapters/part02-robot-fundamentals/07-primitive-skill.md) | 组合技能 | 入门 |
-| P03 | [08 · Harness 与 Runtime](chapters/part03-harness-engineering/08-harness.md) | 合同、证据及安全门 | 实践 |
+| P03 | [08 · Harness 与 Runtime](chapters/part03-harness-engineering/08-harness.md) | 合同、证据及安全门 / [JustRUA](hands-on-rua/02-JustRUA/) | 实践 |
 | P03 | [09 · Memory 与 RAG](chapters/part03-harness-engineering/09-memory-rag.md) | SQLite 记忆 | 实践 |
 | P03 | [10 · Context Engineering](chapters/part03-harness-engineering/10-context-engineering.md) | 字符预算 GSSC | 实践 |
 | P03 | [11 · MCP、Skills 与 A2A](chapters/part03-harness-engineering/11-mcp-skills-a2a.md) | 本地协议 mock | 实践 |
-| P04 | [12 · Direct Robot Use](chapters/part04-robot-use-agent/12-direct-robot-use.md) | 随机布局 RUA | 实践 |
+| P04 | [12 · Direct Robot Use](chapters/part04-robot-use-agent/12-direct-robot-use.md) | 随机布局 RUA / [OpenRUA](hands-on-rua/01-OpenRUA/) | 实践 |
 | P04 | [13 · Code as Policy](chapters/part04-robot-use-agent/13-code-as-policy.md) | 有限 JSON DSL | 实践 |
 | P04 | [14 · Hybrid Agent & VLA](chapters/part04-robot-use-agent/14-hybrid-vla.md) | 混合宏路由 | 实践 |
 | P04 | [15 · 低代码与 Agent 框架](chapters/part04-robot-use-agent/15-agent-frameworks.md) | 工作流与角色消息 | 实践 |
 | P05 | [16 · Evaluation 与 Benchmark](chapters/part05-learning/16-evaluation.md) | 匹配 benchmark | 实践 |
-| P05 | [17 · SFT 与模仿学习](chapters/part05-learning/17-sft.md) | CPU 行为克隆 | 进阶 |
-| P05 | [18 · Embodied Agentic RL](chapters/part05-learning/18-agentic-rl.md) | CPU 强化学习 | 进阶 |
+| P05 | [17 · SFT 与模仿学习](chapters/part05-learning/17-sft.md) | CPU 行为克隆 / [Fast-RUA](hands-on-rua/03-Fast-RUA/) | 进阶 |
+| P05 | [18 · Embodied Agentic RL](chapters/part05-learning/18-agentic-rl.md) | CPU 强化学习 / [PEAR](hands-on-rua/04-PEAR/) | 进阶 |
 | P05 | [19 · 数据回流与 RSI](chapters/part05-learning/19-self-improvement.md) | 策略回归对比 | 进阶 |
 | P06 | [20 · Robot-Use Agent 前沿研究](chapters/part06-frontier/20-frontier-research.md) | 论文映射与交接 | 进阶 |
 | P06 | [21 · Agentic VLA 与 Robot Agent OS](chapters/part06-frontier/21-agentic-vla-os.md) | 证据交接 | 进阶 |
@@ -130,7 +130,21 @@ flowchart TD
 | Studio | 可视化工作流、节点、执行日志、二维仿真 |
 | Learning Lab | 专家数据、BC、组内标准化策略梯度、回归测试 |
 
-## 七、Agentic RL 与持续改进
+## 七、Hands-on RUA 开源项目实战
+
+23 章仍是系统化主教材；另辟 [hands-on-rua/](hands-on-rua/README.md) 专区，把公开 **RUA 开源项目 / 系统**（不要一律称为“模型”）串成第二条路线：使用 → 构建 Harness → 训练 → 扩展。轻量仿真负责门槛，开源项目负责深度；**本仓库未 vendoring 其源码，也未完成完整环境复现**。
+
+| 阶段 | 项目 | 建议时机 | 主归属 |
+|---|---|---|---|
+| 01 Run a RUA | [OpenRUA](hands-on-rua/01-OpenRUA/) | 第00–07章后 | 第12章 · 辅 02、04 |
+| 02 Build a RUA | [JustRUA](hands-on-rua/02-JustRUA/) | 第08–16章后 | 第08章 · 辅 05、06、10、13、16 |
+| 03 Train a RUA | [Fast-RUA](hands-on-rua/03-Fast-RUA/) | 第17–18章后 | 第17–18章 · 辅 06、13、21、22 |
+| 04 Scale a RUA | [PEAR](hands-on-rua/04-PEAR/) | 研究级选修 | 第18章 · 辅 16、19、21 |
+| 05 Extended | [ORA](hands-on-rua/05-Extended-Projects/ORA.md) · [uni-robot-agent](hands-on-rua/05-Extended-Projects/uni-robot-agent.md) · [X-Harness](hands-on-rua/05-Extended-Projects/X-Harness.md) | 按兴趣 | 第08、12、13、16、20章 |
+
+推理常需高端 GPU，完整后训练常需多节点；基础课先做架构阅读、数据抽样与已有权重部署，不要求初学者完整复现训练。
+
+## 八、Agentic RL 与持续改进
 
 固定 CPU 教学协议（100次评估，400组训练，每组4条轨迹）：随机策略 0% → 行为克隆 63% → 强化学习 92%。算法是表格 softmax 策略 + 组内标准化 REINFORCE，**不是完整 LLM GRPO，也不是 VLA 或真机训练**。测试任务类型与训练部分重叠，不代表开放任务泛化。详见 [第18章](chapters/part05-learning/18-agentic-rl.md) 和 [真实训练记录](examples/training.json)。
 
@@ -144,21 +158,21 @@ flowchart LR
  V -->|reject| I
 ```
 
-## 八、前沿技术与开源生态
+## 九、前沿技术与开源生态
 
-[完整研究索引](references/README.md) · [第20章前沿研究](chapters/part06-frontier/20-frontier-research.md) · [第21章 Agentic VLA / OS](chapters/part06-frontier/21-agentic-vla-os.md)
+[完整研究索引](references/README.md) · [Hands-on 专区](hands-on-rua/README.md) · [第20章前沿研究](chapters/part06-frontier/20-frontier-research.md) · [第21章 Agentic VLA / OS](chapters/part06-frontier/21-agentic-vla-os.md)
 
 | 技术 | 代表项目 | 学习问题 |
 |---|---|---|
-| Robot Use | [OpenRUA](https://arxiv.org/abs/2610.02459)、[uni-robot-agent](https://arxiv.org/abs/2611.01560) | 通用模型如何使用机器人接口 |
-| Harness | [X-Harness](https://github.com/google-research/x-as-policies)、[Harness VLA](https://arxiv.org/abs/2607.08448) | 工具粒度、决策时机、局部技能、验证 |
+| Robot Use | [OpenRUA](https://arxiv.org/abs/2610.02459)、[uni-robot-agent](https://arxiv.org/abs/2611.01560)、[ORA](https://github.com/fast-rua/ORA) | 通用模型如何使用机器人接口 |
+| Harness | [JustRUA](https://arxiv.org/abs/2611.16009)、[X-Harness](https://github.com/google-research/x-as-policies)、[Harness VLA](https://arxiv.org/abs/2607.08448) | 工具粒度、上下文、几何、控制变量 |
+| Learning | [Fast-RUA](https://arxiv.org/abs/2612.06021)、[PEAR](https://arxiv.org/abs/2611.18562)、[Embodied Planner-R1](https://github.com/OpenMOSS/Embodied-Planner-R1)、[SimpleVLA-RL](https://arxiv.org/abs/2509.09674) | SFT、仿真 RL、后训练基础设施 |
 | Memory | [ReMEmbR](https://github.com/NVIDIA-AI-IOT/remembr)、[LongContextVLA](https://arxiv.org/abs/2612.03534) | 时空检索、视觉历史 |
-| Learning | [Embodied Planner-R1](https://github.com/OpenMOSS/Embodied-Planner-R1)、[SimpleVLA-RL](https://arxiv.org/abs/2509.09674) | 高层规划 RL 与低层策略 RL |
 | Evaluation | [RoboDojo](https://arxiv.org/abs/2607.04434)、[LIBERO](https://github.com/Lifelong-Robot-Learning/LIBERO) | 公平协议、观测和独立 verifier |
 
-近期核心条目在2026-12-15核对公开资料；论文与第三方框架未整体复现，不将论文结果算作本仓库成绩。
+近期核心条目在2026-12-16核对公开资料；论文与第三方框架未整体复现，不将论文结果算作本仓库成绩。
 
-## 九、仓库结构
+## 十、仓库结构
 
 ```text
 Dive-into-RUA/
@@ -179,6 +193,12 @@ Dive-into-RUA/
 │   ├── chapter00_basics/     # 第00章完整状态循环与单元测试
 │   └── chapter01_intro/      # 第01章 Chatbot/Workflow/Agent 对照
 ├── projects/                 # 6个阶段项目指南
+├── hands-on-rua/             # 开源项目实战专区（选修加深）
+│   ├── 01-OpenRUA/
+│   ├── 02-JustRUA/
+│   ├── 03-Fast-RUA/
+│   ├── 04-PEAR/
+│   └── 05-Extended-Projects/
 ├── extras/                   # 原二维机械臂与 Studio 完整源码
 ├── advanced/                 # 可选 MCP / SFT
 ├── examples/                 # 实测 JSON、SFT、测试日志
@@ -190,7 +210,7 @@ Dive-into-RUA/
 └── .github/workflows/ci.yml
 ```
 
-## 十、安装与运行
+## 十一、安装与运行
 
 Python 3.10+，从仓库根目录运行。无需安装依赖。Windows 若 `python` 不可用，改为 `py -3`。
 
@@ -208,18 +228,18 @@ python -m unittest discover -s tests -v
 
 Git clone 命令仅在仓库上传后可用；ZIP 用户直接解压即可。模型接口选修需设置 `LLM_BASE_URL`、`LLM_MODEL`、`LLM_API_KEY`（见 `.env.example`），API 实际连接未测试。`advanced/` 的 MCP/LoRA 示例需要额外依赖；不要在基础阶段统一安装。重建网页教材可选 `pip install mistune`，再 `python scripts/build_portal.py`。已提交生成的静态页面，阅读不需要 mistune。
 
-## 十一、学习计划
+## 十二、学习计划
 
-快速路线 7–10天（Part 01–02）；工程路线 4–6周（Part 01–04）；完整路线 8–12周（全部模块）。学习时间仅为建议。
+快速路线 7–10天（Part 01–02）；工程路线 4–6周（Part 01–04）；完整路线 8–12周（全部模块）。学习时间仅为建议。开源项目路线可并行穿插，见 [hands-on-rua](hands-on-rua/README.md)。
 
 - [ ] 第1周：Agent 基础、工具调用、ReAct
 - [ ] 第2周：机器人观测、几何接地、技能
-- [ ] 第3–4周：Harness、Memory、Context、MCP
-- [ ] 第5–6周：Direct Robot Use、有限程序、混合宏与 Studio
-- [ ] 第7–8周：Benchmark、SFT、RL 与回归
+- [ ] 第3–4周：Harness、Memory、Context、MCP；开始阅读 JustRUA / X-Harness
+- [ ] 第5–6周：Direct Robot Use、有限程序、混合宏与 Studio；选修 OpenRUA 仿真闭环
+- [ ] 第7–8周：Benchmark、SFT、RL 与回归；选修 Fast-RUA 数据/权重，研究向看 PEAR
 - [ ] 第9–12周：论文阅读和毕业项目
 
-## 十二、实验评测与质量验证
+## 十三、实验评测与质量验证
 
 | 匹配网格协议 | 成功 | 平均基础动作 | 平均高层决策 |
 |---|---:|---:|---:|
@@ -230,15 +250,16 @@ Git clone 命令仅在仓库上传后可用；ZIP 用户直接解压即可。模
 
 20个布局种子100–119 × 2目标 × 2故障条件 × 2策略，共160次；双方均是规则策略。宏降低高层决策数，不降低底层动作数。独立验收只证明该教学任务，非真实机器人或大模型性能。详见 [评测 JSON](examples/matched_benchmark.json)。核心22项测试与23个逐章实验已在本地运行通过；CI 已配置，远端未运行。
 
-## 十三、Roadmap
+## 十四、Roadmap
 
 | 状态 | 能力 |
 |---|---|
 | 已实现 | 23章教材、轻量仿真、合同、记忆、GSSC、离散 RUA、有限 DSL、混合宏、CPU 学习 |
+| 已实现 | Hands-on RUA 专区文档（OpenRUA / JustRUA / Fast-RUA / PEAR / 扩展项目路径） |
 | 已实现、仅离线 mock 验证 | 原生模型 Tool Calling 协议 |
-| 选修未实测 | 外部 LLM API、MCP SDK、PyBullet、GPU LoRA |
-| 后续 | 真实 RGB-D/VLM 接地、成熟物理环境、真实 VLA、完整多轮 GRPO、真机安全适配 |
+| 选修未实测 | 外部 LLM API、MCP SDK、PyBullet、GPU LoRA、上述开源项目的完整安装复现 |
+| 后续 | 真实 RGB-D/VLM 接地、成熟物理环境、真实 VLA、完整多轮 GRPO、真机安全适配、Hands-on 最小可运行镜像 |
 
-## 十四、社区与贡献
+## 十五、社区与贡献
 
 由 Xbotics 学习项目维护，欢迎补充教材、实验、论文解读、翻译与测试。请阅读 [贡献指南](CONTRIBUTING.md)。

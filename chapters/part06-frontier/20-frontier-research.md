@@ -45,16 +45,20 @@
 
 Robot-Use Agent（RUA）强调通用 LLM/VLM 在受控接口下实际使用机器人能力，与 Coding Agent 操作文件、Computer-Use Agent 操作界面形成类比。Embodied Agent 是更宽的范畴；有些 RUA 以低层末端动作或代码程序为接口，有些使用高层 Skill 或冻结 VLA。不同研究对术语边界并不完全一致。
 
-| 项目 | 学习问题 | 入口 |
-|---|---|---|
-| X-Harness（2026-11-25 预印本） | 工具粒度、感知上下文、在线/离线/触发式编排、代码修订与回归验证 | [论文](https://arxiv.org/abs/2611.34778) · [源码](https://github.com/google-research/x-as-policies) |
-| OpenRUA（2026-10） | 让 coding agent 通过 ROS 2 与机器人交互，而非仅选择预制任务技能 | [论文](https://arxiv.org/abs/2610.02459) · [源码](https://github.com/terminalworld/OpenRUA) |
-| uni-robot-agent | 统一不同仿真后端与模型运行时，Direct/Hybrid 对比 | [源码](https://github.com/Open-RUA/uni-robot-agent) |
-| RoboDojo（2026-07） | 统一仿真/真机评测，关注泛化、记忆、精度、长程与开放词汇 | [论文](https://arxiv.org/abs/2607.04434) · [源码](https://github.com/robodojo-benchmark/RoboDojo) |
-| RegenHarness（2026-09） | 证据门控的递归自我改进 | [论文](https://arxiv.org/abs/2609.27612) |
-| Embodied-Harness（2026-11） | Actor/Reflector 改进执行 Harness，不更新模型权重 | [论文](https://arxiv.org/abs/2611.27689) |
+| 项目 | 学习问题 | 入口 | Hands-on |
+|---|---|---|---|
+| OpenRUA（2026-10） | Coding Agent + ROS 2 workspace-as-harness | [论文](https://arxiv.org/abs/2610.02459) · [源码](https://github.com/terminalworld/OpenRUA) | [01-OpenRUA](../../hands-on-rua/01-OpenRUA/) · 主归第12章 |
+| JustRUA（2026-11） | 固定模型下 Harness 消融（公开报告 29.7→50.3） | [论文](https://arxiv.org/abs/2611.16009) · [源码](https://github.com/ZefanW/JustRUA) | [02-JustRUA](../../hands-on-rua/02-JustRUA/) · 主归第08章 |
+| Fast-RUA（2026-12） | 教师轨迹、SFT、仿真 RL、本地部署 | [论文](https://arxiv.org/abs/2612.06021) · [源码](https://github.com/roboterax/Fast-RUA) | [03-Fast-RUA](../../hands-on-rua/03-Fast-RUA/) · 主归第17–18章 |
+| PEAR（2026-11） | 仿真 RL 后训练引擎（GRPO / 异步 Rollout） | [论文](https://arxiv.org/abs/2611.18562) · [源码](https://github.com/mit-han-lab/pear) | [04-PEAR](../../hands-on-rua/04-PEAR/) · 主归第18章 |
+| ORA | 开源模型 Harness、code mode | [源码](https://github.com/fast-rua/ORA) | [扩展](../../hands-on-rua/05-Extended-Projects/ORA.md) |
+| uni-robot-agent | 统一仿真后端与模型运行时 | [源码](https://github.com/Open-RUA/uni-robot-agent) · [论文](https://arxiv.org/abs/2611.01560) | [扩展](../../hands-on-rua/05-Extended-Projects/uni-robot-agent.md) |
+| X-Harness（2026-11） | 工具粒度、编排时机、回归验证 | [论文](https://arxiv.org/abs/2611.34778) · [源码](https://github.com/google-research/x-as-policies) | [扩展](../../hands-on-rua/05-Extended-Projects/X-Harness.md) |
+| RoboDojo（2026-07） | 统一仿真/真机评测 | [论文](https://arxiv.org/abs/2607.04434) · [源码](https://github.com/robodojo-benchmark/RoboDojo) | 第16章 |
+| RegenHarness（2026-09） | 证据门控的递归自我改进 | [论文](https://arxiv.org/abs/2609.27612) | 第19章 |
+| Embodied-Harness（2026-11） | Actor/Reflector 改进执行 Harness | [论文](https://arxiv.org/abs/2611.27689) | 第08章 |
 
-这些新增条目已根据 2026-12-15 可见公开资料核对，未安装复现。X-Harness 特别适合课程的最终研究阅读：不是只讨论是否使用 VLA，而是比较模型在哪个粒度行动、什么时候调用、如何使用感知与验证工具，以及如何通过回归测试选择修订。研究结果不能离开其模型、任务、预算和验证器条件进行横向比较。
+这些条目已根据 2026-12-16 可见公开资料核对，未安装复现。不要只把它们堆在本章当阅读清单：请走 [Hands-on RUA](../../hands-on-rua/README.md) 的 Run → Build → Train → Scale 路线，并回到对应主教材章节做 CPU 前置实验。研究结果不能离开其模型、任务、预算和验证器条件进行横向比较。
 
 ## 20.2 怎样读一篇 RUA 论文
 

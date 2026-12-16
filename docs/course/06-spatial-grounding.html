@@ -36,6 +36,7 @@ print(q)
 <p>真实系统的 <code>locate_object</code> 应返回 object_id、bbox/mask、三维点、frame、timestamp、confidence、有效性及证据来源。LLM 可以选择观察或定位工具；标定、投影和逆运动学由确定性算法计算。对不确定目标应二次确认，而不是让模型猜坐标。读 <a href="https://docs.ros.org/en/rolling/Concepts/Intermediate/About-Tf2.html">ROS 2 tf2 文档</a> 与 <a href="https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html">OpenCV 相机标定</a>，了解坐标树和标定参数。</p>
 <p>练习及答案：1. 像素坐标能否当作末端坐标？不能，单位与坐标系不同。2. 相机移动后旧点怎样处理？根据时间对齐重新转换或重新观察。3. 目标在工作空间内是否一定可抓？不一定，姿态、障碍、关节与接触条件都可能限制。4. 设计两个点分别处于工作空间内外，调用函数验证；例如(.4,.2)可达，(1,1)不可达。</p>
 <p><strong>验收：</strong> 能手算一个点，正确运行合成接地代码，解释为什么接地与控制是两个独立边界。</p>
+<p>开源延伸：深度预测与代码求坐标见 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/02-JustRUA/README.md">JustRUA</a>；3D 感知工具见 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA/README.md">Fast-RUA</a>。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="05-observation-action.html">上一章</a> · <a href="07-primitive-skill.html">下一章</a></p>
 </article></body></html>

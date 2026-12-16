@@ -101,6 +101,10 @@ python -m robot_agent.cli run --max-steps 2
 
 **本课交付**：第08章实验日志、四种拒绝原因、任务验收条件与安全边界说明。运行 `python -m unittest discover -s tests -v` 验证核心约束。
 
+## 8.8 开源项目路线 · JustRUA
+
+完成本章 CPU 合同与 Gateway 实验后，可进入选修专区 [JustRUA](../../hands-on-rua/02-JustRUA/README.md)：在固定模型前提下，用控制变量研究完整历史、动作提前停止、深度与代码求坐标等 Harness 设计（公开报告 RoboDojo 评分 29.7→50.3，非本仓库实测）。延伸阅读 [ORA](../../hands-on-rua/05-Extended-Projects/ORA.md)、[X-Harness](../../hands-on-rua/05-Extended-Projects/X-Harness.md)、[uni-robot-agent](../../hands-on-rua/05-Extended-Projects/uni-robot-agent.md)。专区总览：[hands-on-rua](../../hands-on-rua/README.md)。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](../part02-robot-fundamentals/07-primitive-skill.md) · [下一章](09-memory-rag.md)

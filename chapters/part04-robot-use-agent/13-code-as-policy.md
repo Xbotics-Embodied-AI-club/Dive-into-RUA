@@ -73,7 +73,7 @@ python -m labs.run 13
 
 练习答案：1. schema 正确就一定安全？否，运行状态变化仍需验证。2. 为什么执行失败后不能简单回滚机械臂？物体和环境可能已改变，恢复必须依赖当前感知。3. 程序完成等于任务完成？否，需要独立验收。4. 如何避免无限循环？静态限制与运行时预算均需要。
 
-**验收：** 能运行有限程序、解释预检和执行检查的区别、设计一项可控扩展。阅读 [X-Harness](https://github.com/google-research/x-as-policies) 比较研究系统和教学解释器的边界。
+**验收：** 能运行有限程序、解释预检和执行检查的区别、设计一项可控扩展。阅读 [X-Harness](https://github.com/google-research/x-as-policies) 比较研究系统和教学解释器的边界。开源对照：[JustRUA](../../hands-on-rua/02-JustRUA/README.md) 的代码求坐标、[ORA](../../hands-on-rua/05-Extended-Projects/ORA.md) 的 code mode、[Fast-RUA](../../hands-on-rua/03-Fast-RUA/README.md) 的 Code-as-Action。
 
 ---
 

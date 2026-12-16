@@ -80,7 +80,7 @@ PowerShell 使用 `$env:LLM_MODEL='你的模型ID'`，Bash 使用 `export LLM_MO
 4. 修改离线 mock，让其第一次故意返回 `move(left)`，观察下一轮收到错误；不要移除边界。参考：在 mock 中根据 `len(messages)==2` 返回该请求，后续使用 FeedbackPolicy。
 5. 阅读 [ReAct](https://arxiv.org/abs/2210.03629) 与 [MCP](https://modelcontextprotocol.io/)，前者描述交替推理行动，后者规范能力连接，不是同一种机制。
 
-**验收：** 能解释模型、Host、Tool、环境、Evaluator 各自职责；能运行 mock；能展示一次错误请求和恢复。下一章讨论怎样选择下一步。
+**验收：** 能解释模型、Host、Tool、环境、Evaluator 各自职责；能运行 mock；能展示一次错误请求和恢复。下一章讨论怎样选择下一步。后续真实 Coding Agent 工具闭环见 [OpenRUA](../../hands-on-rua/01-OpenRUA/README.md)。
 
 ---
 

@@ -61,6 +61,8 @@ python -m labs.run 06
 
 **验收：** 能手算一个点，正确运行合成接地代码，解释为什么接地与控制是两个独立边界。
 
+开源延伸：深度预测与代码求坐标见 [JustRUA](../../hands-on-rua/02-JustRUA/README.md)；3D 感知工具见 [Fast-RUA](../../hands-on-rua/03-Fast-RUA/README.md)。
+
 ---
 
 [课程首页](../../README.md) · [实验入口](../../labs/run.py) · [上一章](05-observation-action.md) · [下一章](07-primitive-skill.md)

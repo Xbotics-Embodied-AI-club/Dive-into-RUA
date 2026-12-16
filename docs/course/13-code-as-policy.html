@@ -47,7 +47,7 @@ except ValueError as e:
 <p>扩展题：从正常 RUA 的 trace 提取一段有效程序，在同 seed 与不同 seed 下重放。参考：构造 <code>{'tool':t['tool'],'arguments':t['arguments']}</code> 列表，分别创建 Session，调用 execute_program；同布局可通过，不同布局可能失败。不要使用 trace 的 after 状态直接改变世界。这个实验体现离线程序的泛化边界。</p>
 <p>若要增加 if/repeat，应定义有限语法树、只允许查询白名单状态谓词、最大嵌套深度、最大循环次数、统一执行预算，并新增拒绝与停止测试。本版本未实现通用条件/循环 DSL，也不提供任意代码沙箱。将代码生成扩展到真实 Python、ROS 2 或硬件不是本章必修。</p>
 <p>练习答案：1. schema 正确就一定安全？否，运行状态变化仍需验证。2. 为什么执行失败后不能简单回滚机械臂？物体和环境可能已改变，恢复必须依赖当前感知。3. 程序完成等于任务完成？否，需要独立验收。4. 如何避免无限循环？静态限制与运行时预算均需要。</p>
-<p><strong>验收：</strong> 能运行有限程序、解释预检和执行检查的区别、设计一项可控扩展。阅读 <a href="https://github.com/google-research/x-as-policies">X-Harness</a> 比较研究系统和教学解释器的边界。</p>
+<p><strong>验收：</strong> 能运行有限程序、解释预检和执行检查的区别、设计一项可控扩展。阅读 <a href="https://github.com/google-research/x-as-policies">X-Harness</a> 比较研究系统和教学解释器的边界。开源对照：<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/02-JustRUA/README.md">JustRUA</a> 的代码求坐标、<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/ORA.md">ORA</a> 的 code mode、<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA/README.md">Fast-RUA</a> 的 Code-as-Action。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="12-direct-robot-use.html">上一章</a> · <a href="14-hybrid-vla.html">下一章</a></p>
 </article></body></html>

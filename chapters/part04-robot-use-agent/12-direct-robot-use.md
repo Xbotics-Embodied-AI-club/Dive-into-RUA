@@ -63,6 +63,10 @@ Offline：模型先产生计划或受限程序，运行阶段不持续调用模�
 
 建议真实仿真阅读顺序：[RoboUse](https://github.com/benchflow-ai/robouse)（评测与工具接口）→ [OpenRUA](https://github.com/terminalworld/OpenRUA)（机器人使用接口）→ [X-Harness](https://github.com/google-research/x-as-policies)（设计消融）→ [RoboDojo](https://github.com/robodojo-benchmark/RoboDojo)（统一评测）。外部依赖和具体运行环境按官方 README 安装，本仓库未复现这些系统。
 
+## 12.6.1 开源项目路线 · OpenRUA
+
+本章网格实验负责“局部观测 + 低粒度动作 + 独立 finish”。若要第一次体验真实 Coding Agent ↔ ROS 2 / 仿真闭环，进入选修专区 [OpenRUA](../../hands-on-rua/01-OpenRUA/README.md)（辅读第02、04章）。统一多后端 Runtime 可对照 [uni-robot-agent](../../hands-on-rua/05-Extended-Projects/uni-robot-agent.md)。专区总览：[hands-on-rua](../../hands-on-rua/README.md)。
+
 ## 12.7 习题与答案
 
 1. 为什么局部观测而非全局物体表？任务需要主动探索；全局真值会泄露答案。

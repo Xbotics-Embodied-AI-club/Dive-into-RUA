@@ -66,7 +66,7 @@ python -m robot_agent.cli benchmark
 <h2>19.6 工程化验收与前沿阅读</h2>
 <p>参考 <a href="https://arxiv.org/abs/2609.27612">RegenHarness</a> 和 <a href="https://github.com/google-research/x-as-policies">X-Harness</a>，关注如何产生候选修订、使用验证器、保存证据及回归选择。论文中的自治改进实验不代表可以放宽真机安全。本文采用人工确认的教学闭环；自动代码改写、自动训练与上线、完整数据血缘均是扩展目标。</p>
 <p>练习：1. 模型连续抓空，第一步修改什么？先检查观测和错误码，再选择重新定位/重试或求助，不直接调高力度。2. 候选在成功率上更高但急停测试失败，是否接受？不接受。3. Shadow 产生的预测是否等价于 rollout？否，没有执行导致的转移。4. 设计回滚记录：策略 hash、合同版本、模型、数据、评测结果、旧版本路径。5. 修改候选的执行预算，复测，解释何时安全停止是正确结果。</p>
-<p><strong>验收：</strong> 一份有失败证据、根因假设、候选改进、对照结果和回滚计划的报告；不要求训练大模型或自动修改源码。</p>
+<p><strong>验收：</strong> 一份有失败证据、根因假设、候选改进、对照结果和回滚计划的报告；不要求训练大模型或自动修改源码。在线交互数据与规模化迭代可对照 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/04-PEAR/README.md">PEAR</a> / <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA/README.md">Fast-RUA</a>。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="18-agentic-rl.html">上一章</a> · <a href="20-frontier-research.html">下一章</a></p>
 </article></body></html>

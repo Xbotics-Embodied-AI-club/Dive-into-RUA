@@ -34,6 +34,8 @@ python -m advanced.export_sft
 <p>专家只展示正确路径时，学生犯错后会进入训练分布外的状态。DAgger 通过在当前策略访问的状态收集专家纠正，减少分布偏移；它不同于在线 RL 的奖励更新。第18章介绍环境反馈和策略梯度。本课程 RL 的状态表示很粗糙，测试任务族有重叠，不能外推为开放任务泛化。</p>
 <p>练习：1. 为什么同一 episode 相邻状态不能拆到训练与测试？相关性强造成泄漏。2. 行为克隆能否消除未知状态？不能，需收集失败恢复示范。3. 什么是 LoRA 的 rank？低秩更新的瓶颈维度。4. 从 JSONL 抽查5条，核对 prompt 中无隐藏位置。5. 将专家数据限制为正常场景，观察 slip 条件，解释分布偏移。</p>
 <p><strong>验收：</strong> 运行 BC、导出训练样本、解释交叉熵及动作概率变化、描述真实 SFT 所需新增数据和验证。</p>
+<h2>17.7 开源项目路线 · Fast-RUA（SFT 段）</h2>
+<p>CPU 行为克隆之后，进阶可读 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA/README.md">Fast-RUA</a>：公开教师轨迹、数据组织与 SFT 检查点。官方推荐推理约 RTX 4090/5090，完整后训练常需多节点；基础课以数据卡与已有权重部署为主，不要求复现全量训练。专区总览：<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/README.md">hands-on-rua</a>。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="16-evaluation.html">上一章</a> · <a href="18-agentic-rl.html">下一章</a></p>
 </article></body></html>

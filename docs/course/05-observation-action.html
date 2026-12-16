@@ -75,6 +75,7 @@ python -m robot_agent.rua --seed 4 --target blue --slip
 <p>练习：1. 将 seed 从4改为5，解释搜索路径变化。参考：布局由 seed 决定，局部感知使路径依赖发现顺序。2. 如果位置更新但视觉是上一时刻，怎样识别？参考：记录状态版本与时间戳，在执行前校验。3. Action Chunk 执行中急停怎么办？参考：低层控制器须独立响应，不能等模型再次推理。4. 为什么不让模型每毫秒生成关节动作？参考：网络和推理非确定延迟，不满足实时控制保证。</p>
 <p>扩展阅读：<a href="https://github.com/huggingface/lerobot">LeRobot</a> 的数据格式、<a href="https://github.com/haosulab/ManiSkill">ManiSkill</a> 环境接口。阅读时检查输入观测、动作单位和 episode 终止条件，不能直接把仿真接口当作真机接口。</p>
 <p><strong>验收：</strong> 能解释 observation、state、action、result 四者；能通过 trace 找出错误动作；能说明局部观测和特权状态的区别。</p>
+<p>开源延伸：夹爪反馈与视觉观测在 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/02-JustRUA/README.md">JustRUA</a> 消融中同样关键；专区总览 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/README.md">hands-on-rua</a>。</p>
 <hr />
 <p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="04-robot-simulation.html">上一章</a> · <a href="06-spatial-grounding.html">下一章</a></p>
 </article></body></html>

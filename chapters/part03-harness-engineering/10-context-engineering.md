@@ -87,7 +87,7 @@ blocker: target_not_confirmed
 3. 如何评价 GSSC？固定策略和任务，对比全历史、滑动窗口、RAG 与动态上下文；统计必要信息完整性、过期信息率、字符/Token 成本、构建延迟及任务表现。
 4. VLA 内部视觉 Token 压缩与外部 ContextBuilder 相同吗？不同。前者通常在模型输入或内部特征层优化，后者在 Agent 软件层组织决策信息。
 
-**本课交付**：三种预算输出、一个 ContextPacket 设计、一份任务恢复伪代码。前沿延伸到 [LongContextVLA](https://arxiv.org/abs/2612.03534) 时请区分模型内部历史与本课字符预算实验。
+**本课交付**：三种预算输出、一个 ContextPacket 设计、一份任务恢复伪代码。前沿延伸到 [LongContextVLA](https://arxiv.org/abs/2612.03534) 时请区分模型内部历史与本课字符预算实验。完整 Episode 历史对 RUA 的收益见 [JustRUA](../../hands-on-rua/02-JustRUA/README.md)。
 
 ---
 

@@ -125,42 +125,73 @@
   <th>项目</th>
   <th>学习问题</th>
   <th>入口</th>
+  <th>Hands-on</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>X-Harness（2026-11-25 预印本）</td>
-  <td>工具粒度、感知上下文、在线/离线/触发式编排、代码修订与回归验证</td>
-  <td><a href="https://arxiv.org/abs/2611.34778">论文</a> · <a href="https://github.com/google-research/x-as-policies">源码</a></td>
+  <td>OpenRUA（2026-10）</td>
+  <td>Coding Agent + ROS 2 workspace-as-harness</td>
+  <td><a href="https://arxiv.org/abs/2610.02459">论文</a> · <a href="https://github.com/terminalworld/OpenRUA">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/01-OpenRUA">01-OpenRUA</a> · 主归第12章</td>
 </tr>
 <tr>
-  <td>OpenRUA（2026-10）</td>
-  <td>让 coding agent 通过 ROS 2 与机器人交互，而非仅选择预制任务技能</td>
-  <td><a href="https://arxiv.org/abs/2610.02459">论文</a> · <a href="https://github.com/terminalworld/OpenRUA">源码</a></td>
+  <td>JustRUA（2026-11）</td>
+  <td>固定模型下 Harness 消融（公开报告 29.7→50.3）</td>
+  <td><a href="https://arxiv.org/abs/2611.16009">论文</a> · <a href="https://github.com/ZefanW/JustRUA">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/02-JustRUA">02-JustRUA</a> · 主归第08章</td>
+</tr>
+<tr>
+  <td>Fast-RUA（2026-12）</td>
+  <td>教师轨迹、SFT、仿真 RL、本地部署</td>
+  <td><a href="https://arxiv.org/abs/2612.06021">论文</a> · <a href="https://github.com/roboterax/Fast-RUA">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/03-Fast-RUA">03-Fast-RUA</a> · 主归第17–18章</td>
+</tr>
+<tr>
+  <td>PEAR（2026-11）</td>
+  <td>仿真 RL 后训练引擎（GRPO / 异步 Rollout）</td>
+  <td><a href="https://arxiv.org/abs/2611.18562">论文</a> · <a href="https://github.com/mit-han-lab/pear">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/04-PEAR">04-PEAR</a> · 主归第18章</td>
+</tr>
+<tr>
+  <td>ORA</td>
+  <td>开源模型 Harness、code mode</td>
+  <td><a href="https://github.com/fast-rua/ORA">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/ORA.md">扩展</a></td>
 </tr>
 <tr>
   <td>uni-robot-agent</td>
-  <td>统一不同仿真后端与模型运行时，Direct/Hybrid 对比</td>
-  <td><a href="https://github.com/Open-RUA/uni-robot-agent">源码</a></td>
+  <td>统一仿真后端与模型运行时</td>
+  <td><a href="https://github.com/Open-RUA/uni-robot-agent">源码</a> · <a href="https://arxiv.org/abs/2611.01560">论文</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/uni-robot-agent.md">扩展</a></td>
+</tr>
+<tr>
+  <td>X-Harness（2026-11）</td>
+  <td>工具粒度、编排时机、回归验证</td>
+  <td><a href="https://arxiv.org/abs/2611.34778">论文</a> · <a href="https://github.com/google-research/x-as-policies">源码</a></td>
+  <td><a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/05-Extended-Projects/X-Harness.md">扩展</a></td>
 </tr>
 <tr>
   <td>RoboDojo（2026-07）</td>
-  <td>统一仿真/真机评测，关注泛化、记忆、精度、长程与开放词汇</td>
+  <td>统一仿真/真机评测</td>
   <td><a href="https://arxiv.org/abs/2607.04434">论文</a> · <a href="https://github.com/robodojo-benchmark/RoboDojo">源码</a></td>
+  <td>第16章</td>
 </tr>
 <tr>
   <td>RegenHarness（2026-09）</td>
   <td>证据门控的递归自我改进</td>
   <td><a href="https://arxiv.org/abs/2609.27612">论文</a></td>
+  <td>第19章</td>
 </tr>
 <tr>
   <td>Embodied-Harness（2026-11）</td>
-  <td>Actor/Reflector 改进执行 Harness，不更新模型权重</td>
+  <td>Actor/Reflector 改进执行 Harness</td>
   <td><a href="https://arxiv.org/abs/2611.27689">论文</a></td>
+  <td>第08章</td>
 </tr>
 </tbody>
 </table>
-<p>这些新增条目已根据 2026-12-15 可见公开资料核对，未安装复现。X-Harness 特别适合课程的最终研究阅读：不是只讨论是否使用 VLA，而是比较模型在哪个粒度行动、什么时候调用、如何使用感知与验证工具，以及如何通过回归测试选择修订。研究结果不能离开其模型、任务、预算和验证器条件进行横向比较。</p>
+<p>这些条目已根据 2026-12-16 可见公开资料核对，未安装复现。不要只把它们堆在本章当阅读清单：请走 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/README.md">Hands-on RUA</a> 的 Run → Build → Train → Scale 路线，并回到对应主教材章节做 CPU 前置实验。研究结果不能离开其模型、任务、预算和验证器条件进行横向比较。</p>
 <h2>20.2 怎样读一篇 RUA 论文</h2>
 <p>先找任务输入、Agent 实际可见的 Observation、Action/Tool schema、每条轨迹的预算和独立 verifier。再找对照实验：同模型不同 Harness、同 Harness 不同模型、无 VLA 与有 VLA、全程在线与仅失败触发、是否有记忆。最后看训练/测试隔离及真机/仿真区别。特别警惕把仿真特权状态直接提供给 Agent、在测试任务上构造专用技能、用 verifier 中途提供答案，却报告为零样本自主能力。</p>
 <p>将阅读结果转成小实验，而不是要求复现整篇论文：先用第12章改变动作工具粒度与局部观察；再尝试一个公开物理仿真任务；最后才考虑 VLA 混合调用和模型训练。</p>
