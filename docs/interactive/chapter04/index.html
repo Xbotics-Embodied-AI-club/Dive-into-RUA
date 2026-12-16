@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 04 · 双连杆正运动学交互实验</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <span class="mark">FK</span>
+      <span>Dive-into-RUA · Chapter 04 Lab</span>
+    </div>
+    <nav class="nav-links">
+      <a href="../../index.html">课程首页</a>
+      <a href="../../course/04-robot-simulation.html">第04章教材</a>
+      <a href="../../planar/index.html">原轨迹回放页</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <nav class="lab-tabs" aria-label="Chapter 04 实验室关卡">
+      <a class="active" href="index.html">第1–2关 · 正运动学 FK</a>
+      <a href="ik.html">第3关 · 逆运动学 IK</a>
+      <a href="jacobian.html">第4关 · 雅可比与静力矩</a>
+      <a href="trajectory.html">第5关 · 轨迹插值</a>
+    </nav>
+    <div class="eyebrow">L1 Planar Kinematics · Forward Kinematics</div>
+    <h1>双连杆机械臂正运动学（Forward Kinematics）</h1>
+    <p>给定关节角 (q₁, q₂) 与连杆长度 (l₁, l₂)，求解肘部与末端执行器在世界坐标系中的位置和朝向。拖动右侧滑块，观察几何姿态、工作空间圆环、代入数值公式与齐次变换矩阵的实时联动。</p>
+  </section>
+
+  <section class="grid">
+    <!-- 左侧：SVG 实时机械臂画布与关键状态 -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>平面几何与工作空间</h2>
+        <span class="tiny">默认连杆 l₁=0.42 m, l₂=0.38 m（与 PlanarSim 一致）</span>
+      </div>
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 680 500" aria-label="双连杆机械臂正运动学画布"></svg>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span>肘部坐标 Elbow (x₁, y₁)</span>
+          <strong id="m-elbow">(0.000, 0.000)</strong>
+        </div>
+        <div class="metric">
+          <span>末端坐标 Tip (x, y)</span>
+          <strong id="m-tip">(0.000, 0.000)</strong>
+        </div>
+        <div class="metric">
+          <span>末端距基座 |tip|</span>
+          <strong id="m-dist">0.000 m</strong>
+        </div>
+        <div class="metric">
+          <span>末端绝对朝向 q₁+q₂</span>
+          <strong id="m-phi">0.0°</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧：参数调节、预设与实时公式 -->
+    <div class="panel">
+      <div class="panel-head">
+        <h2>参数控制与实时计算</h2>
+        <span class="tiny">内部使用弧度制，y 轴朝上</span>
+      </div>
+      <div class="controls-body">
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>第一关节角 q₁（相对世界 +x 轴）</span>
+            <code id="q1-val">30.0°</code>
+          </div>
+          <input id="q1" type="range" min="-180" max="180" step="0.5" value="30">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>第二关节角 q₂（相对连杆1 延长线）</span>
+            <code id="q2-val">45.0°</code>
+          </div>
+          <input id="q2" type="range" min="-180" max="180" step="0.5" value="45">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>连杆 1 长度 l₁</span>
+            <code id="l1-val">0.42 m</code>
+          </div>
+          <input id="l1" type="range" min="0.15" max="0.65" step="0.01" value="0.42">
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>连杆 2 长度 l₂</span>
+            <code id="l2-val">0.38 m</code>
+          </div>
+          <input id="l2" type="range" min="0.15" max="0.65" step="0.01" value="0.38">
+        </div>
+
+        <div class="toggle-row">
+          <label><input id="limit-q2" type="checkbox"> 启用关节限位 |q₂| ≤ 90°</label>
+          <label><input id="show-trail" type="checkbox" checked> 显示末端轨迹</label>
+        </div>
+
+        <div>
+          <h3>预设姿态（可用于手算核对）</h3>
+          <div class="btn-row">
+            <button data-preset="straight">伸直 (0°, 0°)</button>
+            <button data-preset="right">直角 (0°, 90°)</button>
+            <button data-preset="folded">折叠 (0°, 180°)</button>
+            <button data-preset="upright">竖直 (90°, 0°)</button>
+            <button data-preset="planarsim">PlanarSim 初始</button>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-play" class="primary">▶ 扫描演示</button>
+          <button id="btn-clear">清除轨迹</button>
+          <button id="btn-reset">重置默认</button>
+        </div>
+
+        <div>
+          <h3>方法一：向量相加（实时代入）</h3>
+          <div id="formula-vector" class="formula-box"></div>
+        </div>
+
+        <div>
+          <h3>方法二：3×3 齐次变换矩阵 T = Rot(q₁)·Trans(l₁,0)·Rot(q₂)·Trans(l₂,0)</h3>
+          <div class="matrix-grid">
+            <div>
+              <div class="tiny" style="margin-bottom:4px;">T_elbow</div>
+              <div id="mat-elbow" class="formula-box"></div>
+            </div>
+            <div>
+              <div class="tiny" style="margin-bottom:4px;">T_tip</div>
+              <div id="mat-tip" class="formula-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Python 核心实现对照</h2>
+        <span class="tiny">labs/chapter04_simulation/forward_kinematics.py</span>
+      </div>
+      <div class="content">
+        <pre class="code-block">def forward_kinematics(q1, q2, l1=0.42, l2=0.38):
+    elbow = (l1 * math.cos(q1), l1 * math.sin(q1))
+    phi = q1 + q2  # q2 是相对连杆1的夹角
+    tip = (elbow[0] + l2 * math.cos(phi),
+           elbow[1] + l2 * math.sin(phi))
+    return elbow, tip</pre>
+        <div class="notice">
+          <strong>模型假设与能力边界（L1 运动学层级）：</strong>
+          本实验只计算几何位置与朝向，不包含质量、重力、关节力矩、碰撞或摩擦。
+          工作空间圆环仅由连杆长度与关节限位决定；真实物理仿真请进入后续动力学与 L2 物理引擎章节。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>实验思考题</h2>
+        <span class="tiny">配合右侧滑块与预设按钮观察</span>
+      </div>
+      <div class="content">
+        <ol>
+          <li>点击 <strong>PlanarSim 初始</strong> 或调整 <code>q₂</code>，为什么 <code>|tip|</code> 只随 <code>q₂</code> 变化，而与 <code>q₁</code> 无关？</li>
+          <li>勾选 <strong>启用关节限位 |q₂| ≤ 90°</strong>，为什么红色内圈半径会从 <code>|l₁ - l₂|</code> 增大到 <code>√(l₁² + l₂²)</code>？</li>
+          <li>将 <code>l₁</code> 与 <code>l₂</code> 调成相等，再点击 <strong>折叠 (0°, 180°)</strong>，末端位置在哪里？此时能顺利求逆吗？</li>
+          <li>观察右上角矩阵 <code>T_tip</code> 的最后一列和左上 2×2 子块，它们分别对应图中的什么几何信息？</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dive-into-RUA · Chapter 04 补充交互实验 · 纯静态 HTML/SVG/JS（无需后端与前端构建框架）。
+  </footer>
+</main>
+<script src="kinematics.js"></script>
+</body>
+</html>

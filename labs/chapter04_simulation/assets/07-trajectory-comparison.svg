@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+  <rect width="720" height="340" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+
+  <!-- Left panel: Paths near inner blind zone -->
+  <rect x="20" y="20" width="340" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="38" y="48" fill="#0f172a" font-size="14" font-weight="700" font-family="sans-serif">贴近内圈奇异区：A → B 路径对比</text>
+  <text x="38" y="68" fill="#64748b" font-size="12" font-family="sans-serif">蓝色弧线（关节空间） vs 绿色直线（笛卡尔）</text>
+
+  <!-- Inner blind circle centered at (110, 195), r=20 -->
+  <circle cx="110" cy="195" r="22" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="64" y="234" fill="#be123c" font-size="10" font-family="sans-serif">内圈奇异区</text>
+
+  <!-- Point A (160, 115), Point B (160, 275) -->
+  <!-- Cartesian straight line -->
+  <line x1="160" y1="115" x2="160" y2="275" stroke="#0d9488" stroke-width="3" stroke-dasharray="5 3"/>
+  <!-- Joint space arc curving outward -->
+  <path d="M 160 115 Q 285 195 160 275" fill="none" stroke="#2563eb" stroke-width="3"/>
+
+  <circle cx="160" cy="115" r="5" fill="#d97706"/>
+  <text x="170" y="114" fill="#b45309" font-size="11" font-weight="700" font-family="sans-serif">起点 A</text>
+  <circle cx="160" cy="275" r="5" fill="#e11d48"/>
+  <text x="170" y="280" fill="#be123c" font-size="11" font-weight="700" font-family="sans-serif">终点 B</text>
+
+  <text x="234" y="198" fill="#1d4ed8" font-size="11" font-weight="700" font-family="sans-serif">关节空间弧线</text>
+  <text x="168" y="198" fill="#0f766e" font-size="11" font-weight="700" font-family="sans-serif">直线</text>
+
+  <!-- Right panel: Joint speed chart -->
+  <rect x="380" y="20" width="320" height="300" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="398" y="48" fill="#0f172a" font-size="14" font-weight="700" font-family="sans-serif">每一步的关节速度 |Δq| 对比</text>
+  <text x="398" y="68" fill="#64748b" font-size="12" font-family="sans-serif">笛卡尔直线在中间擦过奇异区时速度飙升！</text>
+
+  <!-- Axes -->
+  <line x1="420" y1="95" x2="420" y2="245" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="420" y1="245" x2="675" y2="245" stroke="#94a3b8" stroke-width="1.5"/>
+
+  <!-- Joint space flat line -->
+  <line x1="425" y1="205" x2="670" y2="205" stroke="#2563eb" stroke-width="2.8"/>
+  <text x="435" y="196" fill="#1d4ed8" font-size="11" font-weight="600" font-family="sans-serif">关节空间：全程匀速平缓</text>
+
+  <!-- Cartesian spike in middle -->
+  <path d="M 425 220 Q 500 218 545 112 Q 590 218 670 220" fill="none" stroke="#0d9488" stroke-width="2.8"/>
+  <circle cx="545" cy="112" r="4.5" fill="#e11d48"/>
+  <text x="554" y="116" fill="#be123c" font-size="11" font-weight="700" font-family="sans-serif">奇异区速度尖峰！</text>
+
+  <rect x="400" y="262" width="280" height="44" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="414" y="280" fill="#1d4ed8" font-size="11" font-weight="600" font-family="sans-serif">这就是为什么 PlanarSim.move()</text>
+  <text x="414" y="296" fill="#3b82f6" font-size="11" font-family="sans-serif">选择“关节空间插值”而不是硬走直线</text>
+</svg>

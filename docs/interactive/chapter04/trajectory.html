@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chapter 04 · 第5关：轨迹插值（关节空间 vs 笛卡尔直线）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <span class="mark">TRAJ</span>
+      <span>Dive-into-RUA · Chapter 04 Lab</span>
+    </div>
+    <nav class="nav-links">
+      <a href="../../index.html">课程首页</a>
+      <a href="../../course/04-robot-simulation.html">第04章教材</a>
+      <a href="../../planar/index.html">原轨迹回放页</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <nav class="lab-tabs" aria-label="Chapter 04 实验室关卡">
+      <a href="index.html">第1–2关 · 正运动学 FK</a>
+      <a href="ik.html">第3关 · 逆运动学 IK</a>
+      <a href="jacobian.html">第4关 · 雅可比与静力矩</a>
+      <a class="active" href="trajectory.html">第5关 · 轨迹插值</a>
+    </nav>
+    <div class="eyebrow">Stage 5 · Trajectory Interpolation</div>
+    <h1>轨迹插值：关节空间弧线 vs 笛卡尔直线</h1>
+    <p>从起点 <strong>A</strong> 移动到终点 <strong>B</strong>：<code>PlanarSim.move()</code> 用的是<strong>关节空间插值</strong>（手爪走弧线，但关节最稳）；如果想让手爪走<strong>笛卡尔直线</strong>，经过内圈奇异区附近时关节速度会突然飙升！</p>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>机械臂轨迹对比画布</h2>
+        <span class="tiny">蓝线：关节空间弧线 · 绿线：笛卡尔直线</span>
+      </div>
+      <div class="stage">
+        <svg id="scene" viewBox="0 0 680 460" aria-label="轨迹插值画布"></svg>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <span>当前帧</span>
+          <strong id="m-frame">0 / 40</strong>
+        </div>
+        <div class="metric">
+          <span>当前模式</span>
+          <strong id="m-mode">关节空间</strong>
+        </div>
+        <div class="metric">
+          <span>当前末端 (x, y)</span>
+          <strong id="m-tip">(0.00, 0.00)</strong>
+        </div>
+        <div class="metric">
+          <span>全路径最大关节步长</span>
+          <strong id="m-maxdq">0.00°</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>插值模式与速度曲线</h2>
+        <span class="tiny">l₁=0.42 m, l₂=0.38 m</span>
+      </div>
+      <div class="controls-body">
+        <div>
+          <h3>插值空间（机械臂按哪种轨迹走）</h3>
+          <div class="btn-row">
+            <button id="btn-joint" class="primary">关节空间插值（弧线）</button>
+            <button id="btn-cart">笛卡尔直线插值</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>时间曲线（加减速平滑度）</h3>
+          <div class="btn-row">
+            <button id="btn-linear" class="primary">线性匀速</button>
+            <button id="btn-cubic">三次多项式（起止速度为 0）</button>
+          </div>
+        </div>
+
+        <div>
+          <h3>典型场景预设</h3>
+          <div class="btn-row">
+            <button data-seg="0.35,0.30,0.45,-0.25">常规搬运 A → B</button>
+            <button data-seg="0.06,0.22,0.06,-0.22">贴近奇异区穿越（重点观察）</button>
+          </div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span>单步进度</span>
+            <code id="step-val">0 / 40</code>
+          </div>
+          <input id="seek" type="range" min="0" max="40" step="1" value="0">
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-play" class="primary">▶ 播放</button>
+          <button id="btn-reset">回到起点</button>
+        </div>
+
+        <div>
+          <h3>每一步的关节速度对比 |Δq|（°/step）</h3>
+          <svg id="chart" viewBox="0 0 420 150" style="background:#0d1828; border:1px solid #24384e; border-radius:9px;"></svg>
+        </div>
+
+        <div id="traj-note" class="formula-box"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Python 核心实现对照</h2>
+        <span class="tiny">labs/chapter04_simulation/jacobian_and_trajectory.py</span>
+      </div>
+      <div class="content">
+        <pre class="code-block">def joint_trajectory(q_start, q_end, steps=20, profile='linear'):
+    # 关节空间直接插值，不会在半路遇到奇异点
+    u = 3*s*s - 2*s*s*s if profile == 'cubic' else s
+    q = q_start + (q_end - q_start) * u</pre>
+        <div class="notice">
+          <strong>通往 L2 动力学控制器的最后一环：</strong>
+          真实机械臂不能瞬移到目标角度；轨迹规划生成的 <code>q(t)</code>（位置）与 <code>Δq</code>（速度）就是后续 L2 动力学 PD/力矩控制器要追踪的参考信号。
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>实验思考题</h2>
+        <span class="tiny">切换预设与时间曲线观察</span>
+      </div>
+      <div class="content">
+        <ol>
+          <li>点击 <strong>贴近奇异区穿越</strong>，观察右侧速度曲线：为什么<strong>笛卡尔直线</strong>在正中间会出现一个尖峰，而<strong>关节空间</strong>完全平缓？</li>
+          <li>切换 <strong>线性匀速</strong> 与 <strong>三次多项式</strong>：为什么真实机器人更喜欢起止速度为 0 的三次多项式曲线？（避免电机瞬间猛撞产生冲击力。）</li>
+          <li>如果贴近奇异区做笛卡尔直线插值时，某一段穿进了红色内圈盲区，会发生什么？</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Dive-into-RUA · Chapter 04 补充交互实验 · 第5关 轨迹插值。
+  </footer>
+</main>
+<script src="trajectory.js"></script>
+</body>
+</html>
