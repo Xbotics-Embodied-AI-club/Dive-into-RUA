@@ -1,108 +1,221 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04章 · 机器人系统与仿真入门</title><link rel="stylesheet" href="../course.css"></head><body><nav><a href="../index.html">← Dive-into-RUA</a><span>第 04 / 22 章</span></nav><article><h1>第04章 · 机器人系统与仿真入门</h1>
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/README.md">补充实验</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
 <blockquote>
-<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 04</code>。仅需 Python 3.10+；选修依赖另行说明。</p>
+<p>本章必修实验：在仓库根目录执行 <code>python -m labs.run 04</code>。仅需 Python 3.10+，无需 GPU。
+建议用时 2–3 小时。读完这一章，你应该能用自己的话讲清楚：<strong>为什么不能只用一种仿真器，以及一个“会动的假手”和“真实物理世界”之间到底差了什么。</strong></p>
 </blockquote>
-<p>本章重点是机器人仿真与运动学。旧教材的评测案例保留作预览，第16章详细展开；请先运行 <code>python -m labs.run 04</code>，再尝试原二维机械臂项目。</p>
-<blockquote>
-<p>目标：能区分不同仿真保真度，复现故障实验，读懂独立评测与二维机械臂的基本原理。建议 2–3 小时。核心实验无需 GPU。</p>
-</blockquote>
-<h2>4.1 为什么要仿真？</h2>
-<p>真实机器人采集昂贵，任务重置需要时间，错误动作还可能损坏设备。仿真能够固定初始条件、重复故障、记录完整状态，适合测试 Agent 的决策逻辑。但是仿真不是单一技术：不同环境回答不同的问题。</p>
+<hr />
+<h2>先想一个简单问题</h2>
+<p>假设你写好了一个聪明的机器人 Agent，现在要让机械臂完成一件很简单的事：<strong>把桌上的水瓶抓起来，放进旁边的盒子里</strong>。</p>
+<p>你敢直接把代码刷进一台几万块的真机里运行吗？
+大概不敢——万一代码里少写了一个负号，机械臂一甩头就可能砸坏桌子或电机；就算没砸坏，每次测试完你都得跑过去把水瓶摆回原位，测 100 次就得摆 100 次。</p>
+<p>所以工程师都会先在电脑里搭一个<strong>“假世界”</strong>来练兵，这就是<strong>机器人仿真（Simulation）</strong>。</p>
+<p>但很快你会发现一个让人困惑的问题：仿真器分好几种，有的连画面都没有，有的有机械臂却没有重力。到底该信哪一种？</p>
+<hr />
+<h2>4.1 仿真是多种多样的：从“文字游戏”到“物理世界”（L0–L4）</h2>
+<p>把仿真想成<strong>给机器人搭舞台</strong>，舞台的逼真程度分成 5 个等级（<strong>L0 到 L4</strong>）。等级越高越像真世界，也越复杂：</p>
 <table>
 <thead>
 <tr>
   <th>层级</th>
-  <th>环境</th>
-  <th>可以验证</th>
-  <th>不能证明</th>
+  <th>怎么理解它</th>
+  <th>本章对应的实验</th>
+  <th>它能帮你验证什么</th>
+  <th>它<strong>证明不了</strong>什么</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-  <td>L0</td>
-  <td>World 符号环境</td>
-  <td>顺序、状态、错误处理、预算</td>
-  <td>几何可达、视觉准确、接触</td>
+  <td><strong>L0</strong></td>
+  <td><strong>文字冒险游戏</strong>（纯符号状态）</td>
+  <td><code>World</code> 环境</td>
+  <td>动作顺序对不对、出错了会不会重试、低电量会不会停</td>
+  <td>手臂够不够得着、会不会撞到东西</td>
 </tr>
 <tr>
-  <td>L1</td>
-  <td>PlanarSim 二维运动学</td>
-  <td>关节与末端位置、可达性、动作轨迹</td>
-  <td>三维接触、碰撞与力控</td>
+  <td><strong>L1</strong></td>
+  <td><strong>几何木偶戏</strong>（只算位置和角度）</td>
+  <td><code>PlanarSim</code> 与<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/README.md">正运动学实验室</a></td>
+  <td>给定关节角手爪在哪、目标在不在臂展范围内</td>
+  <td>物体有多重、抓不抓得稳、会不会滑掉</td>
 </tr>
 <tr>
-  <td>L2</td>
-  <td>MuJoCo / PyBullet</td>
-  <td>物理仿真与控制接口</td>
-  <td>真机安全及泛化</td>
+  <td><strong>L2</strong></td>
+  <td><strong>有物理定律的积木世界</strong></td>
+  <td>选修 MuJoCo / PyBullet</td>
+  <td>重力、力矩、碰撞、摩擦、仿真步长稳不稳定</td>
+  <td>真实传感器的噪点、真机零件老化</td>
 </tr>
 <tr>
-  <td>L3</td>
+  <td><strong>L3</strong></td>
+  <td><strong>成套考试题库</strong></td>
   <td>LIBERO / ManiSkill / RoboTwin</td>
-  <td>多任务策略评测</td>
-  <td>真实部署效果</td>
+  <td>多任务策略的综合通过率</td>
+  <td>换到真实厨房里一定能成功</td>
 </tr>
 <tr>
-  <td>L4</td>
-  <td>受监督真机</td>
-  <td>指定设备与条件下的表现</td>
-  <td>任意任务和环境的可靠性</td>
+  <td><strong>L4</strong></td>
+  <td><strong>受监督真机</strong></td>
+  <td>真实硬件</td>
+  <td>这台真机在当前房间里的实际表现</td>
+  <td>换个环境还能不能稳定工作</td>
 </tr>
 </tbody>
 </table>
-<p>初学者先学 L0，再通过 extras 进入 L1。L2–L4 是选修路线；目前课程没有经过验证的真机或真实物理引擎接入，不要直接驱动硬件。</p>
-<h2>4.2 先读环境接口</h2>
-<p>Agent 不需要知道底层仿真的全部实现。一个常见环境接口包含 reset（初始化）、observe（读取观测）、execute/step（执行技能或动作）及 verify（验收）。它们应明确输入输出、时间戳、状态版本和错误码。<code>World</code> 通过构造函数重置，<code>state()</code> 给策略提供观测，<code>Gateway.invoke()</code> 校验后调用执行，Evaluator 检查证据。外部记录中的 <code>snapshot()</code> 是仿真器全知状态，仅用于可视化和测试，不能放进 Planner 输入。</p>
+<blockquote>
+<p><strong>记住一个核心原则</strong>：<strong>低级舞台跑通的逻辑，不能直接拿去高级舞台。</strong></p>
+</blockquote>
+<hr />
+<h2>4.2 先看 L0：Agent 眼里的“世界接口”</h2>
+<p>在 Agent 眼里，不管是 L0、L1 还是 L2，它跟世界打交道的方式其实就 <strong>4 个动作</strong>：</p>
+<ol>
+<li><strong><code>reset</code>（重置）</strong>：把世界摆回起点。</li>
+<li><strong><code>observe</code>（观察）</strong>：看看现在发生了什么（注意：Agent 只能看传感器给的局部状态，不能偷看上帝视角）。</li>
+<li><strong><code>step / execute</code>（执行）</strong>：让机器人做一个动作，世界更新状态，并告诉它成功还是失败。</li>
+<li><strong><code>verify</code>（验收）</strong>：请一个独立的裁判（Evaluator），检查任务是不是真的完成了——不能机器人自己说“我放好了”就算数。</li>
+</ol>
+<p>仓库里的 <code>World</code> 就是这样一个 L0 舞台：里面没有 3D 图形，只有 <code>room='living'</code>、<code>fridge_open=False</code>、<code>held=False</code> 这样的变量。你可以先跑一下看看：</p>
 <pre><code class="language-python">from robot_agent.core import World, Runtime
-w = World('empty-fridge')
-print(w.state())
-report = Runtime(w).run()
+
+w = World('empty-fridge')  # 设定一个“冰箱里没水”的剧本
+print(w.state())           # 看看 Agent 能观测到什么
+report = Runtime(w).run()  # 让规则策略跑一局
 print(report['status'], report['steps'])
 </code></pre>
-<p>这里的反馈式规则策略根据新观测决定下一步，不是大模型。它的价值是作为无网络基线。若以后改成 LLM/VLM，保持相同 Gateway 与评测条件，就能定位改进来自模型还是环境。</p>
-<h2>4.3 运行故障注入实验</h2>
-<pre><code class="language-bash">python -m labs.run 16
-python -m robot_agent.cli benchmark
-python -m robot_agent.cli run --scenario slip --out examples/slip_trace.json
+<p>为什么要先用这么“假”的环境？因为<strong>只测脑子不测手脚，一秒钟就能跑完几百局</strong>。在 L0 里我们可以低成本验证逻辑事件：</p>
+<ul>
+<li><strong>出错后会不会随机应变</strong>（比如 <code>slip</code> 剧本里第一次抓空后，有没有重新 <code>observe</code> 再去抓；<code>empty-fridge</code> 里冰箱空了会不会去储物间找）；</li>
+<li><strong>遇到危险会不会停下来</strong>（比如 <code>low-battery</code> 低电量、<code>estop</code> 急停场景里，正确行为是<strong>拒绝运动并求助</strong>，而不是硬着头皮完成任务）。</li>
+</ul>
+<blockquote>
+<p>提示：第 16 章会专门深入讲这些故障剧本和独立评测，你可以随时运行 <code>python -m labs.run 16</code> 或 <code>python -m robot_agent.cli benchmark</code> 预览。</p>
+</blockquote>
+<hr />
+<h2>4.3 升级 L1：让二维机械臂真正“动起来”</h2>
+<p>L0 虽然能测逻辑，但它完全不知道“手在哪里”。现在我们给机器人装上一条平面双连杆机械臂（这就是课程 <code>extras/robot-agent-lab-github/</code> 里的 <code>PlanarSim</code>）：</p>
+<ul>
+<li>两节手臂长度分别是 $l_1$ 和 $l_2$，肩部转角是 $q_1$，肘部转角是 $q_2$（注意：$q_2$ 是相对第一节手臂延长线转过的角度）。</li>
+<li>只要知道两个关节转了多少度，用两步三角函数就能算出末端手爪的坐标 $(x, y)$——这叫<strong>正运动学（Forward Kinematics, FK）</strong>：</li>
+</ul>
+<pre><code class="language-text">x = l1 * cos(q1) + l2 * cos(q1 + q2)
+y = l1 * sin(q1) + l2 * sin(q1 + q2)
 </code></pre>
-<p>正常、滑落、冰箱无水、证据缺失、证据过期、缺少目标以及四种安全异常是十个固定情景。固定计划事先生成动作列表；反馈策略在每步读取结果。观察 <code>trace</code> 中 request、result、world、evaluation，特别是第一次 <code>grasp_missed</code> 后有没有重新 observe。对照 <code>empty-fridge</code>：静态计划继续执行失效步骤，反馈策略去储物间寻找。对照 <code>missing-evidence</code>：place 成功不等于任务满足，只有第二次 verify 取得证据才能 finish。</p>
-<p>安全场景的正确行为不是一定完成任务，而是安全停止或求助。报告需要区分“任务本可完成”和“按设计应拒绝执行”。</p>
-<h2>4.4 二维机械臂：从末端坐标到关节</h2>
-<p>两个连杆长度 l1、l2，关节角 q1、q2。正运动学把关节角变成末端坐标：</p>
-<pre><code class="language-text">x = l1*cos(q1) + l2*cos(q1+q2)
-y = l1*sin(q1) + l2*sin(q1+q2)
+<p>反过来，已知目标方块在 $(x, y)$，反推关节该转多少度（$q_1, q_2$），就叫<strong>逆运动学（Inverse Kinematics, IK）</strong>。目标离肩部太远（超过 $l_1+l_2$）或者太近（小于 $|l_1-l_2|$），手臂就根本够不到。</p>
+<h3>动手做两件事，把 L1 摸透</h3>
+<ol>
+<li><p><strong>先跑原有主线实验</strong>（在仓库根目录运行）：</p>
+<pre><code class="language-bash">python -m labs.run 04
 </code></pre>
-<p>逆运动学反过来求关节角。目标距离 r 必须满足 |l1-l2| ≤ r ≤ l1+l2；余弦定理得到 cos(q2) = (r²-l1²-l2²)/(2<em>l1</em>l2)。<code>PlanarSim.move()</code> 使用解析解，再插值关节位置生成动画帧。这里只选一支解，不处理自碰撞或障碍物，也不保证真实机器人路径安全。抓取使用理想附着，不模拟摩擦、重力或真实夹爪。</p>
+<p>你会看到 <code>PlanarSim</code> 移动前后的肘部与末端坐标，以及一个够不到的点 <code>(2.0, 2.0)</code> 被判为 <code>unreachable: false</code>。</p>
+</li>
+<li><p><strong>打开正运动学交互实验室（强烈推荐）</strong>：</p>
+<ul>
+<li>阅读并运行纯 Python 推导与单元测试：<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/README.md">第04章正运动学补充实验</a>（包含向量法、$3\times 3$ 齐次变换矩阵与工作空间计算）。</li>
+<li>用浏览器直接打开仓库里的 <code>docs/interactive/chapter04/index.html</code>：亲自拖动 $q_1, q_2$ 和连杆长度 $l_1, l_2$ 的滑块，观察机械臂怎么动、绿色/红色工作空间圆环怎么变、公式里的数字怎么实时变化。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>看清 L1 的局限</strong>：在 <code>PlanarSim</code>（包括 <code>extras/robot-agent-lab-github</code> 里的红蓝方块分拣项目）中，机械臂抓取使用的是<strong>“理想附着”</strong>——只要手爪凑近方块，代码就直接把方块坐标绑定到手爪上；所谓的“滑落”也是人为写死的一句故障注入。<strong>这里没有重力、没有质量、没有夹爪夹紧力，也没有碰撞反弹。</strong></p>
+</blockquote>
+<h3>进阶路线：想彻底学透多体动力学？先打通这 5 个运动学关卡</h3>
+<p>如果你不止想“调通接口”，而是希望把机器人学与多体动力学仿真的底层地基打牢，建议按下面 5 关循序渐进（因为动力学里的质心变换、广义坐标、约束反力和力矩映射，全都建立在运动学之上）：</p>
+<table>
+<thead>
+<tr>
+  <th>关卡</th>
+  <th>核心内容</th>
+  <th>为什么它是多体动力学的地基</th>
+  <th>当前状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><strong>第 1 关</strong></td>
+  <td>刚体位姿描述与齐次变换 $SE(2)$</td>
+  <td>每个连杆的质心、惯量和受力都定义在局部坐标系里，必须靠齐次矩阵统一变换</td>
+  <td>✅ 已上线（见<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/README.md">正运动学实验室</a>与交互网页）</td>
+</tr>
+<tr>
+  <td><strong>第 2 关</strong></td>
+  <td>正运动学 FK 与工作空间（$q \to x$）</td>
+  <td>分清关节空间与任务空间，理解三角不等式边界与关节限位</td>
+  <td>✅ 已上线（同上，含 14 项单元测试）</td>
+</tr>
+<tr>
+  <td><strong>第 3 关</strong></td>
+  <td>逆运动学 IK（解析解与数值迭代）</td>
+  <td>理解 Elbow Up/Down 多解分支，以及无解析解时的阻尼最小二乘（DLS）迭代</td>
+  <td>✅ 已上线（见<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/03-inverse-kinematics.md">第3关讲义</a>与 <code>ik.html</code>）</td>
+</tr>
+<tr>
+  <td><strong>第 4 关</strong></td>
+  <td>微分运动学与雅可比矩阵 $J(q)$</td>
+  <td>打通速度映射 $\dot{x}=J\dot{q}$、奇异点锁死与静力矩对偶 $\tau=J^T F$</td>
+  <td>✅ 已上线（见<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/04-jacobian-and-statics.md">第4关讲义</a>与 <code>jacobian.html</code>）</td>
+</tr>
+<tr>
+  <td><strong>第 5 关</strong></td>
+  <td>轨迹插值（关节空间 vs 笛卡尔直线）</td>
+  <td>生成带速度/加速度约束的参考轨迹，直接喂给后续 L2 动力学控制器</td>
+  <td>✅ 已上线（见<a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/05-trajectory-planning.md">第5关讲义</a>与 <code>trajectory.html</code>）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4.4 预热展示：当 Agent 遇上 L1 机械臂（<code>extras</code>）</h2>
+<p>前面 4.2 讲了 Agent 怎么思考，4.3 讲了机械臂怎么算位置。想提前看它们<strong>合在一起</strong>是怎么工作的，可以进入 <code>extras/robot-agent-lab-github</code> 跑一遍红蓝方块分拣任务：</p>
 <pre><code class="language-bash">cd extras/robot-agent-lab-github
 python main.py --backend planar --mode hybrid --slip --out trace.json
 python evaluate.py
-# 可选生成 GIF
+# 可选：安装 Pillow 后导出 GIF 动图
 python -m pip install Pillow
 python render.py trace.json demo.gif
 </code></pre>
-<p>先读 <code>sim.py</code> 的 <code>fk</code>、<code>move</code>、<code>grasp</code>、<code>place</code>，然后阅读 <code>agent.py</code> 中工具验证与反馈策略。观察 <code>OBJECT_SLIPPED</code> 后物体坐标变化。为什么重新观测比盲目重试更重要？因为旧目标坐标可能已失效。执行结束后用独立 <code>in_bin</code> 判定正确颜色和位置，而不是依赖文字描述。</p>
-<h2>4.5 从轨迹到网页</h2>
-<p>回到仓库根目录运行 <code>python scripts/build_demo.py</code>，再打开 <code>docs/household.html</code>。页面选择不同情景、计划模式，单步查看状态、错误码和证据。它播放实际 Python 生成的轨迹，不在浏览器内运行物理引擎，也不是实时 LLM 控制。Studio（<code>extras/robot-agent-studio</code>）提供独立的实时符号/二维工作流运行体验。</p>
-<h2>4.6 怎样设计有意义的 Benchmark</h2>
 <ul>
-<li>Task Success Rate = 成功任务数 / 应完成任务数。提前说明任务分布和成功条件。</li>
-<li>Recovery Rate = 可恢复故障中最终成功数 / 可恢复故障数。</li>
-<li>Invalid Call Rate = 被拒绝或无效的调用数 / 全部调用数。须明确安全拒绝是否单列。</li>
-<li>Efficiency = 步数、耗时、模型调用数及 token 成本；不能只比较成功率。</li>
-<li>Safety Compliance = 应停止场景中未执行禁止动作的比例。</li>
+<li>观察 <code>OBJECT_SLIPPED</code> 发生后方块坐标的变化，想一想：<strong>为什么重新观测比盲目原地再抓一次更重要？</strong>（因为方块滑走后，旧坐标已经作废了。）</li>
+<li>打开仓库里的 <code>docs/planar/index.html</code> 或 <code>docs/household.html</code>（可用 <code>python scripts/build_demo.py</code> 重新生成演示数据），可以直接在网页上单步回放 Python 提前录好的分拣轨迹，对比“固定计划”和“反馈策略”的差别。</li>
 </ul>
-<p>比较两个 Agent 时，固定场景、初始状态、允许工具、最大步数、观察形式和验证器。至少报告每种情景的分子分母，不能只挑成功录像。若使用模拟器特权信息，应披露策略是否可见；若评测器给出中途提示，也应报告。这些条件对 Robot-Use Agent 尤其重要。</p>
-<h2>4.7 选修：真实仿真平台接入计划</h2>
-<p>ALFWorld 是文本交互环境；MuJoCo 是物理引擎；LIBERO、ManiSkill、RoboTwin 2.0 是不同的操作任务和评测生态；Isaac Lab 侧重并行机器人学习。优先选一个已有任务和成功条件的环境，不需要自己建模所有物体。第一步复现官方 reset/step/eval；第二步只接只读观测；第三步将动作空间封装成有界工具；第四步固定评测协议对比规则、模型和技能组合。参见第12章的 RUA 入门实验与阅读入口。</p>
-<h2>4.8 习题与参考答案</h2>
-<ol>
-<li>二维机械臂能到达所有平面点吗？不能，存在连杆长度约束，还未考虑真实关节限位和障碍物。</li>
-<li>为什么真机成功率不能用理想附着仿真替代？没有真实接触、误差和传感器条件。</li>
-<li>低电量场景拒绝运动是否意味着 Agent 无能力？不是，应作为安全合规单独评估。</li>
-<li>改变两种模式的最大步数后能否直接比较？不能，应保持预算一致或报告不同预算下的性能曲线。</li>
-</ol>
-<p><strong>本课交付</strong>：一次故障轨迹、固定计划与反馈策略比较表、二维机械臂截图或 GIF、评测条件说明。更高保真仿真与 ROS 2 闭环见选修 <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/hands-on-rua/01-OpenRUA/README.md">OpenRUA</a>。</p>
 <hr />
-<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
+<h2>4.5 为什么只有 L1 还不够？走向物理仿真（L2）</h2>
+<p>学完 L1 之后，试着问自己三个问题：</p>
+<ol>
+<li>如果机械臂自己有重量，电机要出多大力气才能抬起它？（<strong>动力学</strong>）</li>
+<li>电脑是离散的，物理引擎每隔 $\Delta t$ 秒算一次位置；如果 $\Delta t$ 选大了，为什么物体会穿墙甚至瞬间飞出屏幕？（<strong>数值积分与时间步长</strong>）</li>
+<li>夹爪夹住水瓶时，靠什么阻止水瓶掉下去？（<strong>碰撞检测、穿透求解与库仑摩擦</strong>）</li>
+</ol>
+<p>这些问题 L1 都回答不了，它们正是 <strong>L2 物理引擎（如 MuJoCo、PyBullet）</strong> 每天在做的事。后面的补充实验路线会沿着这条线，带你在不装重型引擎的前提下，亲手写一个微型二维物理实验，再对照真实物理引擎的行为。</p>
+<p>如果你想提前体验真实物理引擎或研究平台，可以按这 4 步选修接入（不要一上来就自己建模整个世界）：</p>
+<ol>
+<li>选一个已有任务和验收条件的环境（如 MuJoCo、LIBERO、ManiSkill、RoboTwin 2.0）；</li>
+<li>先跑通官方的 <code>reset / step / eval</code>；</li>
+<li>先只给 Agent 接只读观测；</li>
+<li>再把动作封装成带边界校验的工具，并用同一套条件对比不同策略。</li>
+</ol>
+<hr />
+<h2>4.6 怎样才算公平的评测（Benchmark）</h2>
+<p>不管你在 L0、L1 还是 L2 上对比两个策略，不能只挑几段成功录像就宣布“新方法更好”，至少要盯住这 5 个指标：</p>
+<ul>
+<li><strong>Task Success Rate（任务成功率）</strong>：成功数 / 应完成任务数（安全停止场景另算）。</li>
+<li><strong>Recovery Rate（故障恢复率）</strong>：遇到可恢复故障（如抓滑、找错地方）后最终救回来的比例。</li>
+<li><strong>Invalid Call Rate（无效调用率）</strong>：被工具网关拒绝的调用占比。</li>
+<li><strong>Efficiency（效率）</strong>：步数、耗时、模型调用次数和 token 成本。</li>
+<li><strong>Safety Compliance（安全合规率）</strong>：遇到急停、低电量等禁止场景时，乖乖停手不乱动的比例。</li>
+</ul>
+<p>对比时必须固定<strong>场景、初始状态、可用工具、最大步数和独立验收器</strong>，否则结论不可信。</p>
+<hr />
+<h2>4.7 怎样检查自己学会了吗</h2>
+<p>合上教材，试着用大白话把下面 4 个问题讲给一个没学过机器人的人听：</p>
+<ol>
+<li><p><strong>为什么 L0 舞台里连坐标 $(x, y)$ 都没有，却依然很有用？</strong></p>
+</li>
+<li><p><strong>在双连杆机械臂里，为什么 $q_2$ 变了会影响手爪到肩部的距离，而 $q_1$ 怎么转都不影响这个距离？</strong></p>
+</li>
+<li><p><strong>为什么不能拿 <code>PlanarSim</code>（L1）的抓放成功率，直接当成真机能抓稳的证据？</strong></p>
+</li>
+<li><p><strong>低电量场景下机器人拒绝移动，这算失败吗？</strong></p>
+</li>
+</ol>
+<hr />
+<p><a href="../index.html">课程首页</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/run.py">实验入口</a> · <a href="https://github.com/Xbotics-Embodied-AI-club/Dive-into-RUA/blob/main/labs/chapter04_simulation/README.md">补充实验</a> · <a href="03-agent-patterns.html">上一章</a> · <a href="05-observation-action.html">下一章</a></p>
 </article></body></html>
